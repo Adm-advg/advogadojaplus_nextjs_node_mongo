@@ -1,0 +1,3 @@
+const mongoose=require('mongoose');
+const schema=new mongoose.Schema({accountType:{type:String,enum:['cliente','advogado'],required:true},name:String,surname:String,username:{type:String,unique:true},cpf:{type:String,unique:true},birthday:String,gender:String,email:{type:String,unique:true},phoneE164:String,zipCode:String,address:String,addressNumber:String,complement:String,neighborhood:String,district:String,city:String,uf:String,country:String,passwordHash:{type:String,select:false},legalVersion:String,legalAcceptedAt:Date,resetHash:{type:String,select:false},resetExpires:{type:Date,select:false},tokenVersion:{type:Number,default:0},onboardingStatus:{type:String,default:'pending'}},{timestamps:true});
+module.exports=mongoose.model('User',schema);

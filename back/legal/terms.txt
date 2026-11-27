@@ -1,0 +1,152 @@
+# Termos de Uso — AdvogadoJá+
+
+**Versão:** `legal-2026-08-v1`  
+**Vigência técnica:** agosto de 2026  
+**Operadora:** L.A.A. DO BRASIL TECNOLOGIA LTDA.  
+**Nome fantasia:** ADVOGADO JA  
+**CNPJ:** 32.371.042/0001-25  
+**Endereço cadastral:** Av. Rio Branco, 277, sala 705, Centro, Rio de Janeiro/RJ, CEP 20040-904  
+**Contato:** contato@advogadoja.app
+
+## 1. Sobre a Plataforma
+
+O AdvogadoJá+ é uma plataforma tecnológica destinada a organizar a interação entre pessoas que buscam contato com profissionais da advocacia e profissionais ou organizações de advocacia cadastrados.
+
+A Plataforma não presta serviços jurídicos em nome próprio, não substitui o advogado, não integra a relação advogado-cliente e não garante resultado, contratação, disponibilidade de profissional ou êxito em qualquer demanda.
+
+## 2. Identidade, perfis e escritórios
+
+Uma pessoa utiliza uma única identidade de acesso vinculada ao seu usuário autenticado.
+
+A Plataforma admite, conforme as funcionalidades disponibilizadas:
+
+- **Usuário/Cliente:** pessoa que utiliza a Plataforma para registrar necessidades, localizar profissionais cadastrados e acompanhar solicitações;
+- **Profissional/Advogado:** pessoa habilitada profissionalmente, com dados e validações adicionais exigidos para atuar no contexto profissional;
+- **Escritório:** organização de advocacia criada ou vinculada por profissionais autorizados. Escritório não constitui uma terceira conta pessoal autônoma.
+
+Uma conta profissional pode também utilizar as funcionalidades de Cliente sem criação de um segundo login.
+
+A criação de conta ou perfil não autoriza automaticamente o exercício de atividade sujeita a habilitação, validação profissional, moderação ou registro perante a OAB.
+
+## 3. Conta e credenciais
+
+O usuário deve fornecer informações verdadeiras, atualizadas e suficientes para o funcionamento da conta.
+
+Credenciais são pessoais e devem ser protegidas contra uso não autorizado. A senha é processada pelo serviço de autenticação utilizado pela Plataforma e não deve ser armazenada em texto legível pelo AdvogadoJá+.
+
+Contas oriundas de versões anteriores podem exigir atualização ou ativação de acesso. Sempre que tecnicamente possível e validado, o processo deve preservar identidade, perfil e histórico, evitando duplicidade de cadastro.
+
+## 4. Solicitações e conexão com profissionais
+
+Uma solicitação criada por um Cliente possui natureza operacional. Ela não representa contratação de serviço jurídico, promessa de atendimento, venda de demanda, indicação de resultado ou garantia de que um profissional aceitará o contato.
+
+Filtros por área, cidade, modalidade, disponibilidade, validação e demais critérios podem ser utilizados para organizar os profissionais elegíveis.
+
+O contato direto somente deve ser liberado nos estados previstos pelo produto e após as ações exigidas pelo fluxo.
+
+## 5. Relação entre Cliente e Profissional
+
+Qualquer contratação de serviço jurídico, definição de honorários, escopo, estratégia, prazo, documentação e demais condições ocorre diretamente entre Cliente e Profissional ou Escritório.
+
+O AdvogadoJá+ não fixa honorários advocatícios e não deve ser interpretado como parte do contrato jurídico celebrado entre usuários e profissionais.
+
+## 6. Obrigações do Cliente
+
+O Cliente compromete-se a:
+
+- fornecer informações verdadeiras e pertinentes;
+- não utilizar a Plataforma para fraude, assédio, spam, teste abusivo ou finalidade ilegal;
+- não publicar dados de terceiros sem necessidade ou base adequada;
+- evitar inserir informações sensíveis, sigilosas ou documentos além do necessário para a etapa inicial;
+- respeitar profissionais e demais usuários;
+- não tratar a Plataforma como serviço público ou canal de emergência.
+
+## 7. Obrigações do Profissional
+
+O Profissional deve manter seus dados de identificação, OAB e demais informações aplicáveis atualizados e verdadeiros.
+
+A utilização da Plataforma não afasta deveres legais, éticos, disciplinares, de sigilo e publicidade próprios da advocacia.
+
+Perfis profissionais não podem conter promessa de resultado, publicidade enganosa, indicação incompatível de especialidade, captação indevida ou outras práticas incompatíveis com as normas aplicáveis à advocacia.
+
+## 8. Escritórios e vínculos profissionais
+
+Escritórios representam organizações de advocacia e não identidades pessoais independentes.
+
+A criação, administração e participação em um Escritório dependem dos fluxos e permissões disponibilizados pela Plataforma. O vínculo de outro profissional deve ocorrer por mecanismo autorizado, como convite e aceite, quando esse recurso estiver disponível.
+
+## 9. Localização e mapas
+
+A Plataforma pode solicitar localização pontual para facilitar recursos de proximidade, cidade, raio e atendimento presencial.
+
+A permissão de localização pontual é necessária para concluir o primeiro acesso. Depois de aceita, a autorização é reutilizada nas funções de mapa e proximidade, sem solicitação repetida a cada abertura.
+
+A autorização de localização não constitui consentimento para rastreamento contínuo em segundo plano.
+
+O simples ato de abrir o mapa não deve, por si só, iniciar nova busca, matching, consulta desnecessária ao banco ou rastreamento contínuo.
+
+Consulte o Aviso de Localização exibido na Plataforma.
+
+## 10. Privacidade e proteção de dados
+
+O tratamento de dados pessoais segue a Política de Privacidade vigente e os avisos específicos exibidos no contexto de cada funcionalidade.
+
+O usuário pode consultar os documentos vigentes posteriormente pelo menu da aplicação.
+
+## 11. Serviços externos
+
+WhatsApp, telefone, navegador, mapas e outros serviços externos podem ser abertos a partir da Plataforma. Ao utilizar serviço de terceiro, o usuário também estará sujeito aos termos e políticas desse terceiro.
+
+A Plataforma deve limitar o compartilhamento de dados ao necessário para a funcionalidade escolhida, observando a Política de Privacidade.
+
+## 12. Assinaturas e pagamentos
+
+A Plataforma pode disponibilizar planos relacionados a recursos operacionais. Cobranças da Plataforma não constituem honorários advocatícios.
+
+Na versão atual, o provedor definitivo de pagamento permanece não definido. Enquanto não houver provedor aprovado, a Plataforma não deve simular pagamento concluído, coletar cartão como se houvesse checkout real ou liberar recursos mediante pagamento fictício.
+
+## 13. Segurança e uso abusivo
+
+A Plataforma pode utilizar autenticação, regras de acesso, App Check, logs, limites operacionais, mecanismos antifraude e outros controles proporcionais para proteger contas, infraestrutura e usuários.
+
+Tentativas de contornar controles técnicos, explorar falhas, automatizar abuso, acessar dados sem autorização ou interferir no serviço podem resultar em bloqueio e outras medidas compatíveis com a legislação.
+
+## 14. Moderação, suspensão e bloqueio
+
+A Plataforma pode limitar, suspender ou bloquear recursos diante de informação inconsistente, risco de segurança, uso abusivo, violação destes Termos, situação profissional incompatível, ordem legal ou regulatória ou outras hipóteses justificáveis.
+
+Quando aplicável, o usuário deve receber indicação do estado e um meio adequado de suporte ou revisão.
+
+## 15. Propriedade intelectual
+
+Marcas, interfaces, textos, software e demais ativos próprios do AdvogadoJá+ são protegidos conforme a legislação aplicável.
+
+O usuário permanece responsável pelos conteúdos que inserir e declara possuir legitimidade para fornecê-los. A Plataforma recebe autorização limitada para tratar esses conteúdos apenas na medida necessária à operação, segurança, suporte e cumprimento de obrigações aplicáveis.
+
+## 16. Disponibilidade e alterações técnicas
+
+A Plataforma pode receber atualizações, correções, manutenção e mudanças necessárias à segurança ou evolução do serviço.
+
+Interrupções podem ocorrer por indisponibilidade de internet, sistemas externos, serviços de nuvem ou manutenção. Estes Termos não constituem garantia de funcionamento ininterrupto.
+
+## 17. Alterações destes Termos
+
+Mudanças materiais devem gerar nova versão.
+
+Quando a natureza da alteração exigir nova manifestação, a aplicação deverá solicitar novo aceite e registrar a versão vigente, data e contexto da decisão.
+
+## 18. Legislação aplicável e competência
+
+Estes Termos são interpretados conforme a legislação da República Federativa do Brasil.
+
+Qualquer controvérsia deverá ser submetida ao foro competente definido pela legislação aplicável, preservados os direitos obrigatórios do consumidor e, quando cabível, as regras de competência relacionadas ao domicílio do usuário.
+
+## 19. Contato
+
+Dúvidas sobre uso da Plataforma, privacidade e exercício de direitos podem ser encaminhadas para:
+
+- **E-mail:** contato@advogadoja.app
+- **Operadora:** L.A.A. DO BRASIL TECNOLOGIA LTDA.
+- **CNPJ:** 32.371.042/0001-25
+
+Este documento constitui a versão operacional integrada ao produto. Recomenda-se revisão jurídica periódica e sempre que houver mudança material de produto, modelo comercial, legislação ou tratamento de dados.

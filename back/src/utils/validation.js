@@ -1,0 +1,8 @@
+const {z}=require('zod');
+const text=z.string().trim().min(1).max(150);
+const optional=z.string().trim().max(150).optional();
+const email=z.string().trim().email().max(254).transform(s=>s.toLowerCase());
+const password=z.string().min(8).refine(s=>Buffer.byteLength(s,'utf8')<=72,'Senha excede 72 bytes');
+function validCpf(s){if(!/^\d{11}$/.test(s)||/^(\d)\1+$/.test(s))return false;for(let i=9;i<=10;i++){let n=0;for(let j=0;j<i;j++)n+=Number(s[j])*(i+1-j);if((n*10%11)%10!==Number(s[i]))return false;}return true;}
+const register=z.object({accountType:z.enum(['cliente','advogado']),name:text,surname:text,username:z.string().trim().regex(/^[a-zA-Z0-9_.-]{3,40}$/).transform(s=>s.toLowerCase()),cpf:z.string().transform(s=>s.replace(/\D/g,'')).refine(validCpf,'CPF inválido'),birthday:z.string().regex(/^\d{4}-\d{2}-\d{2}$/).refine(s=>{const d=new Date(s);return !isNaN(+d)&&d.toISOString().slice(0,10)===s&&d<new Date();},'Data inválida'),gender:z.enum(['feminino','masculino','nao-informar']),email,phoneE164:z.string().transform(s=>s.replace(/[\s()-]/g,'')).pipe(z.string().regex(/^\+[1-9]\d{7,14}$/)),zipCode:z.string().transform(s=>s.replace(/\D/g,'')).pipe(z.string().length(8)),address:text,addressNumber:text,complement:optional,neighborhood:text,district:optional,city:text,uf:z.enum('AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO'.split(' ')),country:z.literal('BR'),password,passwordConfirmation:password,legalAccepted:z.literal(true),legalVersion:text}).refine(x=>x.password===x.passwordConfirmation,'Senhas diferentes');
+module.exports={register,email,password,validCpf};
