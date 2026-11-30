@@ -1,0 +1,3 @@
+# AJ-LOCAL-001 — integração local Fase 01
+
+Complemento operacional aos documentos normativos. README e AGENTS definem execução. Alterações: repository de usuários com adapters mock/Mongoose, e-mail mock/SMTP, templates separados, seeds de sete usuários e laboratório de transições persistentes. A matriz de solicitação é exemplo técnico não aprovado como regra comercial. Futuras funcionalidades devem integrar o mesmo registro persistente, com revalidação e autorização. Não duplicar estado. O modo real requer credenciais, validação de contratos e testes separados. Nenhum serviço externo necessário no modo local, exceto npm para baixar dependências no primeiro setup. Sem migração automática de seeds para Atlas.

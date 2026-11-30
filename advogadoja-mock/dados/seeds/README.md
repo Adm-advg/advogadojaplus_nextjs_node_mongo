@@ -1,2 +1,2 @@
 # Seeds
-Base inicial vazia de propósito: cadastre usuários fictícios pelo Back-end comercial, que gera o hash real. Seeds não sobrescrevem runtime. Não use dados pessoais reais.
+Sete usuários fictícios e uma solicitação de laboratório. Seeds não sobrescrevem runtime. Consulte README da raiz para credenciais de teste. Não use dados pessoais reais.

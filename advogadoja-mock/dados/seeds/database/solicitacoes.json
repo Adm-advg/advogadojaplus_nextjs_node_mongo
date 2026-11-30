@@ -1,0 +1,11 @@
+[
+  {
+    "id": "SOL-DEMO-001",
+    "clienteId": "000000000000000000000001",
+    "advogadoId": "000000000000000000000002",
+    "descricao": "Solicitação fictícia para testar transições",
+    "status": "pendente",
+    "revision": 0,
+    "history": []
+  }
+]

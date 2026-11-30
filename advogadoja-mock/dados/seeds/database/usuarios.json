@@ -1,1 +1,205 @@
-[]
+[
+  {
+    "id": "000000000000000000000001",
+    "accountType": "cliente",
+    "name": "Cliente",
+    "surname": "Teste",
+    "username": "cliente.teste",
+    "cpf": "90000000175",
+    "birthday": "1990-01-01",
+    "gender": "nao-informar",
+    "email": "cliente@example.test",
+    "phoneE164": "+550000000001",
+    "address": {
+      "zipCode": "49000000",
+      "address": "Rua Fictícia",
+      "addressNumber": "1",
+      "neighborhood": "Bairro de teste",
+      "city": "Aracaju",
+      "uf": "SE",
+      "country": "Brasil"
+    },
+    "legal": {
+      "version": "development-preview",
+      "acceptedAt": "2026-01-01T00:00:00Z"
+    },
+    "passwordHash": "$2y$12$UVONXq9jtvwA/eyTNMnYe.wUvCw6vvMO7BkTeudVRTArrAPK.n102",
+    "sessionVersion": 0,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "000000000000000000000002",
+    "accountType": "advogado",
+    "name": "Advogado",
+    "surname": "Teste",
+    "username": "advogado.teste",
+    "cpf": "90000000256",
+    "birthday": "1990-01-01",
+    "gender": "nao-informar",
+    "email": "advogado@example.test",
+    "phoneE164": "+550000000002",
+    "address": {
+      "zipCode": "49000000",
+      "address": "Rua Fictícia",
+      "addressNumber": "2",
+      "neighborhood": "Bairro de teste",
+      "city": "Aracaju",
+      "uf": "SE",
+      "country": "Brasil"
+    },
+    "legal": {
+      "version": "development-preview",
+      "acceptedAt": "2026-01-01T00:00:00Z"
+    },
+    "passwordHash": "$2y$12$XdctaVc.R1kJyLKBk5efhuswEg0.5ExEEYP/ZyPlrNBL6nQk3vg3m",
+    "sessionVersion": 0,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "000000000000000000000003",
+    "accountType": "cliente",
+    "name": "Beatriz",
+    "surname": "Teste",
+    "username": "beatriz.teste",
+    "cpf": "90000000337",
+    "birthday": "1990-01-01",
+    "gender": "nao-informar",
+    "email": "beatriz@example.test",
+    "phoneE164": "+550000000003",
+    "address": {
+      "zipCode": "49000000",
+      "address": "Rua Fictícia",
+      "addressNumber": "3",
+      "neighborhood": "Bairro de teste",
+      "city": "Aracaju",
+      "uf": "SE",
+      "country": "Brasil"
+    },
+    "legal": {
+      "version": "development-preview",
+      "acceptedAt": "2026-01-01T00:00:00Z"
+    },
+    "passwordHash": "$2y$12$Hfvuvdkfiz0HsAMne0G7E.QZPCs05X9zjt6UBXiFwCKyg0/AtN72K",
+    "sessionVersion": 0,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "000000000000000000000004",
+    "accountType": "cliente",
+    "name": "Carlos",
+    "surname": "Teste",
+    "username": "carlos.teste",
+    "cpf": "90000000418",
+    "birthday": "1990-01-01",
+    "gender": "nao-informar",
+    "email": "carlos@example.test",
+    "phoneE164": "+550000000004",
+    "address": {
+      "zipCode": "49000000",
+      "address": "Rua Fictícia",
+      "addressNumber": "4",
+      "neighborhood": "Bairro de teste",
+      "city": "Aracaju",
+      "uf": "SE",
+      "country": "Brasil"
+    },
+    "legal": {
+      "version": "development-preview",
+      "acceptedAt": "2026-01-01T00:00:00Z"
+    },
+    "passwordHash": "$2y$12$DqKcgCg2FYal0h73sYJI9eEdrM2d948lYD/BIeZdI7wLnoRtFPO2i",
+    "sessionVersion": 0,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "000000000000000000000005",
+    "accountType": "advogado",
+    "name": "Mariana",
+    "surname": "Teste",
+    "username": "mariana.teste",
+    "cpf": "90000000507",
+    "birthday": "1990-01-01",
+    "gender": "nao-informar",
+    "email": "mariana@example.test",
+    "phoneE164": "+550000000005",
+    "address": {
+      "zipCode": "49000000",
+      "address": "Rua Fictícia",
+      "addressNumber": "5",
+      "neighborhood": "Bairro de teste",
+      "city": "Aracaju",
+      "uf": "SE",
+      "country": "Brasil"
+    },
+    "legal": {
+      "version": "development-preview",
+      "acceptedAt": "2026-01-01T00:00:00Z"
+    },
+    "passwordHash": "$2y$12$.97EF3X.qi4BhdQJ30PZau6j1lV5iIuKSJ6XDbhLDVFODlkZUr/mO",
+    "sessionVersion": 0,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "000000000000000000000006",
+    "accountType": "advogado",
+    "name": "Rafael",
+    "surname": "Teste",
+    "username": "rafael.teste",
+    "cpf": "90000000680",
+    "birthday": "1990-01-01",
+    "gender": "nao-informar",
+    "email": "rafael@example.test",
+    "phoneE164": "+550000000006",
+    "address": {
+      "zipCode": "49000000",
+      "address": "Rua Fictícia",
+      "addressNumber": "6",
+      "neighborhood": "Bairro de teste",
+      "city": "Aracaju",
+      "uf": "SE",
+      "country": "Brasil"
+    },
+    "legal": {
+      "version": "development-preview",
+      "acceptedAt": "2026-01-01T00:00:00Z"
+    },
+    "passwordHash": "$2y$12$IPvy23p0RtBz398tNYysSuQgET9GsUvacOe9wWOQGpqNC9LTHiZhW",
+    "sessionVersion": 0,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  },
+  {
+    "id": "000000000000000000000007",
+    "accountType": "advogado",
+    "name": "Camila",
+    "surname": "Teste",
+    "username": "camila.teste",
+    "cpf": "90000000760",
+    "birthday": "1990-01-01",
+    "gender": "nao-informar",
+    "email": "camila@example.test",
+    "phoneE164": "+550000000007",
+    "address": {
+      "zipCode": "49000000",
+      "address": "Rua Fictícia",
+      "addressNumber": "7",
+      "neighborhood": "Bairro de teste",
+      "city": "Aracaju",
+      "uf": "SE",
+      "country": "Brasil"
+    },
+    "legal": {
+      "version": "development-preview",
+      "acceptedAt": "2026-01-01T00:00:00Z"
+    },
+    "passwordHash": "$2y$12$McNVxevus2bSAk6YbxM9hOQT8yxjC6YzdeT7DyUMjvYtUh0qlJ5Zq",
+    "sessionVersion": 0,
+    "createdAt": "2026-01-01T00:00:00Z",
+    "updatedAt": "2026-01-01T00:00:00Z"
+  }
+]
