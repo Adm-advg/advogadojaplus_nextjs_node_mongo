@@ -3,15 +3,36 @@
   let seedExterno, remoteRevision;
   const cloud=window.AJCloud;
   const online=cloud?.online===true;
+  if (online) {
+    const logout = document.getElementById('logout');
+    logout.onclick = async () => {
+      try { await cloud.logout(); } finally { location.reload(); }
+    };
+  }
   try {
-    if(online){const row=await cloud.read('roadmap','project');seedExterno=row.payload;remoteRevision=row.revision;}else{
+    if(online){const row=await cloud.read('roadmap','project');seedExterno=row.payload;remoteRevision=row.revision;document.getElementById('logout').hidden=false;}else{
     const resposta = await fetch('./documento.json', { cache: 'no-store' });
     if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
     seedExterno = await resposta.json();}
   } catch (erro) {
+    if (online) {
+      document.getElementById('login').hidden = false;
+      document.getElementById('toolbar').hidden = true;
+      document.getElementById('config').hidden = true;
+      document.getElementById('loginform').onsubmit = async event => {
+        event.preventDefault();
+        const password = document.getElementById('password');
+        try {
+          await cloud.login(document.getElementById('email').value, password.value);
+          location.reload();
+        } catch (error) {
+          document.getElementById('status').textContent = error.message;
+        } finally { password.value = ''; }
+      };
+    }
     const status = document.getElementById('status');
     if (status) {
-      status.textContent = (online?'Acesso remoto indisponível. Entre pelo Portal. ':'Não foi possível carregar documento.json. Abra o Roadmap por um servidor HTTP local. ') + erro.message;
+      status.textContent = (online?'Acesso remoto indisponível. ':'Não foi possível carregar documento.json. Abra o Roadmap por um servidor HTTP local. ') + erro.message;
       status.classList.add('error');
     }
     console.error('Falha ao carregar documento.json:', erro);

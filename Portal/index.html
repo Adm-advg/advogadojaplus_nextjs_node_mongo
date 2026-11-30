@@ -1,1 +1,46 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AdvogadoJá Plus | Portal</title><link rel="stylesheet" href="estilo.css"></head><body><header><div><span class="eyebrow">CENTRAL DE DESENVOLVIMENTO</span><h1>AdvogadoJá<sup>Plus</sup></h1><p>Acesso aos ambientes e ferramentas do projeto</p></div><button id="logout" hidden>Sair</button></header><main><section id="login" hidden><h2>Acesso reservado</h2><p>Use a conta autorizada no Supabase.</p><form id="loginform"><label>E-mail<input type="email" id="email" autocomplete="username" required></label><label>Senha<input type="password" id="password" autocomplete="current-password" required></label><button>Entrar</button></form></section><section id="workspace" hidden><div class="toolbar"><div><h2>Aplicações</h2><p id="mode"></p></div><label>Ambiente<select id="environment"><option value="local">Local</option><option value="online">Online</option></select></label><button id="edit">Editar URLs</button></div><div id="cards"></div><details><summary>Backup da configuração</summary><button id="export">Exportar JSON</button><input id="import" type="file" accept="application/json,.json"></details></section><p id="status" role="status" aria-live="polite"></p></main><dialog id="editor"><form id="editform"><h2>URLs das aplicações</h2><div id="fields"></div><div class="toolbar"><button type="button" id="cancel">Cancelar</button><button>Salvar</button></div></form></dialog><script src="cloud-config.js" defer></script><script src="cloud.js" defer></script><script src="motor.js" defer></script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AdvogadoJá Plus | Portal</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header><div>
+    <span class="eyebrow">CENTRAL DE DESENVOLVIMENTO</span>
+    <h1>AdvogadoJá<sup>Plus</sup></h1>
+    <p>Acesso aos ambientes e ferramentas do projeto</p>
+  </div></header>
+  <main>
+    <h2>Aplicações</h2>
+    <div id="cards">
+      <article class="card">
+        <h2>Aplicação comercial</h2>
+        <p>Next.js · cliente e advogado</p>
+        <a href="http://localhost:3000" aria-label="Acessar Aplicação comercial">Acessar →</a>
+      </article>
+      <article class="card">
+        <h2>Back-end</h2>
+        <p>API Express · verificação de saúde</p>
+        <a href="http://localhost:3002/health" aria-label="Acessar Back-end">Acessar →</a>
+      </article>
+      <article class="card">
+        <h2>Mock Server</h2>
+        <p>Painel administrativo · token próprio</p>
+        <a href="http://localhost:3003/painel/" aria-label="Acessar Mock Server">Acessar →</a>
+      </article>
+      <article class="card">
+        <h2>Projeto 11</h2>
+        <p>Central de Engenharia independente</p>
+        <a href="http://localhost:3004" aria-label="Acessar Projeto 11">Acessar →</a>
+      </article>
+      <article class="card">
+        <h2>Roadmap</h2>
+        <p>Checklist e padrões</p>
+        <a href="../Roadmap/index.html" aria-label="Acessar Roadmap">Acessar →</a>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
