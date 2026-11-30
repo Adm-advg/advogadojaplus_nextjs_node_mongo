@@ -10,4 +10,7 @@ Base `/api/usuarios`. JSON e cookie de sessão. Operações POST exigem Origin i
 | POST | /esqueceu-senha | email | mensagem genérica |
 | POST | /redefinir-senha | token, password | 200 {ok} |
 
-User: id, name, accountType. Erros: code, message. 400 entrada, 401 sessão/credencial, 403 origem/permissão, 409 duplicidade, 429 limite, 503 SMTP indisponível. Sem endpoints de onboarding ou home.
+User: id, name, accountType. Erros: code, message. 400 entrada, 401 sessão/credencial, 403 origem/permissão, 409 duplicidade, 429 limite, 503 SMTP indisponível. Sem endpoints de onboarding ou Home Advogado.
+
+## Área Cliente
+GET `/api/cliente/area` e POST `/api/cliente/acoes/:action`, ambos perfil cliente autenticado. Contratos, ações e limites em `../../docs/AJ-CLIENTE-001.md`. Adapter Mock nesta fase; identidade obtida da sessão, nunca do body.

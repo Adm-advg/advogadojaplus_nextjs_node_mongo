@@ -224,14 +224,14 @@
       },
       {
         "id": "homes",
-        "titulo": "Homes — estrutura inicial criada",
+        "titulo": "Homes — base e implementação Cliente",
         "texto": "Ambas exibem Em construção. Não marcar o desenvolvimento das homes completas como concluído.",
         "concluido": true,
         "filhos": [
           {
             "id": "home-client",
-            "titulo": "Rota protegida da Home Cliente",
-            "texto": "/cliente/home; placeholder.",
+            "titulo": "Home Cliente — implementação incluída",
+            "texto": "Pesquisa, filtros, mapa ilustrativo, catálogo API e layout compartilhado. Homologação visual pendente.",
             "concluido": true,
             "filhos": []
           },
@@ -286,6 +286,63 @@
         "texto": "HTML Área Cliente Completa Sem Estudante: 16 páginas de referência. Recebimento do material concluído; análise, normalização dos contratos e implementação não consideradas concluídas.",
         "concluido": true,
         "filhos": []
+      },
+      {
+        "id": "client-phase02",
+        "titulo": "Área Cliente — código incorporado",
+        "texto": "Implementação candidata a homologação local. Revisão AJ-NEXT-001: layout nativo Next.js, Provider compartilhado, TSX explícito. Build e fidelidade visual ainda pendentes.",
+        "concluido": false,
+        "filhos": [
+          {
+            "id": "client-analysis",
+            "titulo": "Análise integrada das 16 páginas",
+            "texto": "docs/area-cliente/analise-integrada.md e rotas-canonicas.json",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "client-layout",
+            "titulo": "Header e menu canônicos",
+            "texto": "Layout App Router em cliente/layout.tsx, AppHeader, MenuDrawer e ClientAreaProvider únicos para Home e pós-Home.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "client-pages",
+            "titulo": "Home e 15 páginas pós-Home",
+            "texto": "16 rotas com wrappers page.tsx e componentes TSX explícitos, sem motor JSON. Revisão visual e build pendentes.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "client-backmock",
+            "titulo": "API e Mock integrados",
+            "texto": "Repository mock, dados persistentes, ações e transições.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "client-unit",
+            "titulo": "Testes unitários executados",
+            "texto": "5 testes Back e 10 testes Mock aprovados novamente. Verificação estrutural e sintática; não equivale à homologação.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "client-next-native",
+            "titulo": "Next.js nativo — interpretador removido",
+            "texto": "Um mapa de rotas, um layout, Provider e handlers React explícitos; arquivos obsoletos removidos na versão limpa.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "client-homolog",
+            "titulo": "Homologação local",
+            "texto": "Instalar dependências, typecheck, build e testar navegador e HTTP.",
+            "concluido": false,
+            "filhos": []
+          }
+        ]
       }
     ],
     "app-spec": [
@@ -376,7 +433,7 @@
       {
         "id": "DS-HEADER-001",
         "titulo": "Design system — Header canônico",
-        "texto": "Decisão visual definida. Referência: referencias/AdvogadoJa_Padrao_Headers.html. Um único componente React Header com marca, símbolo SVG e Plus compartilhados. Variar somente perfil e controles. Não copiar o motor HTML; converter a referência para Styled Components. Nenhuma implementação comercial nova foi verificada nesta atualização.",
+        "texto": "Decisão visual definida. Referência: referencias/AdvogadoJa_Padrao_Headers.html. Um único componente React Header com marca, símbolo SVG e Plus compartilhados. Variar somente perfil e controles. Não copiar o motor HTML; converter a referência para Styled Components. AppHeader único criado e consumidores Routes e Cliente migrados; Board disponível para futuro onboarding. Homologação visual pendente.",
         "concluido": false,
         "filhos": [
           {
@@ -415,6 +472,20 @@
             "filhos": []
           }
         ]
+      },
+      {
+        "id": "DS-LAYOUT-001",
+        "titulo": "Herança de layout por jornada",
+        "texto": "A Home do perfil define header, menu, marca e controles globais. HTML isolado não altera o layout; variar apenas conteúdo interno. Routes sem perfil, Board com perfil sem controles, pós-Home herda Home. Um componente AppHeader, um ClientPageLayout, menu canônico da Home. Exceções documentadas. Estudante fora do escopo atual.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "AJ-NEXT-001",
+        "titulo": "Next.js App Router — implementação canônica",
+        "texto": "Usar page.tsx e layout.tsx do App Router, componentes TSX explícitos, props e estados tipados, next/link e next/navigation. Header/menu e autenticação por área no layout. Um Provider de domínio para snapshot e mutações via API. Um mapa de rotas em src/app/utils/routes.ts. Proibido usar o motor de protótipos, interpretador de expressões/atributos/eventos ou React Router. JSON de telas é material de especificação, não runtime comercial. Projeto 11 continua independente. Onboarding requer layout Board próprio. Não declarar homologação antes de build e teste visual/HTTP.",
+        "concluido": false,
+        "filhos": []
       }
     ],
     "eng-check": [

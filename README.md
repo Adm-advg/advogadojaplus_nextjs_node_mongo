@@ -1,6 +1,14 @@
-# AdvogadoJá Plus — Fase 01 | Ambiente local integrado
+# AdvogadoJá Plus — Fase 02 revisada | Next.js App Router e Área Cliente
 
 Três aplicações independentes: `advogadoja-frontend` (Next.js, porta 3000), `advogadoja-backend` (Express, porta 3002) e `advogadoja-mock` (Express, porta 3003). Front → API comercial → repository/adapter → Mock. JWT, hash, autorização e regras comerciais permanecem no Back-end. O navegador não recebe tokens administrativos ou internos do Mock.
+
+## Instalação limpa (recomendada para este ZIP)
+
+Extraia em uma pasta nova, sem sobrepor a versão anterior. Siga [docs/INSTALACAO_LIMPA.md](docs/INSTALACAO_LIMPA.md) para instalar pelos quatro lockfiles, validar e iniciar.
+
+## Atualizar um checkout local do GitHub
+
+Leia `docs/ATUALIZACAO_LOCAL.md` antes de copiar. O ZIP completo não inclui `.git`, `.env` ativo, `node_modules`, `.next` nem runtime do Mock. A sobreposição mantém esses arquivos, mas não remove obsoletos; revise o script de limpeza e execute com `--apply` após conferência. Nenhuma nova dependência ou mudança de versão foi introduzida nesta revisão.
 
 ## Subir no Windows (PowerShell)
 
@@ -45,11 +53,11 @@ Na primeira inicialização, os seeds são copiados para `dados/runtime/`. Sete 
 
 ## Verificar fluxo
 
-Splash → Boas-vindas → Entrar; testar cada perfil em sessão separada. As homes exibem somente Em construção. Testar cadastro novo com dados fictícios, credenciais inválidas, acesso sem sessão, logout e recuperação. O e-mail aparece no painel local; abrir o link e redefinir, verificar uso único e invalidar sessão antiga. Cadastro usa termos preview exclusivamente local, não oficiais. Google/Apple e foto continuam desabilitados; onboarding fora do escopo.
+Splash → Boas-vindas → Entrar; testar cada perfil em sessão separada. A Home Cliente possui pesquisa de profissionais e 15 páginas pós-Home em ambiente simulado; Home Advogado continua Em construção. Testar cadastro novo com dados fictícios, credenciais inválidas, acesso sem sessão, logout e recuperação. O e-mail aparece no painel local; abrir o link e redefinir, verificar uso único e invalidar sessão antiga. Cadastro usa termos preview exclusivamente local, não oficiais. Google/Apple e foto continuam desabilitados; onboarding fora do escopo.
 
 ## Estado persistente e laboratório
 
-Painel → Solicitações (laboratório) → SOL-DEMO-001 → selecionar aceita → Aplicar transição. O registro fica em `dados/runtime/database/solicitacoes.json`, com revisão e histórico. Reiniciar e conferir persistência. O endpoint interno GET `/mock/v1/database/solicitacoes` permite ao futuro repository consultar os registros com token interno. Este é um exemplo técnico, não uma implementação comercial de solicitações. Não há tela nem endpoint comercial de solicitações nesta fase. Quando a tela existir, o Back-end consulta o repository e o Front lê via API comercial, com revalidação após foco/ação e polling enquanto aguarda (intervalo inicial proposto 5s, encerrar ao desmontar ou atingir estado terminal). Não inventar dados no Front. A transição de painel simula ação externa de teste; não substitui autorização ou transição comercial real. A matriz de exemplo deve ser ajustada ao contrato aprovado quando chegar a funcionalidade.
+Painel → Solicitações (laboratório) → SOL-DEMO-001 → selecionar aceita → Aplicar transição. O registro fica em `dados/runtime/database/solicitacoes.json`, com revisão e histórico. Reiniciar e conferir persistência. O endpoint interno GET `/mock/v1/database/solicitacoes` permite ao futuro repository consultar os registros com token interno. O laboratório permanece independente dos registros comerciais `client-v1`. A área Cliente consulta `/api/cliente/area` e executa ações por `/api/cliente/acoes/:action`, via repository e Mock. Um ClientAreaProvider revalida a cada 5s enquanto o layout da área está montado, após foco e ações. O header, menu e snapshot são compartilhados durante a navegação. Não inventar dados no Front. A transição de painel simula ação externa de teste; não substitui autorização ou transição comercial real. A matriz de exemplo deve ser ajustada ao contrato aprovado quando chegar a funcionalidade.
 
 Para repetir a demonstração, habilite temporariamente MOCK_ALLOW_RESET=true na env do Mock, reinicie e use reset da coleção solicitacoes com confirmação. Não resete usuários sem autorização. Desabilite novamente depois.
 
@@ -72,3 +80,10 @@ No Front, NEXT_PUBLIC_API_URL continua apontando para API comercial; não aponta
 ## Documentação e limites
 
 Leia `AGENTS.md` e os três documentos normativos em `docs/`. O ZIP não inclui `.git`, dependências, segredos ou runtime. O Codex deve instalar, gerar lockfiles, executar checks e iniciar os processos locais, sem recriar as aplicações. O build e o teste HTTP integrado precisam ser executados na máquina local; testes unitários sem dependências foram executados no ambiente de geração. Não declare pronto para produção.
+
+## Fase 02 — Área Cliente
+Consulte `docs/AJ-CLIENTE-001.md` e `docs/area-cliente/analise-integrada.md`. Use `cliente@example.test` / `Teste@12345`. Home, solicitações, contatos, perfil, notificações, configurações e suporte foram incorporados em JSX explícito, sem interpretador de protótipos. Layout do App Router compartilhado em `src/app/cliente/layout.tsx`; wrappers `page.tsx` são componentes de servidor quando não precisam de interatividade. Não há integração real com WhatsApp, chamadas, Google Maps, exclusão de conta, OAB ou suporte externo. O mapa é ilustrativo e os termos são de referência.
+
+A quarta aplicação `advogadoja-engenharia` permanece independente, porta 3004; siga seu README. `Roadmap/index.html` pode ser aberto via Live Server; exporte seu armazenamento local antes de importar uma nova base.
+
+Validação desta revisão: 10 testes Mock, 5 testes Back, inspeção estrutural das 16 rotas, sintaxe TS/TSX e JS. Instalação offline falhou por dependência ausente no cache e DNS do registro npm indisponível. Build, typecheck completo, teste HTTP e homologação visual devem ser feitos localmente.

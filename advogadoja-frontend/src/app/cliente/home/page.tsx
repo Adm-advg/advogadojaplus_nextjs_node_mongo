@@ -1,6 +1,4 @@
- 'use client';
-import {withRoleAuth} from '@/app/withAuth';import {HomeShell} from '@/app/styles/home';
-function Home(){return <HomeShell>
-<h1>Em construção</h1>
-</HomeShell>}
-export default withRoleAuth(Home,['cliente']);
+import {Suspense} from "react";
+import Loading from "@/app/Loading";
+import {ClientHome} from "@/app/components/AreaCliente/screens/ClientHome";
+export default function Page(){return <Suspense fallback={<Loading/>}><ClientHome/></Suspense>}

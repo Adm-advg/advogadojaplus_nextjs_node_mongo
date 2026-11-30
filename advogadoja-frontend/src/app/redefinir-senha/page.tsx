@@ -1,13 +1,13 @@
 'use client';
 import React from 'react';
-import AuthHeader from '@/app/components/Headers/AuthHeader';
+import AppHeader from '@/app/components/Headers/AppHeader';
 import { ScreenStyle } from '@/app/styles/password_reset';
 import { useScreen } from '@/app/hooks/useScreen';
 import Loading from '@/app/Loading';
 export default function Page(){ const {draft,change,act,status,busy}=useScreen('password_reset'); return <>
 <ScreenStyle/>
 <div className={"auth-root screen-scroll"}>
-<AuthHeader/>
+<AppHeader variant="routes"/>
 <main className={"simple"}>
 <p className={"eyebrow"}>{"Recuperação de acesso"}</p>
 <h1 >{"Redefinir senha"}</h1>

@@ -1,1 +1,1 @@
-module.exports=Object.freeze({usuarios:'database/usuarios.json',mensagens:'email/mensagens.json',scenarios:'scenarios.json',solicitacoes:'database/solicitacoes.json'});
+module.exports=Object.freeze({usuarios:'database/usuarios.json',mensagens:'email/mensagens.json',scenarios:'scenarios.json',solicitacoes:'database/solicitacoes.json',area_cliente:'database/area_cliente.json',profissionais_cliente:'database/profissionais_cliente.json',client_migrations:'database/client_migrations.json'});

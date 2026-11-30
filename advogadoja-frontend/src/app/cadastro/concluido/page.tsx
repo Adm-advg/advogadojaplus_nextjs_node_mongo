@@ -1,13 +1,13 @@
 'use client';
 import React from 'react';
-import AuthHeader from '@/app/components/Headers/AuthHeader';
+import AppHeader from '@/app/components/Headers/AppHeader';
 import { ScreenStyle } from '@/app/styles/registration_complete';
 import { useScreen } from '@/app/hooks/useScreen';
 import Loading from '@/app/Loading';
 export default function Page(){ const {draft,change,act,status,busy}=useScreen('registration_complete'); if(!draft.accountTypeInline)return <main><h1>Nenhum cadastro concluído nesta sessão</h1><a href="/entrar">Ir para o acesso</a></main>; return <>
 <ScreenStyle/>
 <div className={"auth-root screen-scroll"}>
-<AuthHeader/>
+<AppHeader variant="routes"/>
 <section className={"registration registration--success"}>
 <div className={"registration__shell success-shell"}>
 <div className={"success-mark"} aria-hidden={"true"}>{"✓"}</div>

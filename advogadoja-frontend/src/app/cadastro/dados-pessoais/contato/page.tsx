@@ -1,13 +1,13 @@
 'use client';
 import React from 'react';
-import AuthHeader from '@/app/components/Headers/AuthHeader';
+import AppHeader from '@/app/components/Headers/AppHeader';
 import { ScreenStyle } from '@/app/styles/contact';
 import { useScreen } from '@/app/hooks/useScreen';
 import Loading from '@/app/Loading';
 export default function Page(){ const {draft,change,act,status,busy}=useScreen('contact'); return <>
 <ScreenStyle/>
 <div className={"auth-root screen-scroll"}>
-<AuthHeader/>
+<AppHeader variant="routes"/>
 <section className={"registration"}>
 <div className={"registration__shell"}>
 <div className={"registration__intro"}>
