@@ -1,0 +1,1 @@
+const config={compiler:{styledComponents:true},async rewrites(){return [{source:'/workspace-legado/dados/:id.json',destination:'/api/raw/:id'},{source:'/dados/:id.json',destination:'/api/raw/:id'}]}};export default config;

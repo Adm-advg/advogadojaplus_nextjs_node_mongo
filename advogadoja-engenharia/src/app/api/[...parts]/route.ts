@@ -1,0 +1,13 @@
+import {NextRequest,NextResponse} from 'next/server';
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {createStore,ids} from '../../lib/persistencia/store.cjs';
+export const runtime='nodejs';export const dynamic='force-dynamic';
+const store=createStore(process.cwd(),process.env.ENGINEERING_DATA_DIR||'dados',process.env.ENGINEERING_BACKUP_DIR||'backups');
+const reply=(d:unknown,status=200)=>NextResponse.json(d,{status,headers:{'Cache-Control':'no-store'}});
+function check(r:NextRequest,mut=false){const host=r.headers.get('host')||'';if(!/^(localhost|127\.0\.0\.1)(:3004)?$/.test(host))throw Object.assign(new Error('Host não autorizado'),{status:403});if(mut&&(r.headers.get('origin')!==`http://${host}`||r.headers.get('x-eng-write')!=='1'))throw Object.assign(new Error('Origem não autorizada'),{status:403})}
+function err(e:unknown){const x=e as {status?:number,message?:string,code?:string};return reply({erro:x.status?x.message:x.code==='ENOENT'?'Registro não encontrado':'Falha de persistência'},x.status|| (x.code==='ENOENT'?404:500))}
+type Ctx={params:{parts:string[]}};
+export async function GET(r:NextRequest,{params}:Ctx){try{check(r);const [a,id,...tail]=params.parts;if(tail.length)return reply({erro:'Rota desconhecida'},404);if(a==='modulos'&&!id)return reply(JSON.parse(await readFile(path.join(process.cwd(),'public/workspace-legado/modulos.json'),'utf8')));if(a==='exportar'&&!id)return reply({versao:1,exportadoEm:new Date().toISOString(),fontes:await Promise.all(ids.map(id=>store.read(id)))});if(a==='dados'&&id)return reply(await store.read(id));if(a==='raw'&&id)return reply((await store.read(id)).dados);if(a==='backups'&&id)return reply(await store.backups(id));return reply({erro:'Rota desconhecida'},404)}catch(e){return err(e)}}
+async function mutate(r:NextRequest,{params}:Ctx){try{check(r,true);const [a,id,op,...tail]=params.parts;if(tail.length||!id)return reply({erro:'Rota desconhecida'},404);if(Number(r.headers.get('content-length')||0)>32*1024*1024)return reply({erro:'Limite de payload'},413);const text=await r.text();if(Buffer.byteLength(text)>32*1024*1024)return reply({erro:'Limite de payload'},413);let b;try{b=JSON.parse(text)}catch{return reply({erro:'JSON inválido'},400)}if(!b||typeof b.revisaoEsperada!=='string')return reply({erro:'Revisão obrigatória'},400);if(a==='dados'&&((r.method==='PUT'&&!op)||(r.method==='POST'&&op==='importar')))return reply(await store.write(id,b.revisaoEsperada,b.dados));if(a==='backups'&&op==='restaurar'&&r.method==='POST'&&typeof b.backup==='string')return reply(await store.restore(id,b.backup,b.revisaoEsperada));return reply({erro:'Rota desconhecida'},404)}catch(e){return err(e)}}
+export const PUT=mutate;export const POST=mutate;

@@ -1,0 +1,109 @@
+{
+  "versao": 1,
+  "moduloInicial": "data",
+  "modulos": [
+    {
+      "id": "data",
+      "nome": "Dados",
+      "ordem": 1,
+      "ativo": true,
+      "moduloInicial": "diagrama_uml_er",
+      "submodulos": [
+        {
+          "id": "diagrama_uml_er",
+          "nome": "Diagrama UML / ER",
+          "ordem": 1,
+          "ativo": true,
+          "dados": [
+            "sql_nosql",
+            "telas_e_dados"
+          ],
+          "rota": "diagram"
+        },
+        {
+          "id": "tabelas",
+          "nome": "Tabelas",
+          "ordem": 2,
+          "ativo": true,
+          "dados": [
+            "sql_nosql",
+            "telas_e_dados"
+          ],
+          "rota": "tables"
+        },
+        {
+          "id": "telas_e_dados",
+          "nome": "Telas e dados",
+          "ordem": 3,
+          "ativo": true,
+          "dados": [
+            "sql_nosql",
+            "telas_e_dados"
+          ],
+          "rota": "screens"
+        },
+        {
+          "id": "sql_nosql",
+          "nome": "SQL / NoSQL",
+          "ordem": 4,
+          "ativo": true,
+          "dados": [
+            "sql_nosql",
+            "telas_e_dados"
+          ],
+          "rota": "sql"
+        }
+      ]
+    },
+    {
+      "id": "editor_documentacao",
+      "nome": "Documentação",
+      "ordem": 5,
+      "ativo": true,
+      "dados": [
+        "editor_documentacao"
+      ],
+      "submenu": true,
+      "dadosIsolados": true,
+      "acoesProprias": true,
+      "estiloIsolado": true
+    },
+    {
+      "id": "contratos_em_desenvolvimento",
+      "nome": "Contratos em desenvolvimento",
+      "ordem": 6,
+      "ativo": true,
+      "dados": [],
+      "submenu": true,
+      "acoesProprias": true,
+      "estiloIsolado": true
+    },
+    {
+      "id": "telas_e_jornadas",
+      "nome": "Telas e Jornadas",
+      "ordem": 7,
+      "ativo": true,
+      "dados": [
+        "contrato_aplicacao",
+        "documentos_telas"
+      ],
+      "submenu": true,
+      "dadosIsolados": true,
+      "acoesProprias": true,
+      "estiloIsolado": true
+    },
+    {
+      "id": "analise_requisitos",
+      "nome": "Análise de Requisitos",
+      "ordem": 8,
+      "ativo": true,
+      "dados": [
+        "analise_requisitos"
+      ],
+      "submenu": true,
+      "dadosIsolados": true,
+      "acoesProprias": true,
+      "estiloIsolado": true
+    }
+  ]
+}

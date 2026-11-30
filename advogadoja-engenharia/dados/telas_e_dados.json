@@ -1,0 +1,986 @@
+{
+  "telas": [
+    {
+      "id": "auth.inicializacao.splash",
+      "nome": "Splash",
+      "jornada": "Acesso público",
+      "itens": [
+        {
+          "direcao": "Saída",
+          "nome": "Estado da sessão",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta a confirmar"
+        }
+      ],
+      "visual": [],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.inicializacao.boas_vindas",
+      "nome": "Boas-vindas",
+      "jornada": "Acesso público",
+      "itens": [
+        {
+          "direcao": "Saída",
+          "nome": "Escolha de continuar",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta a confirmar"
+        }
+      ],
+      "visual": [],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.sessao.entrar",
+      "nome": "Entrar",
+      "jornada": "Acesso público",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "E-mail",
+          "tabela": "users",
+          "campo": "email",
+          "operacao": "Consultar",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Senha",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Sessão autenticada ou erro",
+          "tabela": "users",
+          "campo": "",
+          "operacao": "Consultar",
+          "observacao": "Proposta a confirmar"
+        }
+      ],
+      "visual": [
+        "E-mail",
+        "Senha"
+      ],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.cadastro.tipo_conta",
+      "nome": "Tipo de conta",
+      "jornada": "Cadastro comum",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "Tipo de conta",
+          "tabela": "user_profiles",
+          "campo": "profile_type",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Tipo de conta selecionado",
+          "tabela": "user_profiles",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta a confirmar"
+        }
+      ],
+      "visual": [
+        "Tipo de conta"
+      ],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.cadastro.identificacao",
+      "nome": "Identificação",
+      "jornada": "Cadastro comum",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "Nome",
+          "tabela": "users",
+          "campo": "name",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Sobrenome",
+          "tabela": "users",
+          "campo": "last_name",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Nome de usuário",
+          "tabela": "users",
+          "campo": "username",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "CPF",
+          "tabela": "users",
+          "campo": "cpf",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Data de nascimento",
+          "tabela": "users",
+          "campo": "birth_date",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Gênero",
+          "tabela": "users",
+          "campo": "gender",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Foto de perfil",
+          "tabela": "users",
+          "campo": "photo_url",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Dados de identificação",
+          "tabela": "users",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta a confirmar"
+        }
+      ],
+      "visual": [
+        "Nome",
+        "Sobrenome",
+        "Nome de usuário",
+        "CPF",
+        "Data de nascimento",
+        "Gênero",
+        "Foto de perfil"
+      ],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.cadastro.contato",
+      "nome": "Contato",
+      "jornada": "Cadastro comum",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "E-mail",
+          "tabela": "users",
+          "campo": "email",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Telefone com DDI",
+          "tabela": "users",
+          "campo": "phone",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Dados de contato",
+          "tabela": "users",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta a confirmar"
+        }
+      ],
+      "visual": [
+        "E-mail",
+        "Telefone com DDI"
+      ],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.cadastro.endereco",
+      "nome": "Endereço",
+      "jornada": "Cadastro comum",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "CEP",
+          "tabela": "user_addresses",
+          "campo": "zip_code",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Logradouro",
+          "tabela": "user_addresses",
+          "campo": "street",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Número",
+          "tabela": "user_addresses",
+          "campo": "number",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Complemento",
+          "tabela": "user_addresses",
+          "campo": "complement",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Bairro",
+          "tabela": "user_addresses",
+          "campo": "district",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Cidade",
+          "tabela": "user_addresses",
+          "campo": "city",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "UF",
+          "tabela": "user_addresses",
+          "campo": "state",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "País",
+          "tabela": "user_addresses",
+          "campo": "country",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Endereço preenchido",
+          "tabela": "user_addresses",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta a confirmar"
+        }
+      ],
+      "visual": [
+        "CEP",
+        "Logradouro",
+        "Número",
+        "Complemento",
+        "Bairro",
+        "Cidade",
+        "UF",
+        "País"
+      ],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.cadastro.seguranca",
+      "nome": "Acesso e segurança",
+      "jornada": "Cadastro comum",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "Senha",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Confirmar senha",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Credenciais para serviço de autenticação",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta a confirmar"
+        }
+      ],
+      "visual": [
+        "Senha",
+        "Confirmar senha"
+      ],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.cadastro.consentimentos",
+      "nome": "Termos e privacidade",
+      "jornada": "Cadastro comum",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "Aceite dos termos e política",
+          "tabela": "user_consents",
+          "campo": "granted",
+          "operacao": "Temporário",
+          "observacao": "Proposta; revisar persistência"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Consentimento registrado no rascunho",
+          "tabela": "user_consents",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Proposta a confirmar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Documentos vigentes",
+          "tabela": "legal_documents",
+          "campo": "",
+          "operacao": "Consultar",
+          "observacao": "Proposta"
+        }
+      ],
+      "visual": [
+        "Aceite dos termos e política"
+      ],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.cadastro.revisao",
+      "nome": "Revisão",
+      "jornada": "Cadastro comum",
+      "itens": [
+        {
+          "direcao": "Saída",
+          "nome": "Confirmação do cadastro",
+          "tabela": "users",
+          "campo": "",
+          "operacao": "Inserir",
+          "observacao": "Proposta a confirmar"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Dados confirmados",
+          "tabela": "user_addresses",
+          "campo": "",
+          "operacao": "Inserir",
+          "observacao": "Momento da gravação a confirmar"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Dados confirmados",
+          "tabela": "user_profiles",
+          "campo": "",
+          "operacao": "Inserir",
+          "observacao": "Momento da gravação a confirmar"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Dados confirmados",
+          "tabela": "user_consents",
+          "campo": "",
+          "operacao": "Inserir",
+          "observacao": "Momento da gravação a confirmar"
+        }
+      ],
+      "visual": [],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "auth.cadastro.concluido",
+      "nome": "Cadastro concluído",
+      "jornada": "Cadastro comum",
+      "itens": [
+        {
+          "direcao": "Saída",
+          "nome": "Resultado da criação da conta",
+          "tabela": "users",
+          "campo": "",
+          "operacao": "Consultar",
+          "observacao": "Proposta a confirmar"
+        }
+      ],
+      "visual": [],
+      "descricao": "Mapeamento inicial proposto"
+    },
+    {
+      "id": "professional_profile",
+      "nome": "Perfil público do profissional",
+      "jornada": "Cliente / Profissionais e solicitações",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "Profissional selecionado",
+          "tabela": "professional_public_profiles",
+          "campo": "id",
+          "operacao": "Consultar",
+          "observacao": "Contexto de navegação; não usar ID mock como UUID."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Nome público",
+          "tabela": "professional_public_profiles",
+          "campo": "display_name",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "OAB",
+          "tabela": "professional_public_profiles",
+          "campo": "oab_number",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "UF da OAB",
+          "tabela": "professional_public_profiles",
+          "campo": "oab_uf",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Validação da OAB",
+          "tabela": "professional_public_profiles",
+          "campo": "oab_validation_status",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Áreas",
+          "tabela": "professional_public_profiles",
+          "campo": "practice_areas",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Disponibilidade",
+          "tabela": "professional_public_profiles",
+          "campo": "availability_status",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Localização pública",
+          "tabela": "professional_public_profiles",
+          "campo": "public_city",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "UF pública",
+          "tabela": "professional_public_profiles",
+          "campo": "public_state",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Resumo público",
+          "tabela": "professional_public_profiles",
+          "campo": "summary",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Avaliações e médias",
+          "tabela": "request_reviews",
+          "campo": "",
+          "operacao": "Consultar",
+          "observacao": "Agregação e publicação pendentes; sem gravar médias fictícias."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Status da solicitação",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Telefone/canal direto",
+          "tabela": "users",
+          "campo": "phone",
+          "operacao": "Consultar",
+          "observacao": "Mapeamento candidato; somente após aceite autorizado; canal WhatsApp específico ainda não definido."
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Solicitar contato",
+          "tabela": "contact_requests",
+          "campo": "",
+          "operacao": "Inserir",
+          "observacao": "Identidade e estado pending; tipo e área a confirmar."
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Cancelar solicitação",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Atualizar",
+          "observacao": "Apenas pendente; proposta."
+        }
+      ],
+      "visual": [
+        "Nome",
+        "OAB",
+        "Áreas",
+        "Disponibilidade",
+        "Resumo",
+        "Contato",
+        "Avaliações"
+      ],
+      "descricao": "Mapeamento proposto a partir da prévia. Banco de dados e regras de persistência não homologados."
+    },
+    {
+      "id": "client_requests",
+      "nome": "Minhas solicitações",
+      "jornada": "Cliente / Profissionais e solicitações",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "Solicitações do cliente",
+          "tabela": "contact_requests",
+          "campo": "",
+          "operacao": "Consultar",
+          "observacao": "Somente registros do cliente autenticado."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Área",
+          "tabela": "contact_requests",
+          "campo": "area",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Tipo",
+          "tabela": "contact_requests",
+          "campo": "request_type",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Data",
+          "tabela": "contact_requests",
+          "campo": "created_at",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Status da solicitação",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Filtro de status",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Somente estado da interface."
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Solicitação selecionada",
+          "tabela": "contact_requests",
+          "campo": "id",
+          "operacao": "Temporário",
+          "observacao": "Não grava seleção no banco."
+        }
+      ],
+      "visual": [
+        "Filtros",
+        "Área",
+        "Tipo e data",
+        "Status",
+        "Identificador"
+      ],
+      "descricao": "Mapeamento proposto a partir da prévia. Banco de dados e regras de persistência não homologados."
+    },
+    {
+      "id": "client_request_detail",
+      "nome": "Detalhe da solicitação",
+      "jornada": "Cliente / Profissionais e solicitações",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "ID da solicitação selecionada",
+          "tabela": "contact_requests",
+          "campo": "id",
+          "operacao": "Consultar",
+          "observacao": "Contexto temporário da navegação; autorização a validar."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Status da solicitação",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Área",
+          "tabela": "contact_requests",
+          "campo": "area",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Profissional",
+          "tabela": "professional_public_profiles",
+          "campo": "display_name",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Resumo da solicitação",
+          "tabela": "contact_requests",
+          "campo": "description",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Avaliação registrada",
+          "tabela": "request_reviews",
+          "campo": "",
+          "operacao": "Consultar",
+          "observacao": "Deriva estado avaliada; não duplica status persistido."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Telefone/canal direto",
+          "tabela": "users",
+          "campo": "phone",
+          "operacao": "Consultar",
+          "observacao": "Mapeamento candidato; somente após aceite autorizado; canal WhatsApp específico ainda não definido."
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Cancelar solicitação",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Atualizar",
+          "observacao": "Somente pending; proposta."
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Destino da ação",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "WhatsApp, encerrar, avaliar ou suporte; depende do estado."
+        }
+      ],
+      "visual": [
+        "Área",
+        "Status",
+        "Profissional",
+        "Resumo",
+        "Ações condicionais",
+        "Avaliação registrada"
+      ],
+      "descricao": "Mapeamento proposto a partir da prévia. Banco de dados e regras de persistência não homologados."
+    },
+    {
+      "id": "client_contacts",
+      "nome": "Contatos liberados",
+      "jornada": "Cliente / Profissionais e solicitações",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "Solicitações aceitas",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Consultar",
+          "observacao": "Somente aceitas ativas, proposta."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Profissional",
+          "tabela": "professional_public_profiles",
+          "campo": "display_name",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Área",
+          "tabela": "contact_requests",
+          "campo": "area",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Solicitação selecionada",
+          "tabela": "contact_requests",
+          "campo": "id",
+          "operacao": "Temporário",
+          "observacao": "Proposta a revisar"
+        }
+      ],
+      "visual": [
+        "Nome do profissional",
+        "Área",
+        "Contato liberado"
+      ],
+      "descricao": "Mapeamento proposto a partir da prévia. Banco de dados e regras de persistência não homologados."
+    },
+    {
+      "id": "external_contact_notice",
+      "nome": "Aviso antes do WhatsApp",
+      "jornada": "Cliente / Profissionais e solicitações",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "ID da solicitação selecionada",
+          "tabela": "contact_requests",
+          "campo": "id",
+          "operacao": "Consultar",
+          "observacao": "Contexto temporário da navegação; autorização a validar."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Status da solicitação",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Telefone/canal direto",
+          "tabela": "users",
+          "campo": "phone",
+          "operacao": "Consultar",
+          "observacao": "Mapeamento candidato; somente após aceite autorizado; canal WhatsApp específico ainda não definido."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Página de origem",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Retorno à origem; sem armazenamento persistente."
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Confirmação de abertura externa",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Simulação; sem chamada real."
+        }
+      ],
+      "visual": [
+        "Aviso de canal externo",
+        "Abrir WhatsApp"
+      ],
+      "descricao": "Mapeamento proposto a partir da prévia. Banco de dados e regras de persistência não homologados."
+    },
+    {
+      "id": "request_close",
+      "nome": "Encerrar solicitação",
+      "jornada": "Cliente / Profissionais e solicitações",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "ID da solicitação selecionada",
+          "tabela": "contact_requests",
+          "campo": "id",
+          "operacao": "Consultar",
+          "observacao": "Contexto temporário da navegação; autorização a validar."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Status da solicitação",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Motivos do encerramento",
+          "tabela": "contact_requests",
+          "campo": "close_reasons",
+          "operacao": "Temporário",
+          "observacao": "Seleção múltipla; mínimo um na prévia, regra pendente."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Observação opcional",
+          "tabela": "contact_requests",
+          "campo": "close_note",
+          "operacao": "Temporário",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Status encerrada",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Atualizar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Motivos de encerramento",
+          "tabela": "contact_requests",
+          "campo": "close_reasons",
+          "operacao": "Atualizar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Observação",
+          "tabela": "contact_requests",
+          "campo": "close_note",
+          "operacao": "Atualizar",
+          "observacao": "Proposta a revisar"
+        }
+      ],
+      "visual": [
+        "Motivos",
+        "Observação opcional",
+        "Encerrar solicitação"
+      ],
+      "descricao": "Mapeamento proposto a partir da prévia. Banco de dados e regras de persistência não homologados."
+    },
+    {
+      "id": "experience_review",
+      "nome": "Avaliar experiência",
+      "jornada": "Cliente / Profissionais e solicitações",
+      "itens": [
+        {
+          "direcao": "Entrada",
+          "nome": "ID da solicitação selecionada",
+          "tabela": "contact_requests",
+          "campo": "id",
+          "operacao": "Consultar",
+          "observacao": "Contexto temporário da navegação; autorização a validar."
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Status da solicitação",
+          "tabela": "contact_requests",
+          "campo": "status",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Nome do profissional",
+          "tabela": "professional_public_profiles",
+          "campo": "display_name",
+          "operacao": "Consultar",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Nota geral",
+          "tabela": "request_reviews",
+          "campo": "overall_rating",
+          "operacao": "Temporário",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Clareza",
+          "tabela": "request_reviews",
+          "campo": "clarity_rating",
+          "operacao": "Temporário",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Tempo de resposta",
+          "tabela": "request_reviews",
+          "campo": "response_time_rating",
+          "operacao": "Temporário",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Entrada",
+          "nome": "Comentário opcional",
+          "tabela": "request_reviews",
+          "campo": "comment",
+          "operacao": "Temporário",
+          "observacao": "Proposta a revisar"
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Avaliação registrada",
+          "tabela": "request_reviews",
+          "campo": "",
+          "operacao": "Inserir",
+          "observacao": "Uma por solicitação encerrada; notas 1–5; proposta."
+        },
+        {
+          "direcao": "Saída",
+          "nome": "Pular avaliação",
+          "tabela": "",
+          "campo": "",
+          "operacao": "Temporário",
+          "observacao": "Sem registro de avaliação."
+        }
+      ],
+      "visual": [
+        "Profissional",
+        "Nota geral",
+        "Clareza",
+        "Tempo de resposta",
+        "Comentário opcional"
+      ],
+      "descricao": "Mapeamento proposto a partir da prévia. Banco de dados e regras de persistência não homologados."
+    }
+  ]
+}
