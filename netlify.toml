@@ -1,0 +1,6 @@
+# Site Portal + Roadmap: root of the repository.
+[build]
+  command = "node scripts/build-portal.cjs"
+  publish = "dist-portal"
+[build.environment]
+  NODE_VERSION = "22"

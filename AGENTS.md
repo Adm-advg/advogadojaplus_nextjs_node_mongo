@@ -1,7 +1,7 @@
 # AGENTS.md — instruções ao Codex
 
 ## Missão desta execução
-Subir e validar as três aplicações comerciais e a Central de Engenharia independente. A fase 02 inclui Home Cliente e suas 15 páginas pós-Home; não implementar novos blocos sem instrução do usuário. Não criar nova arquitetura, não implementar onboarding ou Home Advogado nesta fase, não ativar Atlas, SMTP, Google ou serviços pagos. Não alterar o Projeto 11 original. Não instalar bibliotecas fora do catálogo sem justificar e pedir autorização. Não fazer push, deploy ou publicar segredos.
+Subir e validar as três aplicações comerciais e a Central de Engenharia independente. A fase 02 inclui Home Cliente e suas 15 páginas pós-Home; não implementar novos blocos sem instrução do usuário. Não criar nova arquitetura, não implementar onboarding ou Home Advogado nesta fase, não ativar Atlas, SMTP, Google ou serviços pagos. Não alterar o Projeto 11 original. Não instalar bibliotecas fora do catálogo sem justificar e pedir autorização. Não fazer push ou publicar segredos. Deploy de homologação somente quando autorizado expressamente e seguindo AJ-DEPLOY-002; nunca publicar ambiente comercial real nesta fase.
 
 ## Passo 1 — preparar
 Se o ZIP foi sobreposto a um checkout existente, leia `docs/ATUALIZACAO_LOCAL.md`. Execute `node scripts/limpar-legado-fase02.cjs` (simulação); após revisão, `node scripts/limpar-legado-fase02.cjs --apply`. Não exclua arquivos modificados localmente nem dados do usuário. Execute `node scripts/check-next-architecture.cjs` antes de validar o Front.
@@ -27,3 +27,6 @@ Cada tela nova é analisada nos três projetos: criar/atualizar/reutilizar/não 
 
 ## Decisão AJ-NEXT-001 — expansão futura
 As rotas de onboarding terão layout Board próprio; não inseri-las sob um layout Home que injete menu e notificações. Caso compartilhem prefixo, planejar route groups do App Router antes de implementar. Não implementar esta etapa sem nova instrução.
+
+## Publicação de homologação — AJ-DEPLOY-002
+Leia `docs/AJ-DEPLOY-001.md` (plano) e `docs/DEPLOY_EXECUCAO.md` (implementação e sequência atual, prevalece nas decisões de hospedagem). Os adapters, Portal, RLS e configs estão preparados como candidatos a validação. Não reimplementar do zero; configurar contas/credenciais externas, executar SQL/seed e validar. Preserve execução local e não exponha dados internos. Nenhum serviço foi publicado.

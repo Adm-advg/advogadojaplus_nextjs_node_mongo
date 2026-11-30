@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
     "format": "prettier --write src",
-    "test": "node --test test/*.test.cjs"
+    "test": "node --test test/*.test.cjs",
+    "start:online": "next start -H 0.0.0.0"
   },
   "dependencies": {
     "next": "^14.2.35",

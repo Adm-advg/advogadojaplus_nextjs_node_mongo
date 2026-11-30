@@ -1,0 +1,10 @@
+{
+ "schema":"aj-portal-v1",
+ "aplicacoes":[
+ {"id":"frontend","titulo":"Aplicação comercial","descricao":"Next.js · cliente e advogado","local":"http://localhost:3000","online":""},
+ {"id":"backend","titulo":"Back-end","descricao":"API Express · verificação de saúde","local":"http://localhost:3002/health","online":""},
+ {"id":"mock","titulo":"Mock Server","descricao":"Painel administrativo · token próprio","local":"http://localhost:3003/painel/","online":""},
+ {"id":"engenharia","titulo":"Projeto 11","descricao":"Central de Engenharia independente","local":"http://localhost:3004","online":""},
+ {"id":"roadmap","titulo":"Roadmap","descricao":"Checklist e padrões","local":"../Roadmap/index.html","online":"../Roadmap/index.html"}
+ ]
+}

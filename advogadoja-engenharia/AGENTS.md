@@ -6,3 +6,5 @@
 4. Preserve todos os IDs, seis fontes, layouts internos, registros e motores. Não reescreva módulos para React sem homologação individual. Registre lacunas do interpretador das sete telas novas. Não promova regras pendentes a aprovadas.
 5. Mantenha o servidor local em execução na porta 3004 se possível, informe URL, comandos, resultados, erros e correções. Caso a porta esteja ocupada, informe antes de mudar configuração.
 6. Ao acrescentar módulos, atualize modulos.json, mantenha contrato registrarModulo e registre fontes autorizadas e esquema. Use docs/AJ-ENG-001 como norma.
+
+7. Publicação autorizada exclusivamente em homologação conforme ../docs/DEPLOY_EXECUCAO.md. Preservar store local e selecionar adapter Supabase no ambiente online, proteger todo workspace/API com guarda própria, validar backup e revisão.

@@ -1,0 +1,11 @@
+# Site comercial separado: base directory advogadoja-frontend.
+[build]
+  command = "npm run build"
+  publish = ".next"
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_PUBLIC_API_URL = "/"
+  AJ_DEPLOY_MODE = "homologacao"
+  NEXT_PUBLIC_AJ_HOMOLOGATION = "true"
+  NEXT_PUBLIC_DEV_LEGAL_PREVIEW = "true"
+  NEXT_PUBLIC_LEGAL_VERSION = "development-preview"

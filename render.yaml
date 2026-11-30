@@ -1,0 +1,95 @@
+# Homologação com dados fictícios. Revisar cotas antes de aplicar.
+services:
+  - type: web
+    name: advogadoja-mock-hml
+    runtime: node
+    plan: free
+    rootDir: advogadoja-mock
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: AJ_DEPLOY_MODE
+        value: homologacao
+      - key: HOST
+        value: 0.0.0.0
+      - key: MOCK_PERSISTENCE
+        value: supabase
+      - key: MOCK_ALLOW_RESET
+        value: 'false'
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVER_KEY
+        sync: false
+      - key: MOCK_INTERNAL_TOKEN
+        generateValue: true
+      - key: MOCK_ADMIN_TOKEN
+        generateValue: true
+  - type: web
+    name: advogadoja-backend-hml
+    runtime: node
+    plan: free
+    rootDir: advogadoja-backend
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: AJ_DEPLOY_MODE
+        value: homologacao
+      - key: HOST
+        value: 0.0.0.0
+      - key: DATABASE_PROVIDER
+        value: mock
+      - key: EMAIL_PROVIDER
+        value: mock
+      - key: MOCK_INTERNAL_TOKEN
+        fromService:
+          type: web
+          name: advogadoja-mock-hml
+          envVarKey: MOCK_INTERNAL_TOKEN
+      - key: MOCK_API_URL
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: AUTH_JWT
+        generateValue: true
+      - key: AJ_PROXY_TOKEN
+        generateValue: true
+      - key: LEGAL_VERSION
+        value: development-preview
+  - type: web
+    name: advogadoja-engenharia-hml
+    runtime: node
+    plan: free
+    rootDir: advogadoja-engenharia
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:online
+    healthCheckPath: /health
+    autoDeployTrigger: 'off'
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: NODE_ENV
+        value: production
+      - key: AJ_DEPLOY_MODE
+        value: homologacao
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVER_KEY
+        sync: false
+      - key: AJ_GATE_USER
+        sync: false
+      - key: AJ_GATE_PASSWORD
+        sync: false
+      - key: ENGINEERING_PUBLIC_ORIGIN
+        sync: false

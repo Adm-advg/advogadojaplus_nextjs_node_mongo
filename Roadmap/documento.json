@@ -343,6 +343,28 @@
             "filhos": []
           }
         ]
+      },
+      {
+        "id": "deploy-hml",
+        "titulo": "Publicação online — preparação",
+        "texto": "Código preparado; ambiente externo e homologação ainda pendentes.",
+        "concluido": false,
+        "filhos": [
+          {
+            "id": "deploy-code",
+            "titulo": "Configurações e adapters preparados",
+            "texto": "Netlify, Render, Portal, Roadmap e Mock remoto. Sem publicação.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "deploy-external",
+            "titulo": "Configuração externa e homologação",
+            "texto": "Criar contas, SQL/seed, URLs, segredos e validar.",
+            "concluido": false,
+            "filhos": []
+          }
+        ]
       }
     ],
     "app-spec": [
@@ -486,6 +508,13 @@
         "texto": "Usar page.tsx e layout.tsx do App Router, componentes TSX explícitos, props e estados tipados, next/link e next/navigation. Header/menu e autenticação por área no layout. Um Provider de domínio para snapshot e mutações via API. Um mapa de rotas em src/app/utils/routes.ts. Proibido usar o motor de protótipos, interpretador de expressões/atributos/eventos ou React Router. JSON de telas é material de especificação, não runtime comercial. Projeto 11 continua independente. Onboarding requer layout Board próprio. Não declarar homologação antes de build e teste visual/HTTP.",
         "concluido": false,
         "filhos": []
+      },
+      {
+        "id": "deploy-spec",
+        "titulo": "AJ-DEPLOY-002 — hospedagem de homologação",
+        "texto": "Netlify: Portal/Roadmap e Front em sites distintos. Render: Back, Mock e Engenharia. Supabase JSONB, revisão atômica, Auth/RLS para ferramentas estáticas. Proxy same-origin e credenciais separadas. Local mantém adapters anteriores. Sem dados reais. Ver docs/DEPLOY_EXECUCAO.md.",
+        "concluido": true,
+        "filhos": []
       }
     ],
     "eng-check": [
@@ -552,6 +581,13 @@
         "texto": "Entrega anterior: Next.js hospedando workspace original, API de persistência inicial e backups. Build e testes de navegador não confirmados; não representa migração React concluída.",
         "concluido": true,
         "filhos": []
+      },
+      {
+        "id": "eng-deploy-code",
+        "titulo": "Adapter Supabase preparado",
+        "texto": "Código candidato a homologação; SQL, seed e publicação externos pendentes.",
+        "concluido": true,
+        "filhos": []
       }
     ],
     "eng-spec": [
@@ -588,6 +624,13 @@
         "titulo": "Separação documental e fontes canônicas",
         "texto": "Projeto 11 não consome o Mock Server nem a API comercial. Seis JSONs principais e registro modulos.json; preservar IDs, contratos e documentos. Seções/subseções independentes da ordem. Importação parcial, exportação individual e backups. Motores antigos só serão retirados quando a alternativa canônica estiver validada.",
         "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "eng-deploy-spec",
+        "titulo": "Persistência online de engenharia",
+        "texto": "Supabase como fonte canônica online, JSON físico local, revisão otimista e backups remotos. Guarda HTTP Basic própria. Ver AJ-DEPLOY-002.",
+        "concluido": true,
         "filhos": []
       }
     ]

@@ -87,3 +87,6 @@ Consulte `docs/AJ-CLIENTE-001.md` e `docs/area-cliente/analise-integrada.md`. Us
 A quarta aplicação `advogadoja-engenharia` permanece independente, porta 3004; siga seu README. `Roadmap/index.html` pode ser aberto via Live Server; exporte seu armazenamento local antes de importar uma nova base.
 
 Validação desta revisão: 10 testes Mock, 5 testes Back, inspeção estrutural das 16 rotas, sintaxe TS/TSX e JS. Instalação offline falhou por dependência ausente no cache e DNS do registro npm indisponível. Build, typecheck completo, teste HTTP e homologação visual devem ser feitos localmente.
+
+## Publicação online (homologação)
+Consulte [AJ-DEPLOY-002](docs/DEPLOY_EXECUCAO.md) e [Supabase](supabase/README.md). Portal e Roadmap locais podem ser acessados por Live Server na raiz (Portal/index.html). A publicação usa dois sites Netlify e três serviços Render; Supabase é a persistência das ferramentas e do Mock. O ambiente local permanece independente. Nenhum serviço publicado ou credencial real incluída.
