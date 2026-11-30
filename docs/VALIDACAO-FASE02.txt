@@ -1,0 +1,6 @@
+Mock: 10/10
+Back: 5/5
+Sintaxe Front: 111 TS/TSX sem diagnosticos de transpilacao
+Node --check: OK
+16 rotas e layout compartilhado verificados
+Dependencias: npm ci --offline falhou ENOTCACHED. Build, typecheck completo, lint, HTTP e navegador pendentes.

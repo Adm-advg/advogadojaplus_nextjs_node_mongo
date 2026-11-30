@@ -1,0 +1,5 @@
+'use client';
+import {useRouter,useSearchParams} from 'next/navigation';
+import {Main,Card,Missing,Go,useRequest,requestPath} from '../ui';
+import {routes} from '@/app/utils/routes';
+export function ExternalContactNotice(){const r=useRequest(),router=useRouter(),q=useSearchParams();if(!r)return <Missing/>;const back=q.get('return')==='professional_profile'?routes.professional_profile+'?professional='+encodeURIComponent(r.professional.id):requestPath(routes.client_request_detail,r);return <Main><Card><h2>Contato externo</h2><p>Honorários, documentos, contrato e condições de atendimento são tratados diretamente entre Cliente e Advogado.</p></Card><Card><h3>Sem pagamento de honorários no app</h3><p>A plataforma não recebe percentual da relação profissional.</p><p className="ajc-note">Ambiente simulado: nenhum WhatsApp será aberto.</p><button className="ajc-primary" disabled={r.status!=='accepted'} onClick={()=>{window.alert('Contato simulado. Nenhuma mensagem foi enviada.');router.push(back)}}>Simular abertura do WhatsApp</button></Card><Go to={back}>← Voltar</Go></Main>}

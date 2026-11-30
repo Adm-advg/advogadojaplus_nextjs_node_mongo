@@ -1,0 +1,140 @@
+[
+  {
+    "id": "AJ-1042",
+    "area": "Criminal",
+    "summary": "Contato prioritário · Hoje, 14:20",
+    "status": "pending",
+    "professional": {
+      "id": "ana",
+      "initials": "AS",
+      "name": "Dra. Ana Souza",
+      "oab": "OAB/SP 123456",
+      "areasCsv": "criminal,civel",
+      "areaLabels": "Criminal · Cível",
+      "type": "prioritario",
+      "status": "online",
+      "statusLabel": "ONLINE",
+      "km": "0.8",
+      "distance": "0,8 km",
+      "x": "28",
+      "y": "44"
+    },
+    "description": "Resumo enviado pelo Cliente para triagem de contato.",
+    "reviewed": false,
+    "review": null,
+    "schema": "client-v1",
+    "clienteId": "000000000000000000000001",
+    "revision": 0,
+    "history": [],
+    "descricao": "Resumo enviado pelo Cliente para triagem de contato."
+  },
+  {
+    "id": "AJ-1029",
+    "area": "Cível",
+    "summary": "Consultoria · 16/09, 09:10",
+    "status": "pending",
+    "professional": {
+      "id": "profissional_exemplo",
+      "name": "Profissional exemplo",
+      "initials": "PE",
+      "oab": "OAB não informada"
+    },
+    "description": "Resumo enviado pelo Cliente para triagem de contato.",
+    "reviewed": false,
+    "review": null,
+    "schema": "client-v1",
+    "clienteId": "000000000000000000000001",
+    "revision": 0,
+    "history": [],
+    "descricao": "Resumo enviado pelo Cliente para triagem de contato."
+  },
+  {
+    "id": "AJ-1038",
+    "area": "Família",
+    "summary": "Consultoria · Ontem, 18:45",
+    "status": "accepted",
+    "professional": {
+      "id": "profissional_exemplo",
+      "name": "Profissional exemplo",
+      "initials": "PE",
+      "oab": "OAB não informada"
+    },
+    "description": "Resumo enviado pelo Cliente para triagem de contato.",
+    "reviewed": false,
+    "review": null,
+    "schema": "client-v1",
+    "clienteId": "000000000000000000000001",
+    "revision": 0,
+    "history": [],
+    "descricao": "Resumo enviado pelo Cliente para triagem de contato."
+  },
+  {
+    "id": "AJ-1032",
+    "area": "Trabalhista",
+    "summary": "Contato prioritário · 17/09, 11:05",
+    "status": "declined",
+    "professional": {
+      "id": "profissional_exemplo",
+      "name": "Profissional exemplo",
+      "initials": "PE",
+      "oab": "OAB não informada"
+    },
+    "description": "Resumo enviado pelo Cliente para triagem de contato.",
+    "reviewed": false,
+    "review": null,
+    "schema": "client-v1",
+    "clienteId": "000000000000000000000001",
+    "revision": 0,
+    "history": [],
+    "descricao": "Resumo enviado pelo Cliente para triagem de contato."
+  },
+  {
+    "id": "MOCK-CL-01",
+    "area": "Criminal",
+    "summary": "Contato liberado",
+    "status": "accepted",
+    "professional": {
+      "id": "ana",
+      "initials": "AS",
+      "name": "Dra. Ana Souza",
+      "oab": "OAB/SP 123456",
+      "areasCsv": "criminal,civel",
+      "areaLabels": "Criminal · Cível",
+      "type": "prioritario",
+      "status": "online",
+      "statusLabel": "ONLINE",
+      "km": "0.8",
+      "distance": "0,8 km",
+      "x": "28",
+      "y": "44"
+    },
+    "description": "Resumo enviado pelo Cliente para triagem de contato.",
+    "reviewed": false,
+    "review": null,
+    "schema": "client-v1",
+    "clienteId": "000000000000000000000001",
+    "revision": 0,
+    "history": [],
+    "descricao": "Resumo enviado pelo Cliente para triagem de contato."
+  },
+  {
+    "id": "MOCK-CL-02",
+    "area": "Trabalhista",
+    "summary": "Contato liberado",
+    "status": "accepted",
+    "professional": {
+      "id": "dra._laura_campos",
+      "name": "Dra. Laura Campos",
+      "initials": "LC",
+      "oab": "OAB não informada"
+    },
+    "description": "Resumo enviado pelo Cliente para triagem de contato.",
+    "reviewed": false,
+    "review": null,
+    "schema": "client-v1",
+    "clienteId": "000000000000000000000001",
+    "revision": 0,
+    "history": [],
+    "descricao": "Resumo enviado pelo Cliente para triagem de contato."
+  }
+]

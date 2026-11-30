@@ -1,0 +1,1 @@
+const router=require('express').Router(),auth=require('../../middlewares/authenticate'),role=require('../../middlewares/authorize'),c=require('../../controller/cliente'),{wrap}=require('../../utils/http');router.use(auth,role('cliente'));router.get('/area',wrap(c.area));router.post('/acoes/:action',wrap(c.action));module.exports=router;

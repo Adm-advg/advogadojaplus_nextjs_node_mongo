@@ -1,0 +1,18 @@
+{
+  "client_home": "/cliente/home",
+  "professional_profile": "/cliente/profissionais/perfil",
+  "client_requests": "/cliente/solicitacoes",
+  "client_request_detail": "/cliente/solicitacoes/detalhe",
+  "client_contacts": "/cliente/contatos",
+  "external_contact_notice": "/cliente/contato/whatsapp",
+  "request_close": "/cliente/solicitacoes/encerrar",
+  "experience_review": "/cliente/avaliacao",
+  "notifications": "/demo/notificacoes/lista/notificacoes",
+  "client_profile": "/cliente/perfil",
+  "client_settings": "/cliente/configuracoes",
+  "legal_document": "/cliente/configuracoes/legal/documento",
+  "client_support": "/cliente/configuracoes/suporte",
+  "support_help": "/cliente/configuracoes/suporte/ajuda",
+  "support_contact": "/cliente/configuracoes/suporte/contato",
+  "support_tickets": "/cliente/configuracoes/suporte/chamados"
+}
