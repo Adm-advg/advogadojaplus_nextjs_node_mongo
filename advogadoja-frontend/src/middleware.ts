@@ -10,7 +10,6 @@ export function middleware(req: NextRequest) {
   }
 
   if (req.nextUrl.pathname === '/health') return NextResponse.json({ ok: true });
-  if (req.nextUrl.pathname === '/') return NextResponse.redirect(new URL('/entrar', req.url));
 
   const response = NextResponse.next();
   response.headers.set('Cache-Control', 'private, no-store');
