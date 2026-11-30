@@ -1,0 +1,2 @@
+const test=require('node:test');const assert=require('node:assert/strict');const v=require('../src/utils/validation');
+test('normaliza email',()=>assert.equal(v.email({email:' TEST@EXAMPLE.COM '}),'test@example.com'));test('rejeita email inválido',()=>assert.throws(()=>v.email({email:'x'})));test('rejeita senha curta',()=>assert.throws(()=>v.password({password:'123'})));test('rejeita admin público',()=>assert.throws(()=>v.registration({accountType:'admin'})));test('limite bcrypt em bytes',()=>assert.throws(()=>v.password({password:'é'.repeat(40)})));

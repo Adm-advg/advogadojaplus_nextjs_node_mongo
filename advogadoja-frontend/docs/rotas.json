@@ -1,0 +1,17 @@
+{
+  "splash": "/",
+  "welcome": "/boas-vindas",
+  "login": "/entrar",
+  "account_type": "/cadastro/tipo-conta",
+  "identification": "/cadastro/dados-pessoais/identificacao",
+  "contact": "/cadastro/dados-pessoais/contato",
+  "address": "/cadastro/dados-pessoais/endereco",
+  "security": "/cadastro/acesso-seguranca",
+  "consents": "/cadastro/termos-privacidade",
+  "registration_review": "/cadastro/revisao",
+  "registration_complete": "/cadastro/concluido",
+  "password_recovery": "/esqueceu-senha",
+  "password_reset": "/redefinir-senha",
+  "client_home": "/cliente/home",
+  "lawyer_home": "/advogado/home"
+}

@@ -1,0 +1,4 @@
+const nodemailer=require('nodemailer');const {HttpError}=require('./http');
+function configured(){return ['EMAIL_HOST','EMAIL_USERNAME','EMAIL_PASSWORD','EMAIL_FROM'].every(k=>process.env[k])}
+async function sendReset(to,token){if(!configured())throw new HttpError(503,'EMAIL_UNAVAILABLE','Envio de e-mail não configurado.');const port=Number(process.env.EMAIL_PORT||587);const transport=nodemailer.createTransport({host:process.env.EMAIL_HOST,port,secure:port===465,requireTLS:port!==465,auth:{user:process.env.EMAIL_USERNAME,pass:process.env.EMAIL_PASSWORD}});const url=new URL('/redefinir-senha',process.env.CLIENT_URL);url.searchParams.set('token',token);await transport.sendMail({from:process.env.EMAIL_FROM,to,subject:'AdvogadoJá Plus — Redefinição de senha',text:`Para redefinir sua senha, abra o link válido por 30 minutos: ${url}. Se não solicitou, ignore esta mensagem.`})}
+module.exports={configured,sendReset};

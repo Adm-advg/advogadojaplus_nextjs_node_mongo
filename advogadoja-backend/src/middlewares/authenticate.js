@@ -1,0 +1,2 @@
+const User=require('../model/usuarios');const {verify,tokenFrom}=require('../utils/session');const {HttpError,wrap}=require('../utils/http');
+module.exports=wrap(async(req,res,next)=>{let payload;try{payload=verify(tokenFrom(req))}catch{throw new HttpError(401,'UNAUTHENTICATED','Sessão inválida ou expirada.')}const user=await User.findById(payload.sub).select('+sessionVersion');if(!user||user.sessionVersion!==payload.v)throw new HttpError(401,'UNAUTHENTICATED','Sessão inválida.');req.user=user;next()});

@@ -1,4 +1,0 @@
-const nodemailer=require('nodemailer');
-function configured(){return Boolean(process.env.SMTP_HOST&&process.env.SMTP_FROM);}
-async function sendReset(email,token){if(!configured())throw Error('SMTP não configurado');const port=Number(process.env.SMTP_PORT||587);const transport=nodemailer.createTransport({host:process.env.SMTP_HOST,port,secure:port===465,requireTLS:process.env.NODE_ENV==='production'&&port!==465,auth:process.env.SMTP_USER?{user:process.env.SMTP_USER,pass:process.env.SMTP_PASS}:undefined});const url=new URL('/redefinir-senha',process.env.FRONT_URL);url.searchParams.set('token',token);await transport.sendMail({from:process.env.SMTP_FROM,to:email,subject:'AdvogadoJá Plus — recuperação de senha',text:`Para redefinir sua senha, acesse ${url}. O link expira em 30 minutos. Se não solicitou, ignore.`});}
-module.exports={configured,sendReset};

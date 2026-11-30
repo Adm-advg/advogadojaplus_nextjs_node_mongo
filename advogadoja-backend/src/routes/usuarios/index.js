@@ -1,0 +1,2 @@
+const router=require('express').Router();const c=require('../../controller/usuarios');const auth=require('../../middlewares/authenticate');const rate=require('../../middlewares/rateLimit');const {wrap}=require('../../utils/http');
+router.post('/cadastro',rate(5),wrap(c.register));router.post('/login',rate(10),wrap(c.login));router.get('/me',auth,wrap(c.me));router.post('/logout',auth,wrap(c.logout));router.post('/esqueceu-senha',rate(5),wrap(c.recover));router.post('/redefinir-senha',rate(10),wrap(c.reset));module.exports=router;
