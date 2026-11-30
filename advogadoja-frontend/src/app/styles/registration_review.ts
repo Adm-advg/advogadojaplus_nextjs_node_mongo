@@ -126,7 +126,5 @@ button:disabled { opacity:.55;cursor:not-allowed }
 .app-header { gap:0 }
 .app-header img { margin-right:10px }
 .button:focus-visible,a:focus-visible { outline:3px solid #b88932;outline-offset:3px }
-.auth-root { height:100%;overflow:auto;overscroll-behavior:contain;background:var(--page,#eef2f6);color:var(--text,#172033);font-family:Arial,sans-serif }
 .auth-text { display:contents }
-.auth-root .splash { min-height:100%; }
 `;

@@ -1,5 +1,5 @@
 import api from '@/app/services/api';
-import type {Draft,User} from '@/app/@types/usuarios';
+import type {Draft,User} from '@/app/_types/usuarios';
 export async function login(email:string,password:string){return (await api.post<{user:User}>('/api/usuarios/login',{email,password})).data.user;}
 export async function register(draft:Draft){return (await api.post('/api/usuarios/cadastro',draft)).data;}
 export async function me(){return (await api.get<{user:User}>('/api/usuarios/me')).data.user;}
