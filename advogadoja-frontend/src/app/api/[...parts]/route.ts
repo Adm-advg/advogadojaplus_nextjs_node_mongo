@@ -5,9 +5,7 @@ async function proxy(req:NextRequest,{params}:Context){
  const fail=(status:number,message:string)=>NextResponse.json({message},{status,headers:{'Cache-Control':'no-store'}});
  if(process.env.AJ_DEPLOY_MODE!=='homologacao')return fail(404,'Proxy desativado');
  const backend=process.env.AJ_BACKEND_URL,token=process.env.AJ_PROXY_TOKEN,origin=process.env.AJ_FRONT_ORIGIN;
- const user=process.env.AJ_GATE_USER,password=process.env.AJ_GATE_PASSWORD;
- if(!backend?.startsWith('https://')||!token||token.length<32||!origin?.startsWith('https://')||!user||!password||password.length<24)return fail(503,'Proxy não configurado');
- if(req.headers.get('authorization')!=='Basic '+Buffer.from(user+':'+password).toString('base64'))return fail(403,'Acesso negado');
+ if(!backend?.startsWith('https://')||!token||token.length<32||!origin?.startsWith('https://'))return fail(503,'Proxy não configurado');
  if(req.method!=='GET'&&req.headers.get('origin')!==origin)return fail(403,'Origem não autorizada');
  const path=params.parts.join('/');
  if(!/^(usuarios\/(cadastro|login|me|logout|esqueceu-senha|redefinir-senha)|cliente\/(area|acoes\/[a-z_]+))$/.test(path))return fail(404,'Rota não encontrada');
