@@ -1,0 +1,1 @@
+const {apply}=require('./scenarioRunner');module.exports=(s,module,operation,fn,status=200)=>async(req,res,next)=>{try{req.mockModule=module;req.mockOperation=operation;req.scenario=await apply(s,module,operation);const data=await fn(req);res.status(status).json({data,meta:{requestId:req.requestId,provider:'mock'}})}catch(e){if(e.status===503)req.scenario="error";next(e)}};

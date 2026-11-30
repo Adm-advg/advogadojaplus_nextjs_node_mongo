@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: persistência e reinício
+ok 1 - persistência e reinício
+  ---
+  duration_ms: 16.293545
+  type: 'test'
+  ...
+# Subtest: duplicidade concorrente
+ok 2 - duplicidade concorrente
+  ---
+  duration_ms: 8.363591
+  type: 'test'
+  ...
+# Subtest: reset único e sessão invalidada
+ok 3 - reset único e sessão invalidada
+  ---
+  duration_ms: 11.699766
+  type: 'test'
+  ...
+# Subtest: reset expirado e limpeza condicional
+ok 4 - reset expirado e limpeza condicional
+  ---
+  duration_ms: 10.579101
+  type: 'test'
+  ...
+# Subtest: caixa de e-mail e cenário de próxima chamada
+ok 5 - caixa de e-mail e cenário de próxima chamada
+  ---
+  duration_ms: 19.448708
+  type: 'test'
+  ...
+# Subtest: exportação sanitizada, importação merge e revisão
+ok 6 - exportação sanitizada, importação merge e revisão
+  ---
+  duration_ms: 10.266398
+  type: 'test'
+  ...
+# Subtest: falha antes da gravação preserva registro
+ok 7 - falha antes da gravação preserva registro
+  ---
+  duration_ms: 7.964227
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.393985

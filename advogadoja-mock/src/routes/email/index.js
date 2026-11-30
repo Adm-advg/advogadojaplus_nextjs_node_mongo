@@ -1,0 +1,1 @@
+const express=require('express');const wrap=require('../../utils/route');module.exports=s=>{const r=express.Router(),c=require('../../controller/email')(s);r.post('/messages',wrap(s,'email','send',q=>c.send(q.body),201));return r};

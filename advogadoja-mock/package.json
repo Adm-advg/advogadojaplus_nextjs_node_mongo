@@ -1,0 +1,1 @@
+{"name":"advogadoja-mock","version":"1.0.0","private":true,"engines":{"node":">=20"},"scripts":{"start":"node src/index.js","dev":"nodemon src/index.js","test":"node --test test/*.test.js","setup":"node scripts/setup.js"},"dependencies":{"express":"^4.21.2","dotenv":"^16.4.7"},"devDependencies":{"nodemon":"^3.1.9"}}
