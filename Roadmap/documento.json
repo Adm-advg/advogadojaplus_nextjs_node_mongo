@@ -1,0 +1,524 @@
+{
+  "schema": "advogadoja-central",
+  "versao": 4,
+  "estrutura": {
+    "abas": [
+      {
+        "id": "checklist",
+        "titulo": "Checklist",
+        "subabas": [
+          {
+            "id": "app-check",
+            "titulo": "Front / Back / Mock",
+            "tipo": "checklist",
+            "fonte": "checklist/aplicacao.json"
+          },
+          {
+            "id": "eng-check",
+            "titulo": "Projeto 11",
+            "tipo": "checklist",
+            "fonte": "checklist/projeto11.json"
+          }
+        ]
+      },
+      {
+        "id": "padroes",
+        "titulo": "Padrões e definições",
+        "subabas": [
+          {
+            "id": "app-spec",
+            "titulo": "Front / Back / Mock",
+            "tipo": "documentacao",
+            "fonte": "padroes/aplicacao.json"
+          },
+          {
+            "id": "eng-spec",
+            "titulo": "Projeto 11",
+            "tipo": "documentacao",
+            "fonte": "padroes/projeto11.json"
+          }
+        ]
+      }
+    ]
+  },
+  "conteudos": {
+    "app-check": [
+      {
+        "id": "base",
+        "titulo": "Base técnica definida",
+        "texto": "Conclusão significa decisão registrada ou entrega de código existente, não homologação integral. Fonte: AJ-ARQ-001, AJ-CRI-001, AJ-MOCK-001 e repositório anexado.",
+        "concluido": true,
+        "filhos": [
+          {
+            "id": "base-front",
+            "titulo": "Arquitetura Front-end — Next.js / React / TypeScript",
+            "texto": "App Router, Styled Components, Context/Provider, Axios, Loading e proteção de rotas definidos.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "base-back",
+            "titulo": "Arquitetura Back-end — Node.js / Express",
+            "texto": "CommonJS, controllers, models, routes, repositories, JWT e bcrypt; MongoDB/Mongoose como provedor real.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "base-mock",
+            "titulo": "Arquitetura Mock Server",
+            "texto": "Express, persistência JSON, seeds, runtime, painel e cenários.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "base-integration",
+            "titulo": "Integração Front / Back / Mock",
+            "texto": "Repository e adapter; modos mock e real por ENV. Sem dependência externa ativa no modo mock.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "base-process",
+            "titulo": "Padrões de criação e expansão definidos",
+            "texto": "Estudo de referência, contrato canônico, impacto integrado e eliminação de dualidades.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "base-header-pattern",
+            "titulo": "Padrão visual dos três headers definido",
+            "texto": "Home, Routes e Board/Onboarding. Plus dourado, elevado e inclinado em todas as variantes. Decisão registrada em DS-HEADER-001; implementação React e homologação não fazem parte desta entrega.",
+            "concluido": true,
+            "filhos": []
+          }
+        ]
+      },
+      {
+        "id": "local",
+        "titulo": "Ambiente local preparado",
+        "texto": "Configuração e scripts presentes no repositório; funcionamento completo e regressões não certificados neste levantamento.",
+        "concluido": true,
+        "filhos": [
+          {
+            "id": "local-setup",
+            "titulo": "Script de configuração e templates de ENV",
+            "texto": "scripts/setup-local.cjs; portas 3000, 3002 e 3003.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "local-doc",
+            "titulo": "README e AGENTS para o Codex",
+            "texto": "Instruções de instalação, execução e validação.",
+            "concluido": true,
+            "filhos": []
+          }
+        ]
+      },
+      {
+        "id": "init",
+        "titulo": "Inicialização — páginas criadas",
+        "texto": "Rotas presentes no ZIP atual; marcação registra criação, não teste de ponta a ponta.",
+        "concluido": true,
+        "filhos": [
+          {
+            "id": "splash",
+            "titulo": "Splash",
+            "texto": "/",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "welcome",
+            "titulo": "Boas-vindas",
+            "texto": "/boas-vindas",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "login",
+            "titulo": "Entrar",
+            "texto": "/entrar",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "forgot",
+            "titulo": "Esqueceu a senha",
+            "texto": "/esqueceu-senha",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "reset",
+            "titulo": "Redefinir senha",
+            "texto": "/redefinir-senha",
+            "concluido": true,
+            "filhos": []
+          }
+        ]
+      },
+      {
+        "id": "register",
+        "titulo": "Cadastro — páginas criadas",
+        "texto": "Oito rotas presentes. Termos legais em preview local; não representam documentos oficiais.",
+        "concluido": true,
+        "filhos": [
+          {
+            "id": "register-type",
+            "titulo": "Tipo de conta",
+            "texto": "/cadastro/tipo-conta",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "register-id",
+            "titulo": "Identificação",
+            "texto": "/cadastro/dados-pessoais/identificacao",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "register-contact",
+            "titulo": "Contato",
+            "texto": "/cadastro/dados-pessoais/contato",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "register-address",
+            "titulo": "Endereço",
+            "texto": "/cadastro/dados-pessoais/endereco",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "register-security",
+            "titulo": "Acesso e segurança",
+            "texto": "/cadastro/acesso-seguranca",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "register-consent",
+            "titulo": "Termos e privacidade",
+            "texto": "/cadastro/termos-privacidade",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "register-review",
+            "titulo": "Revisão",
+            "texto": "/cadastro/revisao",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "register-done",
+            "titulo": "Cadastro concluído",
+            "texto": "/cadastro/concluido",
+            "concluido": true,
+            "filhos": []
+          }
+        ]
+      },
+      {
+        "id": "homes",
+        "titulo": "Homes — estrutura inicial criada",
+        "texto": "Ambas exibem Em construção. Não marcar o desenvolvimento das homes completas como concluído.",
+        "concluido": true,
+        "filhos": [
+          {
+            "id": "home-client",
+            "titulo": "Rota protegida da Home Cliente",
+            "texto": "/cliente/home; placeholder.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "home-law",
+            "titulo": "Rota protegida da Home Advogado",
+            "texto": "/advogado/home; placeholder.",
+            "concluido": true,
+            "filhos": []
+          }
+        ]
+      },
+      {
+        "id": "mock-base",
+        "titulo": "Mock Server — base criada",
+        "texto": "Recursos presentes no código atual.",
+        "concluido": true,
+        "filhos": [
+          {
+            "id": "mock-users",
+            "titulo": "Base de usuários fictícios",
+            "texto": "Sete seeds: três clientes e quatro advogados.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "mock-email",
+            "titulo": "Caixa de e-mails simulada",
+            "texto": "Recuperação de senha por outbox local.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "mock-panel",
+            "titulo": "Painel administrativo",
+            "texto": "Usuários, e-mails, cenários, logs e importação/exportação.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "mock-state",
+            "titulo": "Laboratório de transições persistentes",
+            "texto": "Exemplo SOL-DEMO-001. Não é fluxo comercial de solicitações.",
+            "concluido": true,
+            "filhos": []
+          }
+        ]
+      },
+      {
+        "id": "client-reference",
+        "titulo": "Área Cliente — material de estudo recebido",
+        "texto": "HTML Área Cliente Completa Sem Estudante: 16 páginas de referência. Recebimento do material concluído; análise, normalização dos contratos e implementação não consideradas concluídas.",
+        "concluido": true,
+        "filhos": []
+      }
+    ],
+    "app-spec": [
+      {
+        "id": "P01",
+        "titulo": "Processo integrado por bloco",
+        "texto": "1. Estudar todos os HTMLs/imagens do bloco em conjunto. Referências não são código definitivo.\n2. Inventariar páginas, design, componentes, estados, ações, botões, dados, validações e dependências.\n3. Derivar fluxos e rotas pelos destinos e condições das ações, não copiar URLs do HTML. Separar páginas globais, seções locais, modais e componentes compartilhados.\n4. Normalizar a especificação em documento independente de HTML/React; resolver conflitos e marcar lacunas pendentes.\n5. Planejar impacto integrado Front / Back / Mock: criar, atualizar, reutilizar, não aplicável ou pendente. Definir contratos antes de implementar.\n6. Implementar o bloco inteiro em sequência coerente, sem atalhos ou duplicidade. Testar navegação, persistência, permissões, transições, falhas e regressões. Homologar somente com evidência.\nA checklist registra entregas, não repete esse procedimento para cada página.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "P02",
+        "titulo": "Matriz de impacto e padrão único",
+        "texto": "Para cada recurso: origem do requisito, ação, rota, entrada/saída, estado, condição, permissões, entidade, API, componente, adapter, fixture, teste e pendência. Avaliar as três aplicações, inclusive quando não há mudança necessária.\nSe duas estruturas resolvem a mesma responsabilidade: inventariar consumidores, comparar, escolher uma canônica, documentar decisão, migrar, testar e retirar a redundante. Não preservar duas implementações ativas por conveniência. Adapters de provedores distintos são implementações intencionais de um contrato, não dualidade. Não criar bibliotecas ou camadas paralelas sem decisão.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "S01",
+        "titulo": "HTML como referência, não código definitivo",
+        "texto": "HTMLs são referência de estudo e design, não código definitivo. Para cada tela: inventário → análise do design e dos dados → documento de tela → mapa de ações e fluxos → decisão de rota e componentes → contrato Back/Mock → aprovação → implementação React → testes. Não copiar /demo, motores, HTML inteiro, CSS inline ou mocks de página como solução comercial. Não inferir regra de negócio não fornecida. Documento mínimo: ID, objetivo, perfil, entradas/saídas, seções globais/locais, componentes, estados, condições, ações, dados, origem, contratos, autorização, erros, cenários, impacto e critérios de aceitação.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "S02",
+        "titulo": "Uma responsabilidade, um padrão canônico",
+        "texto": "Inventariar diferenças e escolher uma única alternativa por responsabilidade. Registrar opções, justificativa, consumidores, plano de migração e testes; quando houver divergência normativa, marcar decisão pendente. Migrar todos os consumidores e remover a alternativa ativa redundante após validação. Não manter dois headers equivalentes, dois transports, dois contexts, dois estilos concorrentes ou duas rotas para a mesma tela. Compatibilidade temporária só com prazo/critério de retirada explícito. Providers mock e real são implementações legítimas de um único contrato, não duplicação de regras. Arquivo histórico isolado não é implementação ativa. A regra nova substitui a permissão anterior de manter estilos locais e centralizados simultaneamente como padrões concorrentes; proposta canônica: styles/ centralizado, confirmar decisão antes de migrar.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "S03",
+        "titulo": "Rotas, jornadas e seções",
+        "texto": "Definir rotas pela função e navegação efetiva, não pela referência HTML. Mapear cada botão para ação, destino, dados transportados, autorização, retorno e estado. Distinguir rota de modal, seção interna, componente global ou variante. Consolidar rotas públicas, comuns, Cliente e Advogado; decidir compartilhamento sem duplicar página. Não criar aliases permanentes para rotas demo. Aprovar grafo e parâmetros antes de implementar.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "front",
+        "titulo": "Front-end — padrão definido",
+        "texto": "Next.js App Router; React e TypeScript. Styled Components como padrão exclusivo de estilização. Context.ts e Provider.tsx para estado compartilhado. Axios central em services/api.tsx; funções HTTP em auth/<domínio>/index.ts. Loading.tsx próprio, react-error-boundary e error.tsx com responsabilidades distintas. HOCs de autenticação e perfil. Componentes e estilos reutilizáveis; não criar alternativas concorrentes.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "back",
+        "titulo": "Back-end — padrão definido",
+        "texto": "Node.js + Express, JavaScript CommonJS. config, controller, model, routes, middlewares, utils. JWT e bcrypt no Back; regras e autorização não delegadas ao navegador. MongoDB Atlas com Mongoose como provedor real; repository e adapter para alternar persistência sem alterar o contrato comercial. Nodemailer somente para SMTP real.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "mock",
+        "titulo": "Mock Server — padrão definido",
+        "texto": "Terceira aplicação independente em Node.js/Express. JSON local persistente, seeds separados de runtime, painel HTML/CSS/JS, token administrativo separado do token interno. Dados fictícios, caixa de e-mails, cenários, logs e transições explícitas com histórico. Back é autoridade de regras de negócio. Mock não emite JWT comercial. Mapas futuros inicialmente simulados sem Google; nenhum SDK externo antes de necessidade aprovada.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "local-spec",
+        "titulo": "Ambiente local — padrão definido",
+        "texto": "Front 3000, Back 3002, Mock 3003. DATABASE_PROVIDER=mock|mongodb, EMAIL_PROVIDER=mock|smtp. Templates .env.example e .env.real.example; Back/Mock usam .env, Next usa .env.local. Setup gera segredos distintos e preserva arquivos existentes. Modo local sem Atlas, SMTP ou Google. Bloquear mock em produção. README e AGENTS orientam Codex.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "catalog",
+        "titulo": "Dependências e testes — padrão definido",
+        "texto": "Catálogo base/condicional/excluída/nativa; instalar somente quando necessário. Não duplicar bibliotecas de mesma responsabilidade. Registrar Criar/Atualizar/Reutilizar/Não aplicável/Pendente. Testes unitários, de contrato, integração e regressão; não afirmar homologação só pela sintaxe.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "S05",
+        "titulo": "Modelo de documento individual de página",
+        "texto": "ID estável:\nNome e objetivo:\nFonte HTML (referência):\nPerfil e autorização:\nJornada/subjornada:\nRota proposta e justificativa:\nEntradas/saídas e parâmetros:\nLayout e seções globais/locais:\nComponentes e variantes:\nAções dos botões e destinos:\nEstados, condições e transições:\nDados, tipos, entidades e origem:\nEndpoints e regras do Back:\nFixtures e cenários do Mock:\nErros, loading e vazio:\nImpacto por aplicação/arquivo:\nPendências e decisões:\nCritérios de aceitação e evidências:",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "S06",
+        "titulo": "Registro de decisão arquitetural",
+        "texto": "ID / responsabilidade:\nAlternativas encontradas:\nPadrão escolhido e motivo:\nPadrão descartado:\nConsumidores afetados:\nPlano de migração e retirada:\nTeste de equivalência e regressão:\nAprovação / pendência:\nDocumentos atualizados:",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "DS-HEADER-001",
+        "titulo": "Design system — Header canônico",
+        "texto": "Decisão visual definida. Referência: referencias/AdvogadoJa_Padrao_Headers.html. Um único componente React Header com marca, símbolo SVG e Plus compartilhados. Variar somente perfil e controles. Não copiar o motor HTML; converter a referência para Styled Components. Nenhuma implementação comercial nova foi verificada nesta atualização.",
+        "concluido": false,
+        "filhos": [
+          {
+            "id": "DS-HEADER-001-brand",
+            "titulo": "Identidade visual comum",
+            "texto": "Fundo #10233f, marca branca, símbolo SVG original de 28 × 28 px. Texto AdvogadoJá com Plus dourado elevado e inclinado. CSS canônico do Plus: display:inline-block; color:#d9b65b; font-size:.58em; transform:translateY(-.15em) rotate(-16deg); margin-left:2px; vertical-align:super. Preservar a proporção e posição nas três variantes.",
+            "concluido": false,
+            "filhos": []
+          },
+          {
+            "id": "DS-HEADER-001-routes",
+            "titulo": "Routes — sem perfil",
+            "texto": "Login, cadastro e recuperação de senha antes do perfil identificado. Marca e Plus, sem subtítulo de perfil, sem menu e sem notificações. Splash não recebe header automaticamente: respeitar seu design próprio.",
+            "concluido": false,
+            "filhos": []
+          },
+          {
+            "id": "DS-HEADER-001-board",
+            "titulo": "Board / Onboarding — perfil identificado",
+            "texto": "Exibir Cliente ou Advogado abaixo da marca conforme perfil identificado. Plus elevado e inclinado. Sem menu e sem notificações; não criar espaços reservados para controles ausentes. Usar no onboarding após identificação do perfil e nos boards que exigem essa variante.",
+            "concluido": false,
+            "filhos": []
+          },
+          {
+            "id": "DS-HEADER-001-home",
+            "titulo": "Home — área principal",
+            "texto": "Exibir Cliente ou Advogado abaixo da marca, Plus elevado e inclinado, menu à esquerda e notificações à direita. Badge conforme quantidade real de notificações não lidas; número 2 do HTML é apenas demonstração.",
+            "concluido": false,
+            "filhos": []
+          },
+          {
+            "id": "DS-HEADER-001-react",
+            "titulo": "Aplicação do padrão no Front-end",
+            "texto": "Componente único com variantes home, routes e board; perfil exigido em home/board e omitido em routes. Ícones, logo, estilos e comportamento centralizados. Menu e notificações usam callbacks/rotas aprovados. Verificar consumidores existentes, escolher padrão canônico, migrar e remover duplicidades após testes. Back e Mock só mudam se houver necessidade de dados/contratos; avaliação obrigatória, mudança não obrigatória.",
+            "concluido": false,
+            "filhos": []
+          }
+        ]
+      }
+    ],
+    "eng-check": [
+      {
+        "id": "eng-architecture",
+        "titulo": "Quarta aplicação — arquitetura definida",
+        "texto": "Next.js híbrido, independente das demais aplicações. Porta 3004 definida para execução local; migração progressiva dos módulos.",
+        "concluido": true,
+        "filhos": []
+      },
+      {
+        "id": "eng-doc",
+        "titulo": "Especificação AJ-ENG-001 criada",
+        "texto": "Documento de arquitetura, persistência, migração, evolução e critérios de aceitação entregue anteriormente.",
+        "concluido": true,
+        "filhos": []
+      },
+      {
+        "id": "eng-original",
+        "titulo": "Projeto 11 — módulos existentes inventariados",
+        "texto": "Fonte: projeto_11(8).zip. Registro modulos.json e fontes JSON preservados na referência original.",
+        "concluido": true,
+        "filhos": [
+          {
+            "id": "req",
+            "titulo": "Análise de requisitos",
+            "texto": "",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "screens",
+            "titulo": "Telas e jornadas",
+            "texto": "",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "data",
+            "titulo": "Modelagem de dados",
+            "texto": "Diagrama UML/ER, tabelas, SQL/NoSQL, telas e dados.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "contracts",
+            "titulo": "Contratos em desenvolvimento",
+            "texto": "",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "docs",
+            "titulo": "Editor de documentação",
+            "texto": "",
+            "concluido": true,
+            "filhos": []
+          }
+        ]
+      },
+      {
+        "id": "eng-package",
+        "titulo": "Primeiro pacote da quarta aplicação entregue",
+        "texto": "Entrega anterior: Next.js hospedando workspace original, API de persistência inicial e backups. Build e testes de navegador não confirmados; não representa migração React concluída.",
+        "concluido": true,
+        "filhos": []
+      }
+    ],
+    "eng-spec": [
+      {
+        "id": "E01",
+        "titulo": "Arquitetura e independência",
+        "texto": "Central de Engenharia independente (porta proposta 3004). Next.js híbrido: preservar motores e módulos HTML/CSS/JS enquanto migra individualmente. Uma navegação global, um registro de módulos, fontes canônicas. Não consumir Mock ou API comercial. Não transformar contratos em funcionalidades comerciais automaticamente.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "E02",
+        "titulo": "Motor e evolução modular",
+        "texto": "Inspecionar modulos.json e fontes efetivas antes de mudar. Registrar módulo, rota, ordem, submódulos e fontes. Preservar ciclo iniciar/atualizar/destruir, comandos contextuais e isolamento CSS/dados. Não criar segundo shell ativo. Validar equivalência antes de retirar implementação antiga.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "E03",
+        "titulo": "Dados, documentação e persistência",
+        "texto": "Seis fontes principais: analise_requisitos, contrato_aplicacao, documentos_telas, editor_documentacao, sql_nosql, telas_e_dados. IDs estáveis, ordem independente. Importar seção/subseção sem substituir o resto. API local para gravação física, revisão esperada, backup, validação e restauração. Detectar conflito e não sobrescrever. Exportar rascunhos antes de trocar origem do navegador.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "E04",
+        "titulo": "Validação e expansão",
+        "texto": "Inventariar impacto por módulo, preservar contratos e referências, testar navegação, importação/exportação, gravação, backup e regressão. Não alegar homologação sem teste. Não alterar as outras três aplicações. As pendências do motor devem ser verificadas antes de ampliar jornadas.",
+        "concluido": false,
+        "filhos": []
+      },
+      {
+        "id": "E05",
+        "titulo": "Separação documental e fontes canônicas",
+        "texto": "Projeto 11 não consome o Mock Server nem a API comercial. Seis JSONs principais e registro modulos.json; preservar IDs, contratos e documentos. Seções/subseções independentes da ordem. Importação parcial, exportação individual e backups. Motores antigos só serão retirados quando a alternativa canônica estiver validada.",
+        "concluido": false,
+        "filhos": []
+      }
+    ]
+  }
+}
