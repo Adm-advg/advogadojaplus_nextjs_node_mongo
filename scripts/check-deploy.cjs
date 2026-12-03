@@ -10,4 +10,7 @@ assert.match(file('netlify.toml'),/publish = ".next"/);
 assert.match(file('advogadoja-frontend/src/app/route.ts'),/portalHtml/);
 assert.ok(!fs.existsSync(path.join(root,'advogadoja-frontend/src/app/page.tsx')),'Raiz não deve abrir Splash');
 assert.match(file('advogadoja-frontend/src/app/utils/routes.ts'),/"splash": "\/app"/);
+assert.ok(!file('render.yaml').includes('name: advogadoja-engenharia-hml'),'Engenharia estática dispensa serviço dedicado');
+assert.ok(!file('advogadoja-engenharia/public/workspace-legado/motor.js').includes('/api/'),'Motor ainda depende do servidor antigo');
+assert.ok(file('supabase/migrations/003_static_tools.sql').includes('aj_requisitos_demo'));
 console.log('Estrutura de deploy unificado e cópias geradas: OK');

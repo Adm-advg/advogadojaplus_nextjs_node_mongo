@@ -12,3 +12,7 @@ Testes obrigatórios no Supabase real:
 - Revisão incorreta devolve 409; revisão anterior arquivada. Seed repetido preserva os documentos. Não reiniciar banco para testar.
 
 Consulte `../docs/DEPLOY_EXECUCAO.md`. Sem serviços externos configurados nesta entrega.
+
+## Correção da Fase 04
+
+A migration 003_static_tools.sql acrescenta a leitura direta das fontes de Engenharia aprovadas, acesso ao histórico por membros e gravação com revisão esperada pela RPC existente. Preserve o histórico interno de analise_requisitos em acesso restrito quando houver registros privados. O snapshot público dessa fonte omite history. Faça backup antes da migração e revise os payloads atuais antes de habilitar aj_publication.

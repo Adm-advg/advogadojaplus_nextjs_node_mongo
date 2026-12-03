@@ -1,65 +1,71 @@
-# AJ-DEPLOY-004 — Fase 04: simplificação e publicação unificada
-**Norma vigente de publicação.** Consolida e substitui todas as instruções de publicação anteriores, inclusive a proposta não implantada denominada Fase 05; não altera a arquitetura comercial. Código candidato à homologação, não publicado nesta entrega.
+# AJ-DEPLOY-004 — Correção da publicação unificada
 
-## Resultado esperado
-- Portal estático: `index.html` abre diretamente, com logo original e cinco cartões. Sem login, JS, cliente Supabase ou configuração de links em banco. `Portal/configuracao.json` é o catálogo de destinos online usado no build. O HTML local contém links locais. O mesmo template é preparado pelo prebuild do Next e servido em `/` (HTTP 200) e `/index.html` no projeto Netlify único; sem sessão comercial ou JavaScript do Portal.
-- Front: Next.js App Router, `/app` Splash → `/boas-vindas` → `/entrar`; login comercial original. Nenhuma alteração de jornada, layout ou regra de negócio.
-- Mock: painel direto, em local todos os módulos; online resumos sem registros privados. Modo edição revela a administração após autenticação Supabase. Nada de token administrativo digitado.
-- Projeto 11: sem HTTP Basic; abre as fontes autorizadas em modo visualização. Edição e backups exigem a mesma conta administrativa do Supabase. O motor existente e as seis fontes são preservados. A UI antiga pode apresentar controles de edição; sem autorização eles não persistem. Revisar os controles em navegador antes de homologar.
-- Roadmap: abre o documento aprovado; Modo edição habilita gravação e importação. Exportações preservadas. Não cria segundo formato ou segundo motor.
-- Uma conta administrativa Supabase (membership `aj_members`) para as três ferramentas. As sessões são separadas por origem; pode ser necessário entrar uma vez em cada ferramenta quando quiser editar. Não é SSO. Não criar senha adicional, não colocar login na entrada. Segredos técnicos continuam somente nos servidores. Não utilizar dados reais.
+**Fase:** 04 | **Status:** correção a executar pelo Codex
 
-## 1. Preparação local
-1. Preserve uma cópia do repositório e dos dados locais; extraia este ZIP em pasta nova. Não copie por cima de código antigo. Leia AGENTS.md, este documento e supabase/README.md.
-2. Reutilize o repositório GitHub e os serviços Render/Supabase existentes. Crie **um único projeto novo no Netlify**. Se os projetos anteriores ainda existirem, guarde as configurações e desative/exclua somente os redundantes, após confirmação do proprietário. Se já foram excluídos, prossiga com o novo projeto; não recrie os antigos. Compare o diff com o remoto, não sobrescreva mudanças do proprietário nem faça push sem autorização. Não recrie contas, banco Supabase ou serviços Render. Não crie dois sites Netlify. A chave rotacionada permanece fora do Git.
-3. `node scripts/setup-local.cjs`; instale `npm ci` nas quatro aplicações. Execute `npm test` no Back, Mock e Engenharia; `node --test deploy/test/*.test.cjs`; `node scripts/check-deploy.cjs`; `node scripts/check-next-architecture.cjs`. Execute typecheck/lint/build do Front e Engenharia. Inicie Mock 3003, Back 3002, Front 3000, Engenharia 3004; index unificado em localhost:3000 e Splash em localhost:3000/app; Live Server opcional para Portal e Roadmap independentes. Valide os cinco destinos, sessão comercial, transições, persistência local. Não publique com erros.
-4. As cópias de `deploy/shared` são geradas por `node scripts/sync-deploy-shared.cjs`; editar a fonte canônica, não as cópias separadamente. O Node 22 está previsto nos manifestos.
+## 1. Objetivo
 
-## 2. Supabase (incremental, sem apagar dados)
-1. Reutilize o projeto dedicado de homologação. Confira a chave pública e a chave servidor já rotacionada, a conta administrativa existente e seu registro em `aj_members`. Não criar outro login. Cadastro público desabilitado.
-2. Faça backup dos documentos/revisões existentes. Confirme a migration 001 já aplicada; se for um banco novo, execute 001 primeiro. Execute `supabase/migrations/002_public_view.sql`. A migration não publica nenhum documento por padrão e não substitui payloads.
-3. `node scripts/seed-supabase.cjs` simula; `--apply` inicializa apenas documentos ausentes. O Portal não depende mais da tabela; o registro histórico `portal/config` permanece intacto, sem consumidor. Não reinicialize os 15 registros existentes. Mescle somente as decisões Fase 04 no Roadmap remoto com revisão esperada: IDs `deploy04-code`, `eng04-code`, `deploy-spec`, `eng-deploy-spec`, `mock` e `splash` (no bloco init) de Roadmap/documento.json. Preserve todas as edições do proprietário; revise divergências. Não importe a base inteira por cima do remoto.
-4. **Antes de publicar conteúdo**, revise os documentos remotos atuais do Roadmap e as seis fontes Engenharia e todos os arquivos públicos do workspace Engenharia (incluindo HTML/JSON de referências). Confirme que são demonstrativos e não contêm dados pessoais, credenciais ou material que não possa ser divulgado. Execute `supabase/publicar-demonstracao.sql` apenas para fontes aprovadas; retire da instrução as que não possam ser públicas. O script habilita leitura do conteúdo atual e futuras alterações do documento inteiro; não misture conteúdo privado com publicado. Se a Engenharia tiver uma fonte não aprovada, o workspace completo precisará de Modo edição até aprovar todas as fontes usadas. Para revogar, remova o registro correspondente em `aj_publication`. Não torne nenhuma tabela do Mock pública.
-5. Teste RLS conforme supabase/README.md. Em caso de falha, não desligue RLS nem exponha chave privilegiada. Controle de revisão/histórico permanece ativo.
+Corrigir o Projeto 11 e o Roadmap sem reconstruir o projeto. Este documento prevalece sobre instruções anteriores de deploy que sejam conflitantes. Não criar outra fase.
 
-## 3. Render — reutilizar os três serviços
-Use os mesmos rootDirs, build/start/health do `render.yaml`. Não criar três novos serviços se já existem. Atualize as variáveis pelo painel. `AJ_DEPLOY_MODE=homologacao` em todos, `NODE_ENV=production`; porta fornecida pelo Render. Mock: `HOST=0.0.0.0`, `MOCK_PERSISTENCE=supabase`, `MOCK_ALLOW_RESET=false`, `MOCK_INTERNAL_TOKEN`, `SUPABASE_URL`, `SUPABASE_SERVER_KEY`, **SUPABASE_PUBLISHABLE_KEY**. Engenharia: `SUPABASE_URL`, `SUPABASE_SERVER_KEY`, **SUPABASE_PUBLISHABLE_KEY**, `ENGINEERING_PUBLIC_ORIGIN` (origem HTTPS sem barra). Remover `AJ_GATE_USER`, `AJ_GATE_PASSWORD` e `MOCK_ADMIN_TOKEN` dos serviços após validar que não há dependências externas. Não remover `MOCK_INTERNAL_TOKEN`, `AUTH_JWT`, `AJ_PROXY_TOKEN`. Back: manter `DATABASE_PROVIDER=mock`, `EMAIL_PROVIDER=mock`, `MOCK_API_URL`, `CLIENT_URL`, os tokens técnicos já configurados. Rede servidor-servidor não pede senha ao usuário.
+## 2. Arquitetura definitiva
 
-## 4. Netlify — um projeto novo e público
+| Destino | Hospedagem | Tecnologia |
+|---|---|---|
+| `/` | Netlify | Index HTML público, cinco cartões |
+| `/app` | Mesmo Netlify | Next.js; Splash original |
+| `/engenharia/` | Mesmo Netlify | Projeto 11: HTML/CSS/JS |
+| `/roadmap/` | Mesmo Netlify | HTML/CSS/JS |
+| `/backend` | Render existente | Atalho para Back-end Node/Express |
+| `/mock` | Render existente | Atalho para painel Mock |
+| Dados compartilhados | Supabase existente | JSONB, revisões e RLS |
 
-### 4.1. Organização do único site
-| Caminho inicial | Destino |
-|---|---|
-| `/` ou `/index.html` | Portal HTML com logo e cinco cartões. |
-| `/app` | Splash original do Next.js. |
-| `/backend` | Redirecionamento temporário ao `/health` do Back no Render. |
-| `/mock` | Redirecionamento temporário ao painel do Mock no Render. |
-| `/engenharia` | Redirecionamento temporário à Engenharia no Render. |
-| `/roadmap` | Roadmap do mesmo site, em `/roadmap/index.html`. |
-| `/api/*` | Proxy comercial existente, mesma origem do Front. |
+Um projeto Netlify, dois serviços Render. Nenhum servidor exclusivo para Engenharia. Não alterar telas, autenticação comercial, contratos Front/Back/Mock ou MongoDB previsto para produção.
 
-Os três atalhos Render mudam a URL do navegador para os serviços existentes; isso é intencional. Não montar proxies adicionais para o painel Mock ou Engenharia, nem forçar basePath nesses serviços. `/app` é a entrada comercial, não um prefixo para todas as rotas: `/boas-vindas`, `/entrar`, `/cliente/*`, `/advogado/*`, `/cadastro/*`, `/redefinir-senha` e `/api/*` preservam seus caminhos. Essa decisão protege links de recuperação, navegação e contratos já existentes. O site único não é uma exportação estática do Next; o runtime Next é necessário para o proxy e as funções. Não instalar outro framework.
+## 3. Projeto 11
 
-### 4.2. Configuração e publicação
-1. Na conta Netlify existente, criar **um único projeto**, com nome disponível sugerido `advogadoja-plus-hml`, importando o mesmo GitHub. Não criar um site por aplicação. Se o usuário já excluiu os projetos antigos, não os restaure. Se não, confirme backups e autorização antes de excluir. Não remover projetos alheios ao AdvogadoJá. As URLs antigas deixam de funcionar após exclusão.
-2. O único manifesto é `netlify.toml` da raiz, com `base=advogadoja-frontend`, `command=npm run build`, `publish=.next`. Não manter `advogadoja-frontend/netlify.toml` nem build independente `dist-portal`. Package directory, se necessário, `advogadoja-frontend`; conferir base efetiva e runtime Next.js/OpenNext (detecção automática, sem criar outro site). Não publicar o diretório do repositório. O prebuild `scripts/build-portal.cjs` gera HTML do Portal, módulo estático da rota raiz e arquivos Roadmap em `advogadoja-frontend/public`, somente com configuração publicável. Nunca versionar os arquivos gerados nem publicar o `documento.json` local. A rota raiz `src/app/route.ts` entrega HTML, sem Provider ou login; Splash permanece JSX em `src/app/app/page.tsx`.
-3. Configure `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` no escopo de build. Configure `AJ_DEPLOY_MODE=homologacao` tanto no build quanto no runtime Functions/Edge (não confiar apenas no TOML). Build: `NEXT_PUBLIC_API_URL=/`, `NEXT_PUBLIC_AJ_HOMOLOGATION=true`, `NEXT_PUBLIC_DEV_LEGAL_PREVIEW=true`, `NEXT_PUBLIC_LEGAL_VERSION=development-preview`. Functions: `AJ_BACKEND_URL` (origem HTTPS Render Back), `AJ_FRONT_ORIGIN` (origem HTTPS do **novo** Netlify, sem barra final), `AJ_PROXY_TOKEN` (mesmo do Back). Nunca colocar `SUPABASE_SERVER_KEY` no Netlify nem usar `NEXT_PUBLIC` para segredo. Conferir segredo existente do Back, não regenerar desnecessariamente.
-4. Atualize `CLIENT_URL` no Back com a nova origem Netlify, sem caminho ou barra final, inclusive para links de recuperação e validação de origem. Atualize `Portal/configuracao.json` apenas se os endereços Render reais forem diferentes. Não referenciar os antigos domínios Netlify no código. Faça o deploy do Back se a variável mudar. Cookies e chamadas `/api` devem permanecer same-origin. `ENGINEERING_PUBLIC_ORIGIN` permanece a origem própria da Engenharia, pois o atalho redireciona, não faz proxy.
-5. Desabilite Visitor access/proteção de equipe na publicação principal; teste em janela anônima. Não use senha de site, Basic, login do Portal ou redirect raiz→login. Previews podem ficar privadas. Não exponha conteúdo privado nem desative RLS para simplificar. Configure o acesso do GitHub/autor do commit e confira logs de build e funções empacotadas.
-6. Teste o build publicado e só então considere a migração concluída. Se os sites antigos ainda existirem, retire os redundantes com autorização após validar o único site. Não contratar plano pago. Referências oficiais: https://docs.netlify.com/build/configure-builds/monorepos/ e https://docs.netlify.com/build/frameworks/framework-setup-guides/nextjs/overview/ .
+- Reutilizar o workspace estático existente em `advogadoja-engenharia/public/workspace-legado/`, preservando módulos, motores, navegação, estilos e funções. Promovê-lo a fonte canônica, sem manter dois workspaces ativos.
+- Substituir no motor as chamadas a `/api/dados/*`, `/api/backups/*` e `/api/session` pelo adapter de persistência compartilhado. Preservar edição, revisões, backups/restauração e importação/exportação; operações administrativas devem usar RPC autorizada, sem expor credenciais técnicas.
+- Manter os seis documentos existentes em `advogadoja-engenharia/dados/`: `analise_requisitos`, `contrato_aplicacao`, `documentos_telas`, `editor_documentacao`, `sql_nosql`, `telas_e_dados`.
+- Corrigir o HTTP 401 na inicialização (`/api/dados/sql_nosql`). A interface estática não deverá depender dessa API.
+- Atualizar o cartão e o atalho `/engenharia` para o diretório estático. Garantir caminhos relativos dos módulos e recursos.
 
-## 5. Aceite obrigatório (Codex)
-1. Em navegador anônimo: `/` e `/index.html` HTTP 200 com index público → cinco destinos. Front em `/app`: Splash → Boas-vindas → Entrar. Nenhum popup Basic ou token digitado. `/health` dos três serviços responde; não confundir saúde com teste de integração.
-2. Roadmap e Engenharia: abrir conteúdo aprovado sem login, exportar, verificar fonte não aprovada bloqueada. Tentativas de escrita sem sessão ou com usuário não membro devem falhar. Modo edição com a conta existente permite salvar com revisão; Chrome/Edge mostram a atualização após recarregar. Logout volta ao modo visualização. Backups/histórico protegidos. Testar conflito, rede indisponível e recuperação após recarga sem sobrescrever.
-3. Mock: todos os módulos acessíveis com resumos públicos; nenhuma lista de usuários, corpo de e-mail, link de reset ou log individual aparece anonimamente. Autenticação administrativa autoriza as funções existentes. Sem token digitado; endpoints internos continuam protegidos pelo token servidor. Testar transição e reinício do serviço com persistência Supabase.
-4. Testar proteção cruzada Cliente/Advogado, cadastro, recuperação, logout e 16 páginas Cliente. Não expor recuperação de senha no modo público. Somente fixtures fictícias.
-5. Validar que o bundle público não contém segredos, que anon não grava nem lê históricos, e que a chave privilegiada rotacionada não aparece em logs. Confirmar funcionamento das APIs com sessão e cookie comercial. Revisar estáticos da Engenharia antes do deploy.
-6. Registrar URLs, testes reais, pendências e versões no Roadmap e relatório. Não declarar homologação final sem evidência. Não contratar plano pago sem autorização. Cotas e cold start podem afetar disponibilidade.
+## 4. Roadmap e carregamento comum
 
-## Limites / rollback
-- Sem alteração nos contratos comerciais e nos adapters de dados. Supabase continua persistência online; local permanece JSON físico ou localStorage. Sem dupla gravação. A aprovação de publicação é por documento inteiro, não por seção. Revisões antigas continuam privadas.
-- Para rollback, restaurar o deploy estável no novo projeto, se existir, ou republicar o commit anterior após revisão de compatibilidade e revogar as aprovações de publicação; não apagar banco. A migration é aditiva. Manter backup e garantir compatibilidade com credenciais antigas se voltar à versão anterior.
-- Esta entrega não executa chamadas reais aos serviços externos. Testar SQL, RLS, builds Next e fluxo administrativo de ponta a ponta antes de compartilhar. A política de homologação e os dados devem ser revisados pelo proprietário.
+O `scripts/build-portal.cjs` atualmente exclui `Roadmap/documento.json` no build online. O motor depende do documento remoto `roadmap/project`.
 
-## Validações da geração deste ZIP
-Os testes existentes foram executados (Back 5, Mock 10, Engenharia 2, adapters/acesso 7), além dos checks estruturais e testes do gerador unificado. Ver relatório `VALIDACAO-FASE04.txt`. Não há homologação real do Next/Netlify/Render/Supabase neste ZIP. O Codex deve instalar dependências e executar typecheck, lint, build, testar o index e as cinco entradas em navegador anônimo e testar persistência/edição autorizada. Uma conta de administração ainda pode ser solicitada ao editar ou acessar dados reservados. Isso não é um login de entrada. Se fontes ainda não forem aprovadas, o conteúdo reservado não será exibido anonimamente. Não contorne a política de segurança.
+Para ambas as ferramentas:
+
+1. Consultar o Supabase usando a chave pública e os documentos autorizados.
+2. Usar a versão remota válida, quando disponível; ela é a fonte canônica online.
+3. Em caso de falha, ausência de documento ou falta de permissão, mostrar o JSON demonstrativo previamente aprovado, com aviso de sincronização indisponível. Para conteúdo reservado, mostrar indicação de acesso restrito, nunca seus dados privados.
+4. Carregar os módulos independentemente; uma fonte indisponível não pode deixar toda a interface vazia.
+5. Nunca gravar automaticamente o fallback sobre dados remotos. Em fallback, impedir gravação remota até recuperar a revisão atual; manter exportação e edição local explicitamente separadas.
+
+Preservar a hierarquia dinâmica do Roadmap, as marcações e a importação/exportação por aba e sub-aba. Usar um único adapter de acesso remoto, sem duplicar regras de persistência.
+
+## 5. Supabase e segurança
+
+- Reutilizar `aj_documents`, `aj_document_revisions`, `aj_members`, `aj_publication` e `aj_save_document`.
+- Criar migration incremental e não destrutiva: a `002_public_view.sql` permite leitura direta pública apenas de Roadmap. Estender a leitura aos documentos de Engenharia explicitamente autorizados; ajustar RLS/RPC para edição e histórico por membros autorizados nos dois domínios.
+- Conferir existência dos sete documentos (seis de Engenharia e um de Roadmap), revisões e permissões. Seed somente de documentos ausentes, nunca substituição dos existentes. Adaptar `scripts/seed-supabase.cjs` para não depender do servidor Engenharia removido.
+- Não publicar documentos completos, catálogos ou JSONs auxiliares sem revisar o conteúdo. Usar somente snapshots demonstrativos autorizados no bundle estático. Não liberar dados do Mock, histórico privado ou gravação anônima.
+- Sem login obrigatório para visualizar demonstrações. Reutilizar a conta Supabase existente no modo edição; não criar novas senhas. Chave privilegiada exclusivamente no servidor.
+
+## 6. Implantação e limpeza
+
+1. Fazer backup dos documentos remotos e preservar ENVs.
+2. Aplicar a migration e verificar as permissões com usuário anônimo e administrador.
+3. Atualizar `scripts/build-portal.cjs`, `Portal/configuracao.json`, rotas/atalhos Next e o único `netlify.toml` para incluir Engenharia e Roadmap estáticos. Corrigir CSP e referências absolutas, se necessário.
+4. Atualizar `render.yaml`, scripts de setup, seed, validação, `AGENTS.md`, README e guias de deploy. Remover a dependência do serviço Engenharia e da porta 3004; preservar o modo local via Live Server.
+5. Executar testes e build Next.js; publicar no único Netlify existente e validar os acessos.
+6. Somente após homologar, desativar o serviço Engenharia antigo no Render e remover código de servidor obsoleto. Não excluir outros serviços, banco ou histórico. Não contratar planos pagos.
+
+## 7. Critérios de aceite
+
+- [ ] Index público e cinco cartões funcionando em navegador anônimo.
+- [ ] Projeto 11 e Roadmap carregam conteúdo autorizado sem senha e sem tela vazia, inclusive com Supabase indisponível.
+- [ ] Todos os módulos, abas, importações, exportações e backups previstos funcionam.
+- [ ] Alteração autorizada persiste entre navegadores; conflito de revisão não sobrescreve dados; anônimo não grava nem lê dados reservados.
+- [ ] Front comercial mantém Splash → Boas-vindas → Entrar → Home; Back-end e Mock funcionam.
+- [ ] Um Netlify e dois serviços Render; nenhuma dependência ativa da antiga API Engenharia.
+
+**Instrução ao Codex:** executar somente esta correção, reaproveitando o código e os serviços existentes. Não redesenhar interfaces nem criar mecanismos paralelos. Registrar testes, falhas reais e pendências no Roadmap; marcar concluído somente após evidência. Relatório final curto, com arquivos alterados, testes, URLs e pendências.

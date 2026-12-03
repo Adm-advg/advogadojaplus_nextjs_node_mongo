@@ -29,8 +29,8 @@
       "id": "engenharia",
       "titulo": "Projeto 11",
       "descricao": "Central de Engenharia independente",
-      "local": "http://localhost:3004",
-      "online": "https://advogadoja-engenharia-hml.onrender.com/",
+      "local": "../advogadoja-engenharia/public/workspace-legado/index.html",
+      "online": "/engenharia/index.html",
       "atalho": "/engenharia"
     },
     {

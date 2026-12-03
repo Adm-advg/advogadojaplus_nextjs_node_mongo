@@ -23,6 +23,29 @@ for(const file of ['index.html','estilo.css','motor.js','cloud.js'])fs.copyFileS
 const roadIndex=path.join(roadmap,'index.html');fs.writeFileSync(roadIndex,fs.readFileSync(roadIndex,'utf8').replace('../Portal/index.html','/'));
 fs.writeFileSync(path.join(roadmap,'cloud-config.js'),'window.AJ_CLOUD_CONFIG='+JSON.stringify(cloud)+';\n');
 if(!online)fs.copyFileSync(path.join(root,'Roadmap/documento.json'),path.join(roadmap,'documento.json'));
+// Somente versões revisadas podem entrar no bundle público.
+const crypto=require('node:crypto');
+const approved=require('../deploy/demonstracoes.json');
+const workspace='advogadoja-engenharia/public/workspace-legado/';
+const sources='advogadoja-engenharia/dados/';
+const engineering=path.join(pub,'engenharia');
+fs.rmSync(engineering,{recursive:true,force:true});
+for(const [source,expected] of Object.entries(approved)){
+ const content=fs.readFileSync(path.join(root,source),'utf8').replace(/\r\n/g,'\n');
+ if(online && crypto.createHash('sha256').update(content).digest('hex')!==expected)throw Error('Revisar demonstração alterada: '+source);
+ let target;
+ if(source.startsWith(workspace))target=path.join(engineering,source.slice(workspace.length));
+ else if(source.startsWith(sources))target=path.join(engineering,'dados',path.basename(source));
+ else if(source==='Roadmap/documento.json')target=path.join(roadmap,'demonstracao.json');
+ else throw Error('Fonte inesperada: '+source);
+ fs.mkdirSync(path.dirname(target),{recursive:true});
+ if(online && source===sources+'analise_requisitos.json'){
+   const snapshot=JSON.parse(content);
+   snapshot.history=[];
+   fs.writeFileSync(target,JSON.stringify(snapshot));
+ }else fs.writeFileSync(target,content);
+}
+fs.copyFileSync(path.join(roadmap,'cloud-config.js'),path.join(engineering,'cloud-config.js'));
 // Netlify static headers scoped to tools, not the commercial Next app.
 fs.writeFileSync(path.join(pub,'_headers'),`/index.html
   X-Content-Type-Options: nosniff

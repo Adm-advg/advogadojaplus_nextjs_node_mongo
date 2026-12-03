@@ -382,7 +382,7 @@
           {
             "id": "deploy04-unified-publish",
             "titulo": "Publicação e homologação do novo projeto único",
-            "texto": "Codex: criar um único site, configurar env, atualizar CLIENT_URL, aplicar migration 002 se ausente, aprovar fontes, testar sem login e validar sessão/persistência. Não recriar Render ou Supabase.",
+            "texto": "Em 02/12/2026, a raiz de https://advogadoja-plus-hml.netlify.app/ respondeu HTTP 200 sem sessão com o título do Portal, referência à logo e cinco cartões. O primeiro deploy retornava 404. O runtime Next.js foi configurado no mesmo projeto. Localmente, os cinco destinos responderam, 25 testes passaram e os builds do Front e da Engenharia concluíram. Migration 002 aplicada após backup. Na correção estática, os 25 testes automatizados passaram. No navegador local, as seis fontes e as duas abas do Roadmap carregaram com Supabase disponível e indisponível. O fluxo comercial chegou à Home Cliente. No Supabase, a leitura anônima do Mock e do histórico foi bloqueada. Gravação de membro, conflito e restauração foram verificados em transação revertida. Homologação da nova publicação em andamento.",
             "concluido": false,
             "filhos": []
           }

@@ -67,27 +67,3 @@ services:
         generateValue: true
       - key: LEGAL_VERSION
         value: development-preview
-  - type: web
-    name: advogadoja-engenharia-hml
-    runtime: node
-    plan: free
-    rootDir: advogadoja-engenharia
-    buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm run start:online
-    healthCheckPath: /health
-    autoDeployTrigger: 'off'
-    envVars:
-      - key: NODE_VERSION
-        value: 22.16.0
-      - key: NODE_ENV
-        value: production
-      - key: AJ_DEPLOY_MODE
-        value: homologacao
-      - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_SERVER_KEY
-        sync: false
-      - key: SUPABASE_PUBLISHABLE_KEY
-        sync: false
-      - key: ENGINEERING_PUBLIC_ORIGIN
-        sync: false

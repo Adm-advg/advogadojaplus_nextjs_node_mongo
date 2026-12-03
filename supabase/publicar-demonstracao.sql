@@ -1,3 +1,4 @@
+-- Requer migration 003. A RPC pública da análise omite history.
 -- Execute SOMENTE após conferir que o conteúdo atual e futuras edições são publicáveis.
 -- Este comando torna as fontes indicadas legíveis sem login. Não publica o Mock nem históricos.
 -- Revogue a publicação antes de adicionar informação privada ao documento.
