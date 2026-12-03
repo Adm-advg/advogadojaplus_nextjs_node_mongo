@@ -9,10 +9,10 @@
     "typecheck": "tsc --noEmit",
     "lint": "next lint",
     "format": "prettier --write src",
-    "predev": "node ../scripts/build-portal.cjs",
-    "prebuild": "node ../scripts/build-portal.cjs",
-    "pretypecheck": "node ../scripts/build-portal.cjs",
-    "prelint": "node ../scripts/build-portal.cjs"
+    "predev": "node ../scripts/build-central.cjs",
+    "prebuild": "node ../scripts/build-central.cjs",
+    "pretypecheck": "node ../scripts/build-central.cjs",
+    "prelint": "node ../scripts/build-central.cjs"
   },
   "dependencies": {
     "next": "^14.2.35",
