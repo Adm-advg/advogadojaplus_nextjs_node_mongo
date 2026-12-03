@@ -1,4 +1,4 @@
-# Único projeto Netlify. Base: Next comercial; Portal, Engenharia e Roadmap preparados no prebuild.
+# Único projeto Netlify. Base: Next comercial; Projeto 13 preparado no prebuild.
 [build]
   base = "advogadoja-frontend"
   command = "npm run build"
@@ -11,9 +11,3 @@
   NEXT_PUBLIC_DEV_LEGAL_PREVIEW = "true"
   NEXT_PUBLIC_LEGAL_VERSION = "development-preview"
 
-[[headers]]
-  for = "/engenharia/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    Referrer-Policy = "same-origin"
-    X-Frame-Options = "SAMEORIGIN"

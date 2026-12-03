@@ -18,6 +18,8 @@ services:
         value: homologacao
       - key: HOST
         value: 0.0.0.0
+      - key: MOCK_PANEL_FRAME_ORIGINS
+        value: https://advogadoja-front-hml.netlify.app
       - key: MOCK_PERSISTENCE
         value: supabase
       - key: MOCK_ALLOW_RESET

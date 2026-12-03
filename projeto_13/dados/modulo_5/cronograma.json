@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 1,
+  "tasks": [
+    {
+      "id": "AJ-001",
+      "title": "Base da aplicação",
+      "phase": "Desenvolvimento",
+      "start": "",
+      "end": "",
+      "progress": 0,
+      "status": "A definir",
+      "dependencies": [],
+      "evidence": "",
+      "taskRef": "AJ-001",
+      "description": ""
+    },
+    {
+      "id": "AJ-002",
+      "title": "Cadastro e autenticação",
+      "phase": "Desenvolvimento",
+      "start": "",
+      "end": "",
+      "progress": 0,
+      "status": "A definir",
+      "dependencies": [],
+      "evidence": "",
+      "taskRef": "AJ-002",
+      "description": ""
+    },
+    {
+      "id": "AJ-003",
+      "title": "Onboarding",
+      "phase": "Desenvolvimento",
+      "start": "",
+      "end": "",
+      "progress": 0,
+      "status": "A definir",
+      "dependencies": [],
+      "evidence": "",
+      "taskRef": "AJ-003",
+      "description": ""
+    },
+    {
+      "id": "AJ-004",
+      "title": "Home e funcionalidades",
+      "phase": "Desenvolvimento",
+      "start": "",
+      "end": "",
+      "progress": 0,
+      "status": "A definir",
+      "dependencies": [],
+      "evidence": "",
+      "taskRef": "AJ-004",
+      "description": ""
+    },
+    {
+      "id": "AJ-005",
+      "title": "Pesquisa de IA jurídica",
+      "phase": "Pesquisa",
+      "start": "",
+      "end": "",
+      "progress": 0,
+      "status": "A definir",
+      "dependencies": [],
+      "evidence": "",
+      "taskRef": "AJ-005",
+      "description": ""
+    },
+    {
+      "id": "AJ-006",
+      "title": "Homologação",
+      "phase": "Validação",
+      "start": "",
+      "end": "",
+      "progress": 0,
+      "status": "A definir",
+      "dependencies": [],
+      "evidence": "",
+      "taskRef": "AJ-006",
+      "description": ""
+    },
+    {
+      "id": "AJ-007",
+      "title": "Publicação",
+      "phase": "Publicação",
+      "start": "",
+      "end": "",
+      "progress": 0,
+      "status": "A definir",
+      "dependencies": [],
+      "evidence": "",
+      "taskRef": "AJ-007",
+      "description": ""
+    }
+  ]
+}

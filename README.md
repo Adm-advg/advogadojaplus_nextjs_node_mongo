@@ -1,10 +1,10 @@
-# AdvogadoJá Plus — Fase 04 | Simplificação e publicação unificada
+# AdvogadoJá Plus — Painel central · Projeto 13
 
 Três aplicações independentes: `advogadoja-frontend` (Next.js, porta 3000), `advogadoja-backend` (Express, porta 3002) e `advogadoja-mock` (Express, porta 3003). Front → API comercial → repository/adapter → Mock. JWT, hash, autorização e regras comerciais permanecem no Back-end. O navegador não recebe tokens administrativos ou internos do Mock.
 
 ## Instalação limpa (recomendada para este ZIP)
 
-Extraia em uma pasta nova, sem sobrepor a versão anterior. Siga [docs/INSTALACAO_LIMPA.md](docs/INSTALACAO_LIMPA.md) para instalar pelos quatro lockfiles, validar e iniciar.
+Extraia em uma pasta nova, sem sobrepor a versão anterior. Siga [docs/INSTALACAO_LIMPA.md](docs/INSTALACAO_LIMPA.md) para instalar pelos três lockfiles, validar e iniciar.
 
 ## Atualizar um checkout local do GitHub
 
@@ -45,7 +45,7 @@ Aguarde `http://localhost:3002/health` retornar OK.
 npm --prefix advogadoja-frontend run dev -- --hostname 127.0.0.1
 ```
 
-Abra http://localhost:3000 para o index ou http://localhost:3000/app para a Splash (não misture hostnames no front e API). Se localhost resolver apenas IPv6, ajuste resolução local para 127.0.0.1 sem mudar a origem do navegador. Painel: http://127.0.0.1:3003/painel/; o painel local abre diretamente. Não publique tokens internos.
+Abra http://localhost:3000 para o painel central ou http://localhost:3000/app para a Splash (não misture hostnames no front e API). Se localhost resolver apenas IPv6, ajuste resolução local para 127.0.0.1 sem mudar a origem do navegador. Painel: http://127.0.0.1:3003/painel/; o painel local abre diretamente. Não publique tokens internos.
 
 ## Dados fictícios já incluídos
 
@@ -84,8 +84,8 @@ Leia `AGENTS.md` e os três documentos normativos em `docs/`. O ZIP não inclui 
 ## Fase 02 — Área Cliente
 Consulte `docs/AJ-CLIENTE-001.md` e `docs/area-cliente/analise-integrada.md`. Use `cliente@example.test` / `Teste@12345`. Home, solicitações, contatos, perfil, notificações, configurações e suporte foram incorporados em JSX explícito, sem interpretador de protótipos. Layout do App Router compartilhado em `src/app/cliente/layout.tsx`; wrappers `page.tsx` são componentes de servidor quando não precisam de interatividade. Não há integração real com WhatsApp, chamadas, Google Maps, exclusão de conta, OAB ou suporte externo. O mapa é ilustrativo e os termos são de referência.
 
-O Projeto 11 usa o workspace estático em `advogadoja-engenharia/public/workspace-legado/`. Inicie o Front ou abra o Portal via Live Server na raiz. O Front atende o Portal em `/`, a aplicação comercial em `/app` e as duas ferramentas em `/engenharia` e `/roadmap`. No Live Server, os dados editados da Engenharia ficam no IndexedDB do navegador.
+O Projeto 13 fica em `projeto_13/`, independente do Front comercial. O index central abre em `/`, incorpora Front (`/app`), Mock (`/painel/` no servidor Mock) e os oito módulos. O Back não tem item de menu. Roadmap, Portal antigo e Projeto 11 foram removidos. Cada módulo mantém seus próprios JSONs e recursos de edição/importação/exportação conforme sua implementação.
 
 ## Homologação
 
-Use o projeto Netlify existente, o Back e o Mock no Render e o Supabase atual. O guia de publicação está em [AJ-DEPLOY-004](docs/DEPLOY_EXECUCAO.md). O build inclui exclusivamente os arquivos revisados de demonstração registrados em `deploy/demonstracoes.json`. A consulta de demonstrações independe de login. Para gravar online, o administrador precisa carregar a revisão atual da fonte.
+Use o projeto Netlify existente, o Back e o Mock no Render e o Supabase atual. O guia de publicação está em [AJ-DEPLOY-004](docs/DEPLOY_EXECUCAO.md). O build copia os arquivos do Projeto 13 (incluindo JSONs) para a publicação estática, sem Supabase no estúdio. Revise os JSONs antes de publicar, pois serão acessíveis a quem tiver acesso ao site. O Mock conserva a autenticação e o Supabase de homologação.
