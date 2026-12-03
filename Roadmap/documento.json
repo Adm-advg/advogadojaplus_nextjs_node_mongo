@@ -124,7 +124,7 @@
           {
             "id": "splash",
             "titulo": "Splash",
-            "texto": "/",
+            "texto": "A entrada comercial é /app; o index geral é /. A Splash mantém a marca e a transição para /boas-vindas.",
             "concluido": true,
             "filhos": []
           },
@@ -365,6 +365,28 @@
             "filhos": []
           }
         ]
+      },
+      {
+        "id": "deploy04-code",
+        "titulo": "Fase 04 — simplificação e publicação unificada",
+        "texto": "Código preparado: um único projeto novo Netlify; index público, /app Splash, /roadmap Roadmap e três atalhos Render. Supabase e Render existentes. Homologação externa pendente.",
+        "concluido": false,
+        "filhos": [
+          {
+            "id": "deploy04-unified-code",
+            "titulo": "Configuração unificada preparada",
+            "texto": "Um manifesto Netlify; build integrado do index e Roadmap; URLs comerciais preservadas, exceto entrada Splash /app.",
+            "concluido": true,
+            "filhos": []
+          },
+          {
+            "id": "deploy04-unified-publish",
+            "titulo": "Publicação e homologação do novo projeto único",
+            "texto": "Codex: criar um único site, configurar env, atualizar CLIENT_URL, aplicar migration 002 se ausente, aprovar fontes, testar sem login e validar sessão/persistência. Não recriar Render ou Supabase.",
+            "concluido": false,
+            "filhos": []
+          }
+        ]
       }
     ],
     "app-spec": [
@@ -420,7 +442,7 @@
       {
         "id": "mock",
         "titulo": "Mock Server — padrão definido",
-        "texto": "Terceira aplicação independente em Node.js/Express. JSON local persistente, seeds separados de runtime, painel HTML/CSS/JS, token administrativo separado do token interno. Dados fictícios, caixa de e-mails, cenários, logs e transições explícitas com histórico. Back é autoridade de regras de negócio. Mock não emite JWT comercial. Mapas futuros inicialmente simulados sem Google; nenhum SDK externo antes de necessidade aprovada.",
+        "texto": "Terceira aplicação independente em Node.js/Express. JSON local persistente, seeds separados de runtime, painel HTML/CSS/JS, painel local direto e modo edição online via conta Supabase; token interno somente servidor. Dados fictícios, caixa de e-mails, cenários, logs e transições explícitas com histórico. Back é autoridade de regras de negócio. Mock não emite JWT comercial. Mapas futuros inicialmente simulados sem Google; nenhum SDK externo antes de necessidade aprovada.",
         "concluido": false,
         "filhos": []
       },
@@ -511,8 +533,8 @@
       },
       {
         "id": "deploy-spec",
-        "titulo": "AJ-DEPLOY-002 — hospedagem de homologação",
-        "texto": "Netlify: Portal/Roadmap e Front em sites distintos. Render: Back, Mock e Engenharia. Supabase JSONB, revisão atômica, Auth/RLS para ferramentas estáticas. Proxy same-origin e credenciais separadas. Local mantém adapters anteriores. Sem dados reais. Ver docs/DEPLOY_EXECUCAO.md.",
+        "titulo": "AJ-DEPLOY-004 — simplificação e publicação unificada",
+        "texto": "Um único projeto novo no Netlify: / ou /index.html Portal HTML sem login; /app Splash original; /roadmap estático; /backend, /mock, /engenharia redirecionam aos serviços Render existentes. Outras rotas comerciais e API preservadas. Supabase remoto permanece fonte canônica; conteúdo aprovado público, edição com conta administrativa existente. Sem Basic, token digitado ou login na entrada. Um único manifesto; não criar Fase 05 nem sites separados. Ver docs/DEPLOY_EXECUCAO.md.",
         "concluido": true,
         "filhos": []
       }
@@ -588,6 +610,13 @@
         "texto": "Código candidato a homologação; SQL, seed e publicação externos pendentes.",
         "concluido": true,
         "filhos": []
+      },
+      {
+        "id": "eng04-code",
+        "titulo": "Fase 04 — acesso simplificado à Engenharia",
+        "texto": "Retirada da senha Basic; leitura de fontes autorizadas e edição via conta Supabase. Código preparado; homologação pendente.",
+        "concluido": true,
+        "filhos": []
       }
     ],
     "eng-spec": [
@@ -629,7 +658,7 @@
       {
         "id": "eng-deploy-spec",
         "titulo": "Persistência online de engenharia",
-        "texto": "Supabase como fonte canônica online, JSON físico local, revisão otimista e backups remotos. Guarda HTTP Basic própria. Ver AJ-DEPLOY-002.",
+        "texto": "Supabase fonte canônica online, JSON físico local, revisão e backups. Visualização de fontes autorizadas sem login; modo edição via conta administrativa Supabase. Sem HTTP Basic. O atalho /engenharia do único Netlify redireciona à origem Render existente; não acoplar à aplicação comercial.",
         "concluido": true,
         "filhos": []
       }

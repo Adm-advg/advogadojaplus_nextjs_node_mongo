@@ -166,7 +166,7 @@ Quando uma nova integração exigir configuração, adicionar a chave sem valor 
 
 ## 6. Exemplo incremental: Splash e Boas-vindas [CRI-06]
 
-As rotas `/` e `/BoasVindas` são propostas ilustrativas compatíveis com a estrutura de referência. Não são confirmação das rotas canônicas do Projeto 11. A identidade visual e as condições de transição virão da especificação das telas.
+As rotas `/` e `/BoasVindas` eram propostas ilustrativas históricas. Desde AJ-DEPLOY-004, `/` é o Portal e `/app` é a Splash; `/boas-vindas` é o destino comercial canônico. O exemplo a seguir é histórico e não autoriza alterar essas rotas. Não são confirmação das rotas canônicas do Projeto 11. A identidade visual e as condições de transição virão da especificação das telas.
 
 ### 6.1. Entrada da tela Splash
 

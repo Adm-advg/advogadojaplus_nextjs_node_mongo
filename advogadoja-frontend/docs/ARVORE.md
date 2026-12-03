@@ -1,3 +1,5 @@
+> Nota de publicação vigente (AJ-DEPLOY-004): `/` é o Portal e `/app` é a Splash. As árvores e exemplos anteriores são referências históricas de criação, não instruções de deploy. Consulte `../../docs/DEPLOY_EXECUCAO.md`.
+
 # Árvore entregue — revisão AJ-NEXT-001
 
 ```text

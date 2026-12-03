@@ -1,4 +1,4 @@
-# AdvogadoJá Plus — Fase 02 revisada | Next.js App Router e Área Cliente
+# AdvogadoJá Plus — Fase 04 | Simplificação e publicação unificada
 
 Três aplicações independentes: `advogadoja-frontend` (Next.js, porta 3000), `advogadoja-backend` (Express, porta 3002) e `advogadoja-mock` (Express, porta 3003). Front → API comercial → repository/adapter → Mock. JWT, hash, autorização e regras comerciais permanecem no Back-end. O navegador não recebe tokens administrativos ou internos do Mock.
 
@@ -45,7 +45,7 @@ Aguarde `http://localhost:3002/health` retornar OK.
 npm --prefix advogadoja-frontend run dev -- --hostname 127.0.0.1
 ```
 
-Abra http://localhost:3000 (não misture hostnames no front e API). Se localhost resolver apenas IPv6, ajuste resolução local para 127.0.0.1 sem mudar a origem do navegador. Painel: http://127.0.0.1:3003/painel/; consulte `MOCK_ADMIN_TOKEN` em `advogadoja-mock/.env` localmente. Não publique tokens.
+Abra http://localhost:3000 para o index ou http://localhost:3000/app para a Splash (não misture hostnames no front e API). Se localhost resolver apenas IPv6, ajuste resolução local para 127.0.0.1 sem mudar a origem do navegador. Painel: http://127.0.0.1:3003/painel/; o painel local abre diretamente. Não publique tokens internos.
 
 ## Dados fictícios já incluídos
 
@@ -88,5 +88,5 @@ A quarta aplicação `advogadoja-engenharia` permanece independente, porta 3004;
 
 Validação desta revisão: 10 testes Mock, 5 testes Back, inspeção estrutural das 16 rotas, sintaxe TS/TSX e JS. Instalação offline falhou por dependência ausente no cache e DNS do registro npm indisponível. Build, typecheck completo, teste HTTP e homologação visual devem ser feitos localmente.
 
-## Publicação online (homologação)
-Consulte [AJ-DEPLOY-002](docs/DEPLOY_EXECUCAO.md) e [Supabase](supabase/README.md). Portal e Roadmap locais podem ser acessados por Live Server na raiz (Portal/index.html). A publicação usa dois sites Netlify e três serviços Render; Supabase é a persistência das ferramentas e do Mock. O ambiente local permanece independente. Nenhum serviço publicado ou credencial real incluída.
+## Publicação online (homologação) — Fase 04
+Consulte [AJ-DEPLOY-004](docs/DEPLOY_EXECUCAO.md) e [Supabase](supabase/README.md). Portal e Roadmap locais podem ser acessados por Live Server na raiz (Portal/index.html). Portal público sem login e com links diretos; visualização de Roadmap e Engenharia após aprovação explícita das fontes; Mock público com resumos. Modo edição com uma única conta Supabase autorizada (sessões por origem). Login comercial permanece. Local não exige credencial administrativa. Um único projeto novo Netlify, três serviços Render existentes, Supabase JSONB. `/` index HTML; `/app` Splash; `/roadmap` Roadmap; `/backend`, `/mock` e `/engenharia` redirecionam aos serviços Render. `npm run build` prepara o Portal e o Roadmap automaticamente via prebuild. O manifesto Netlify da raiz é o único vigente. Não publicar dados reais. Não reinicializar documentos existentes. A Fase 04 ainda precisa de deploy e homologação.

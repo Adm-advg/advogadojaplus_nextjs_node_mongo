@@ -56,3 +56,10 @@ next-env.d.ts
 /dist-portal/
 **/.env.online
 **/backups/
+
+# Saídas geradas pelo build unificado (não versionar seeds locais)
+/advogadoja-frontend/public/portal/
+/advogadoja-frontend/public/roadmap/
+/advogadoja-frontend/public/index.html
+/advogadoja-frontend/public/_headers
+/advogadoja-frontend/src/app/_generated/

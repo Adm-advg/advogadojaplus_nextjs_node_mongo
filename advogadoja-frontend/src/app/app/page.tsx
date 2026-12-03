@@ -3,8 +3,8 @@
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { Splash } from './styles/splash';
-import { routes } from './utils/routes';
+import { Splash } from '../styles/splash';
+import { routes } from '../utils/routes';
 
 export default function Page() {
   const router = useRouter();

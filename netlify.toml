@@ -1,6 +1,12 @@
-# Site Portal + Roadmap: root of the repository.
+# Único projeto Netlify. Base: Next comercial; index e Roadmap preparados no prebuild.
 [build]
-  command = "node scripts/build-portal.cjs"
-  publish = "dist-portal"
+  base = "advogadoja-frontend"
+  command = "npm run build"
+  publish = ".next"
 [build.environment]
   NODE_VERSION = "22"
+  NEXT_PUBLIC_API_URL = "/"
+  AJ_DEPLOY_MODE = "homologacao"
+  NEXT_PUBLIC_AJ_HOMOLOGATION = "true"
+  NEXT_PUBLIC_DEV_LEGAL_PREVIEW = "true"
+  NEXT_PUBLIC_LEGAL_VERSION = "development-preview"

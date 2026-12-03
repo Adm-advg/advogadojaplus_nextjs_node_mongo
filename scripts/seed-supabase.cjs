@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),{createRemote}=require('../deploy/shared/supabase-store.cjs');
 const root=path.resolve(__dirname,'..');const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const domains={
- portal:{config:read('Portal/configuracao.json')},roadmap:{project:read('Roadmap/documento.json')},
+ roadmap:{project:read('Roadmap/documento.json')},
  engineering:Object.fromEntries(require('../advogadoja-engenharia/src/app/lib/persistencia/store.cjs').ids.map(id=>[id,read('advogadoja-engenharia/dados/'+id+'.json')])),
  mock:Object.fromEntries(Object.entries(require('../advogadoja-mock/src/config/paths')).map(([id,file])=>{const name='advogadoja-mock/dados/seeds/'+file;return [id,fs.existsSync(path.join(root,name))?read(name):[]]}))};
 for(const [id,d] of Object.entries(domains.engineering))require('../advogadoja-engenharia/src/app/lib/persistencia/store.cjs').validate(id,d);

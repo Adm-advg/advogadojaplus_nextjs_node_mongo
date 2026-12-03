@@ -2,6 +2,9 @@
 
 **Decisão:** Next.js App Router + React + TypeScript, sem motor de protótipos no runtime da área comercial. Esta revisão substitui, não mantém em paralelo, o interpretador da entrega anterior. Status: código revisado, homologação local pendente.
 
+## Atualização de publicação — AJ-DEPLOY-004
+A rota `/` serve o Portal estático, via `src/app/route.ts`; `/app` renderiza a Splash original (`src/app/app/page.tsx`). As demais rotas e o layout comercial permanecem intactos. Consulte `DEPLOY_EXECUCAO.md`.
+
 ## Estrutura canônica
 
 - `advogadoja-frontend/src/app/cliente/layout.tsx`: layout do App Router, proteção de perfil existente, provider e composição compartilhada. As 16 rotas Cliente são filhas deste layout.

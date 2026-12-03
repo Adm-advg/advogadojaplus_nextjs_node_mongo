@@ -1,3 +1,5 @@
+> Atualização Fase 04: a regra de token administrativo digitado deste documento está superada por AJ-DEPLOY-004 (`docs/DEPLOY_EXECUCAO.md` na raiz). Local: loopback direto; online: resumos públicos e conta Supabase de membro para administração. Token interno continua técnico. Os demais contratos permanecem.
+
 # AdvogadoJá Plus — Padrão de Mock Server, integrações e evolução incremental
 
 **ID:** AJ-MOCK-001  

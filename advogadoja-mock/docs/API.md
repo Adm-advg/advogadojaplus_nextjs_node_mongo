@@ -16,7 +16,10 @@ ID é string hexadecimal de 24 caracteres; o adapter deve converter para o forma
 
 ## Administração
 
-Prefixo `/admin/v1`, token MOCK_ADMIN_TOKEN independente. GET /modules, /overview, /usuarios?search=&profile=&page=, /mensagens, /scenarios, /logs, /export/usuarios. PATCH /usuarios/:id aceita name/surname/username. PUT /scenarios aceita module,operation,type,scope,delayMs. DELETE /logs. POST /reset/:key requer confirm `RESET usuarios` ou `RESET mensagens` e configuração explícita. POST /import/usuarios/preview aceita {version:1,mode:"merge"|"replace",records:[...]}; POST /import/usuarios acrescenta revision retornada na prévia e confirm:"IMPORTAR". Importação exige registros completos privados, não aceita exportação sanitizada. Não há API administrativa para alterar senha/hash isoladamente.
+Prefixo `/admin/v1`, local loopback com proteção de origem nas mutações; online Bearer JWT Supabase de membro autorizado. GET /modules, /overview, /usuarios?search=&profile=&page=, /mensagens, /scenarios, /logs, /export/usuarios. PATCH /usuarios/:id aceita name/surname/username. PUT /scenarios aceita module,operation,type,scope,delayMs. DELETE /logs. POST /reset/:key requer confirm `RESET usuarios` ou `RESET mensagens` e configuração explícita. POST /import/usuarios/preview aceita {version:1,mode:"merge"|"replace",records:[...]}; POST /import/usuarios acrescenta revision retornada na prévia e confirm:"IMPORTAR". Importação exige registros completos privados, não aceita exportação sanitizada. Não há API administrativa para alterar senha/hash isoladamente.
 
 ## Área Cliente (client-v1)
 GET `/mock/v1/database/area-cliente/:id`; POST `/mock/v1/database/area-cliente/:id/acoes/:action`. Token interno obrigatório. Snapshot e ações conforme AJ-CLIENTE-001. Painel altera pending → accepted/declined para registros client-v1; laboratório original preservado. Seeds novos são mesclados apenas por ID ausente e migração registrada; runtime não é sobrescrito.
+
+## Visualização pública de homologação
+`GET /demo/v1/modules`, `/demo/v1/overview`, `/demo/v1/resumo/:id`: catálogo e contagens, nunca registros individuais, mensagens, links de recuperação, hashes ou históricos. Nenhuma operação de escrita pública. O painel abre diretamente; Modo edição autentica no Supabase online.

@@ -1,8 +1,14 @@
-# Supabase — ambiente dedicado de homologação
-1. Crie um projeto dedicado. Desative cadastro público de usuários no Auth, habilite email/senha e crie o usuário proprietário (confirme o e-mail).
-2. No SQL Editor, execute `migrations/001_documents.sql`. Não execute em um banco comercial existente.
-3. Copie o UUID do usuário Auth criado. Execute no SQL Editor, substituindo o UUID: `insert into public.aj_members(user_id) values ('UUID_DO_USUARIO') on conflict do nothing;` Não autorize usuários desconhecidos.
-4. Configure SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY (pública, apenas browser) e SUPABASE_SERVER_KEY (secret ou service_role, somente servidores). Use o painel ou ambiente de shell seguro, não Git.
-5. Na raiz execute `node scripts/seed-supabase.cjs` para listar e depois, após verificar o projeto de destino, `node scripts/seed-supabase.cjs --apply`. O script usa somente fixtures versionadas e não substitui documentos existentes; não use runtime pessoal.
-6. Confirme que anon não consegue ler documentos, usuário autenticado sem membership não lê nada, membro só lê roadmap/portal, não mock/engineering. Confirme que membro não consegue atualizar tabelas diretamente e que RPC com revisão antiga retorna 409. A credencial server é privilegiada e não deve sair dos serviços. Nunca use chave secreta no Portal.
-7. Histórico de revisões é mantido por RPC transacional. Não excluir históricos sem backup e autorização. Monitorar espaço e cotas; os documentos de engenharia podem ser grandes. A restauração de engenharia cria nova revisão.
+# Supabase — homologação, Fase 04
+Reutilize o projeto e usuário administrativo existentes. Não apague tabelas ou dados. Se projeto novo, desative cadastro público, crie e confirme usuário Auth, aplique `migrations/001_documents.sql`, associe seu UUID com `insert into public.aj_members(user_id) values ('UUID_DO_USUARIO') on conflict do nothing;`. Se projeto existente, confira a migration 001 e faça backup antes de aplicar `migrations/002_public_view.sql`.
+
+Configure `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` e `SUPABASE_SERVER_KEY` em ambientes seguros. A chave publicável pode ser enviada ao navegador; a chave servidor não. Execute seed dry-run e `--apply` apenas após conferir destino; não substitui dados. Portal não usa documentos remotos.
+
+A publicação de documentos é explícita: `publicar-demonstracao.sql` após revisão do conteúdo real, fontes e estáticos. Publica documentos inteiros atuais e alterações futuras. Revogue antes de inserir dados privados. Não publique dados reais nem o Mock. A aprovação não permite escrita anônima. Roadmap lê diretamente via RLS; Engenharia consulta aprovação no servidor. Modo edição usa o mesmo usuário membro para Roadmap, Mock e Engenharia. Não criar senhas extras.
+
+Testes obrigatórios no Supabase real:
+- Anônimo ou autenticado não membro só lê Roadmap se documento publicado; não lê `aj_members`, históricos, Mock, Engenharia direta ou outros documentos. (O membro vê seu próprio registro.) `aj_publication` não é acessível diretamente. Nenhum anônimo grava ou executa `aj_save_document`.
+- Membro lê/escreve Roadmap via RPC; não altera tabela diretamente. Engenharia/Mock autorizam o membro por consulta RLS ao próprio vínculo e gravam com chave servidor. Usuário não membro não pode gravar nem ler registros administrativos.
+- `aj_is_published` retorna true somente para fonte aprovada; false para Mock e chaves não aprovadas. Revogação bloqueia novas leituras.
+- Revisão incorreta devolve 409; revisão anterior arquivada. Seed repetido preserva os documentos. Não reiniciar banco para testar.
+
+Consulte `../docs/DEPLOY_EXECUCAO.md`. Sem serviços externos configurados nesta entrega.

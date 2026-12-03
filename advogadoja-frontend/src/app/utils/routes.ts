@@ -1,5 +1,5 @@
 export const routes = {
-  "splash": "/",
+  "splash": "/app",
   "welcome": "/boas-vindas",
   "login": "/entrar",
   "account_type": "/cadastro/tipo-conta",

@@ -1,0 +1,17 @@
+FASE 04 — SIMPLIFICAÇÃO E PUBLICAÇÃO UNIFICADA
+Resultado da geração do pacote (não homologação externa).
+
+Testes Node executados:
+- Back: 5/5.
+- Mock: 10/10.
+- Engenharia: 2/2.
+- Deploy/adapters/acesso: 8/8, incluindo 1 teste integrado do gerador unificado e redirects.
+Total: 25/25.
+- check-deploy.cjs e check-next-architecture.cjs: passaram; 16 rotas Cliente e manifesto Netlify único.
+- 105 fontes TS/TSX (incluindo módulo gerado local) transpiladas sem erros sintáticos. Não equivale a typecheck.
+- Build do gerador de index/Roadmap: modo local e online fictício testados; chave privada recusada, documento local removido no modo online, cinco atalhos presentes, nenhum formulário de login no index, redirects externos verificados.
+- npm ci --offline --ignore-scripts no Front falhou ENOTCACHED (yocto-queue). Dependências completas não instaladas. Não foi possível executar typecheck, lint, next build, runtime HTTP ou navegador nesta sessão.
+
+Decisões: a entrada do ambiente é /; /app é apenas a entrada Splash, não basePath. As outras rotas comerciais são preservadas. Três atalhos usam redirects HTTPS para serviços Render existentes, não proxies. Netlify único novo depende de autorização e configuração externa. Supabase existente permanece; a migration 002 deve ser aplicada se ausente. Aprovação de conteúdo demonstrativo é necessária para leitura pública, edição exige conta administrativa existente. Não houve publicação ou mudança externa.
+
+O Codex deve executar o aceite de docs/DEPLOY_EXECUCAO.md e registrar evidências reais. O pacote não contém .git, dependências, .env reais, caches, runtime ou saídas geradas. O prebuild recria os arquivos de publicação. Sem Fase 05 separada.

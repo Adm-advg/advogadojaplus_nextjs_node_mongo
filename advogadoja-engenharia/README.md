@@ -36,3 +36,6 @@ Leia AGENTS.md e docs/AJ-ENG-001.md. A especificação normativa não é declara
 ## Validação local no Windows
 
 Instalação, build, testes e verificação no navegador concluídos. Consulte o [registro de instalação e validação](docs/VALIDACAO-LOCAL.md) para resultados, correções, limites e comandos de operação.
+
+## Homologação online — Fase 04
+A entrada não exige HTTP Basic. As fontes aprovadas em aj_publication são legíveis sem login. O botão Modo edição usa a mesma conta administrativa Supabase das demais ferramentas, com sessão nesta origem. Gravações, histórico e restauração exigem membership. Local mantém escrita em disco via loopback. Consulte ../docs/DEPLOY_EXECUCAO.md.

@@ -5,36 +5,41 @@
       "id": "frontend",
       "titulo": "Aplicação comercial",
       "descricao": "Next.js · cliente e advogado",
-      "local": "http://localhost:3000",
-      "online": "https://advogadoja-front-hml.netlify.app/"
+      "local": "http://localhost:3000/app",
+      "online": "/app",
+      "atalho": "/app"
     },
     {
       "id": "backend",
       "titulo": "Back-end",
       "descricao": "API Express · verificação de saúde",
       "local": "http://localhost:3002/health",
-      "online": "https://advogadoja-backend-hml.onrender.com/health"
+      "online": "https://advogadoja-backend-hml.onrender.com/health",
+      "atalho": "/backend"
     },
     {
       "id": "mock",
       "titulo": "Mock Server",
-      "descricao": "Painel administrativo · token próprio",
+      "descricao": "Painel de simulação",
       "local": "http://localhost:3003/painel/",
-      "online": "https://advogadoja-mock-hml.onrender.com/painel/"
+      "online": "https://advogadoja-mock-hml.onrender.com/painel/",
+      "atalho": "/mock"
     },
     {
       "id": "engenharia",
       "titulo": "Projeto 11",
       "descricao": "Central de Engenharia independente",
       "local": "http://localhost:3004",
-      "online": "https://advogadoja-engenharia-hml.onrender.com/"
+      "online": "https://advogadoja-engenharia-hml.onrender.com/",
+      "atalho": "/engenharia"
     },
     {
       "id": "roadmap",
       "titulo": "Roadmap",
       "descricao": "Checklist e padrões",
       "local": "../Roadmap/index.html",
-      "online": "../Roadmap/index.html"
+      "online": "/roadmap/index.html",
+      "atalho": "/roadmap"
     }
   ]
 }
