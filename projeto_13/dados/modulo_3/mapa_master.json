@@ -1,6 +1,312 @@
 {
   "schema": "advogadoja.map",
   "schemaVersion": "1.0.0-draft",
+  "layouts": {
+    "base": {
+      "identity": {
+        "id": "base",
+        "type": "layout",
+        "name": "Layout Base"
+      },
+      "map": {
+        "modules": [
+          {
+            "id": "visual",
+            "name": "Visual / UX",
+            "status": "todo",
+            "definitions": [
+              {
+                "id": "structure",
+                "title": "Estrutura visual",
+                "text": ""
+              },
+              {
+                "id": "content",
+                "title": "Conteúdo e composição",
+                "text": ""
+              },
+              {
+                "id": "variants",
+                "title": "Estados e variações",
+                "text": ""
+              },
+              {
+                "id": "responsive",
+                "title": "Responsividade e apresentação",
+                "text": ""
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "header": {
+      "identity": {
+        "id": "header",
+        "type": "component",
+        "name": "Cabeçalho compartilhado"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "header"
+        ]
+      },
+      "map": {
+        "modules": [
+          {
+            "id": "visual",
+            "name": "Visual / UX",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "structure",
+                "title": "Estrutura visual",
+                "text": "Header principal compartilhado. As variações Auth, Onboarding e Pós-Home são configurações do mesmo componente; identificação do perfil, menu e notificações são condicionais."
+              },
+              {
+                "id": "content",
+                "title": "Conteúdo e composição",
+                "text": "Há elementos de imagem ou ícones na composição.\nComponentes referenciados: Marca AdvogadoJá."
+              },
+              {
+                "id": "variants",
+                "title": "Estados e variações",
+                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+              },
+              {
+                "id": "responsive",
+                "title": "Responsividade e apresentação",
+                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "title_header": {
+      "identity": {
+        "id": "title_header",
+        "type": "component",
+        "name": "Barra de título"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "title_header"
+        ]
+      },
+      "map": {
+        "modules": [
+          {
+            "id": "visual",
+            "name": "Visual / UX",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "structure",
+                "title": "Estrutura visual",
+                "text": "Barra de título independente do Header principal. Exibe o título da tela conforme a propriedade recebida."
+              },
+              {
+                "id": "content",
+                "title": "Conteúdo e composição",
+                "text": "Detalhar a hierarquia, o conteúdo e os controles desta composição."
+              },
+              {
+                "id": "variants",
+                "title": "Estados e variações",
+                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+              },
+              {
+                "id": "responsive",
+                "title": "Responsividade e apresentação",
+                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "brand": {
+      "identity": {
+        "id": "brand",
+        "type": "component",
+        "name": "Marca AdvogadoJá"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "brand"
+        ]
+      },
+      "map": {
+        "modules": [
+          {
+            "id": "visual",
+            "name": "Visual / UX",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "structure",
+                "title": "Estrutura visual",
+                "text": "Componente reutilizável, com composição visual própria."
+              },
+              {
+                "id": "content",
+                "title": "Conteúdo e composição",
+                "text": "Há elementos de imagem ou ícones na composição."
+              },
+              {
+                "id": "variants",
+                "title": "Estados e variações",
+                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+              },
+              {
+                "id": "responsive",
+                "title": "Responsividade e apresentação",
+                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "menu_drawer": {
+      "identity": {
+        "id": "menu_drawer",
+        "type": "component",
+        "name": "Menu lateral"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "menu_drawer"
+        ]
+      },
+      "map": {
+        "modules": [
+          {
+            "id": "visual",
+            "name": "Visual / UX",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "structure",
+                "title": "Estrutura visual",
+                "text": "Menu lateral contextualizado: bloco permanente por perfil; Estudante condicionado ao plano ativo; Escritório condicionado ao vínculo ativo no perfil Advogado. A conta, a disponibilidade quando aplicável e o rodapé compõem o mesmo menu."
+              },
+              {
+                "id": "content",
+                "title": "Conteúdo e composição",
+                "text": "Há elementos de imagem ou ícones na composição."
+              },
+              {
+                "id": "variants",
+                "title": "Estados e variações",
+                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+              },
+              {
+                "id": "responsive",
+                "title": "Responsividade e apresentação",
+                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "plan_card": {
+      "identity": {
+        "id": "plan_card",
+        "type": "component",
+        "name": "Card de plano"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "plan_card"
+        ]
+      },
+      "map": {
+        "modules": [
+          {
+            "id": "visual",
+            "name": "Visual / UX",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "structure",
+                "title": "Estrutura visual",
+                "text": "Componente reutilizável, com composição visual própria."
+              },
+              {
+                "id": "content",
+                "title": "Conteúdo e composição",
+                "text": "Detalhar a hierarquia, o conteúdo e os controles desta composição."
+              },
+              {
+                "id": "variants",
+                "title": "Estados e variações",
+                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+              },
+              {
+                "id": "responsive",
+                "title": "Responsividade e apresentação",
+                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "plan_detail": {
+      "identity": {
+        "id": "plan_detail",
+        "type": "component",
+        "name": "Detalhe de plano"
+      },
+      "classification": {
+        "namespace": [
+          "components",
+          "plan_detail"
+        ]
+      },
+      "map": {
+        "modules": [
+          {
+            "id": "visual",
+            "name": "Visual / UX",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "structure",
+                "title": "Estrutura visual",
+                "text": "Componente reutilizável, com composição visual própria."
+              },
+              {
+                "id": "content",
+                "title": "Conteúdo e composição",
+                "text": "Títulos observados na estrutura inicial: Funcionalidades; Benefícios; Requisitos e condições; Limites e periodicidade."
+              },
+              {
+                "id": "variants",
+                "title": "Estados e variações",
+                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+              },
+              {
+                "id": "responsive",
+                "title": "Responsividade e apresentação",
+                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
   "pages": {
     "splash": {
       "identity": {
@@ -3793,272 +4099,6 @@
                 "id": "variants",
                 "title": "Estados e variações",
                 "text": "O contrato visual contém 145 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
-              },
-              {
-                "id": "responsive",
-                "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
-              }
-            ]
-          }
-        ]
-      }
-    }
-  },
-  "components": {
-    "header": {
-      "identity": {
-        "id": "header",
-        "type": "component",
-        "name": "Cabeçalho compartilhado"
-      },
-      "classification": {
-        "namespace": [
-          "components",
-          "header"
-        ]
-      },
-      "map": {
-        "modules": [
-          {
-            "id": "visual",
-            "name": "Visual / UX",
-            "status": "analysis",
-            "definitions": [
-              {
-                "id": "structure",
-                "title": "Estrutura visual",
-                "text": "Header principal compartilhado. As variações Auth, Onboarding e Pós-Home são configurações do mesmo componente; identificação do perfil, menu e notificações são condicionais."
-              },
-              {
-                "id": "content",
-                "title": "Conteúdo e composição",
-                "text": "Há elementos de imagem ou ícones na composição.\nComponentes referenciados: Marca AdvogadoJá."
-              },
-              {
-                "id": "variants",
-                "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
-              },
-              {
-                "id": "responsive",
-                "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "title_header": {
-      "identity": {
-        "id": "title_header",
-        "type": "component",
-        "name": "Barra de título"
-      },
-      "classification": {
-        "namespace": [
-          "components",
-          "title_header"
-        ]
-      },
-      "map": {
-        "modules": [
-          {
-            "id": "visual",
-            "name": "Visual / UX",
-            "status": "analysis",
-            "definitions": [
-              {
-                "id": "structure",
-                "title": "Estrutura visual",
-                "text": "Barra de título independente do Header principal. Exibe o título da tela conforme a propriedade recebida."
-              },
-              {
-                "id": "content",
-                "title": "Conteúdo e composição",
-                "text": "Detalhar a hierarquia, o conteúdo e os controles desta composição."
-              },
-              {
-                "id": "variants",
-                "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
-              },
-              {
-                "id": "responsive",
-                "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "brand": {
-      "identity": {
-        "id": "brand",
-        "type": "component",
-        "name": "Marca AdvogadoJá"
-      },
-      "classification": {
-        "namespace": [
-          "components",
-          "brand"
-        ]
-      },
-      "map": {
-        "modules": [
-          {
-            "id": "visual",
-            "name": "Visual / UX",
-            "status": "analysis",
-            "definitions": [
-              {
-                "id": "structure",
-                "title": "Estrutura visual",
-                "text": "Componente reutilizável, com composição visual própria."
-              },
-              {
-                "id": "content",
-                "title": "Conteúdo e composição",
-                "text": "Há elementos de imagem ou ícones na composição."
-              },
-              {
-                "id": "variants",
-                "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
-              },
-              {
-                "id": "responsive",
-                "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "menu_drawer": {
-      "identity": {
-        "id": "menu_drawer",
-        "type": "component",
-        "name": "Menu lateral"
-      },
-      "classification": {
-        "namespace": [
-          "components",
-          "menu_drawer"
-        ]
-      },
-      "map": {
-        "modules": [
-          {
-            "id": "visual",
-            "name": "Visual / UX",
-            "status": "analysis",
-            "definitions": [
-              {
-                "id": "structure",
-                "title": "Estrutura visual",
-                "text": "Menu lateral contextualizado: bloco permanente por perfil; Estudante condicionado ao plano ativo; Escritório condicionado ao vínculo ativo no perfil Advogado. A conta, a disponibilidade quando aplicável e o rodapé compõem o mesmo menu."
-              },
-              {
-                "id": "content",
-                "title": "Conteúdo e composição",
-                "text": "Há elementos de imagem ou ícones na composição."
-              },
-              {
-                "id": "variants",
-                "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
-              },
-              {
-                "id": "responsive",
-                "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "plan_card": {
-      "identity": {
-        "id": "plan_card",
-        "type": "component",
-        "name": "Card de plano"
-      },
-      "classification": {
-        "namespace": [
-          "components",
-          "plan_card"
-        ]
-      },
-      "map": {
-        "modules": [
-          {
-            "id": "visual",
-            "name": "Visual / UX",
-            "status": "analysis",
-            "definitions": [
-              {
-                "id": "structure",
-                "title": "Estrutura visual",
-                "text": "Componente reutilizável, com composição visual própria."
-              },
-              {
-                "id": "content",
-                "title": "Conteúdo e composição",
-                "text": "Detalhar a hierarquia, o conteúdo e os controles desta composição."
-              },
-              {
-                "id": "variants",
-                "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
-              },
-              {
-                "id": "responsive",
-                "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "plan_detail": {
-      "identity": {
-        "id": "plan_detail",
-        "type": "component",
-        "name": "Detalhe de plano"
-      },
-      "classification": {
-        "namespace": [
-          "components",
-          "plan_detail"
-        ]
-      },
-      "map": {
-        "modules": [
-          {
-            "id": "visual",
-            "name": "Visual / UX",
-            "status": "analysis",
-            "definitions": [
-              {
-                "id": "structure",
-                "title": "Estrutura visual",
-                "text": "Componente reutilizável, com composição visual própria."
-              },
-              {
-                "id": "content",
-                "title": "Conteúdo e composição",
-                "text": "Títulos observados na estrutura inicial: Funcionalidades; Benefícios; Requisitos e condições; Limites e periodicidade."
-              },
-              {
-                "id": "variants",
-                "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
               },
               {
                 "id": "responsive",
