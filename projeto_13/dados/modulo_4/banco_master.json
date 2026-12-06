@@ -2826,7 +2826,7 @@
         "users"
       ],
       "status": "analysis",
-      "observacao": "Autenticação/recuperação: referência conceitual à conta. Senhas, tokens e confirmações não são campos de persistência deste modelo."
+      "observacao": "E-mail e senha transitórios. Autenticação e sessão por serviço do projeto; não persistir senha. Destinos por perfil e políticas de sessão ainda em revisão. Associação conceitual; sem alteração do schema físico."
     },
     "password_recovery": {
       "identity": {
@@ -2854,7 +2854,7 @@
         "users"
       ],
       "status": "analysis",
-      "observacao": "Autenticação/recuperação: referência conceitual à conta. Senhas, tokens e confirmações não são campos de persistência deste modelo."
+      "observacao": "E-mail cadastrado; não expor existência de conta; serviço e resposta a formalizar. Associação conceitual; sem alteração do schema físico."
     },
     "password_reset": {
       "identity": {
@@ -2888,13 +2888,13 @@
         "users"
       ],
       "status": "analysis",
-      "observacao": "Autenticação/recuperação: referência conceitual à conta. Senhas, tokens e confirmações não são campos de persistência deste modelo."
+      "observacao": "Nova senha e confirmação transitórias; token e regras de validade a formalizar. Associação conceitual; sem alteração do schema físico."
     },
     "account_type": {
       "identity": {
         "id": "account_type",
         "type": "page",
-        "name": "Tipo de conta"
+        "name": "Criar conta"
       },
       "classification": {
         "profileRef": "common",
@@ -2924,84 +2924,7 @@
         "user_profiles"
       ],
       "status": "analysis",
-      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
-    },
-    "address": {
-      "identity": {
-        "id": "address",
-        "type": "page",
-        "name": "Endereço"
-      },
-      "classification": {
-        "profileRef": "common",
-        "namespace": [
-          "auth",
-          "registration",
-          "address"
-        ],
-        "journeys": []
-      },
-      "camposVisuais": [
-        {
-          "id": "field_n15",
-          "nodeRef": "n15",
-          "type": "text",
-          "required": true
-        },
-        {
-          "id": "field_n18",
-          "nodeRef": "n18",
-          "type": "text",
-          "required": true
-        },
-        {
-          "id": "field_n22",
-          "nodeRef": "n22",
-          "type": "text",
-          "required": true
-        },
-        {
-          "id": "field_n25",
-          "nodeRef": "n25",
-          "type": "text",
-          "required": false
-        },
-        {
-          "id": "field_n29",
-          "nodeRef": "n29",
-          "type": "text",
-          "required": true
-        },
-        {
-          "id": "field_n32",
-          "nodeRef": "n32",
-          "type": "text",
-          "required": false
-        },
-        {
-          "id": "field_n35",
-          "nodeRef": "n35",
-          "type": "text",
-          "required": true
-        },
-        {
-          "id": "field_n40",
-          "nodeRef": "n40",
-          "type": "select",
-          "required": true
-        },
-        {
-          "id": "field_n71",
-          "nodeRef": "n71",
-          "type": "select",
-          "required": false
-        }
-      ],
-      "tabelaRefs": [
-        "user_addresses"
-      ],
-      "status": "analysis",
-      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+      "observacao": "Seleção exclusiva Cliente ou Advogado. Não cria conta nesta etapa. Associação conceitual; sem alteração do schema físico."
     },
     "registration_complete": {
       "identity": {
@@ -3024,7 +2947,7 @@
         "user_profiles"
       ],
       "status": "analysis",
-      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+      "observacao": "Somente exibir sucesso após confirmação da operação de cadastro; V3 apenas simulação local. Associação conceitual; sem alteração do schema físico."
     },
     "consents": {
       "identity": {
@@ -3054,48 +2977,13 @@
         "user_consents"
       ],
       "status": "analysis",
-      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
-    },
-    "contact": {
-      "identity": {
-        "id": "contact",
-        "type": "page",
-        "name": "Contato"
-      },
-      "classification": {
-        "profileRef": "common",
-        "namespace": [
-          "auth",
-          "registration",
-          "contact"
-        ],
-        "journeys": []
-      },
-      "camposVisuais": [
-        {
-          "id": "field_n15",
-          "nodeRef": "n15",
-          "type": "email",
-          "required": true
-        },
-        {
-          "id": "field_n18",
-          "nodeRef": "n18",
-          "type": "tel",
-          "required": true
-        }
-      ],
-      "tabelaRefs": [
-        "users"
-      ],
-      "status": "analysis",
-      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+      "observacao": "Aceite associado à versão dos documentos legais; registro de aceite e política de retenção a validar. Referências legal_documents e user_consents. Associação conceitual; sem alteração do schema físico."
     },
     "identification": {
       "identity": {
         "id": "identification",
         "type": "page",
-        "name": "Identificação"
+        "name": "Dados pessoais"
       },
       "classification": {
         "profileRef": "common",
@@ -3148,13 +3036,92 @@
           "nodeRef": "n41",
           "type": "file",
           "required": false
+        },
+        {
+          "id": "contact_field_n15",
+          "nodeRef": "contact_n15",
+          "type": "email",
+          "required": true
+        },
+        {
+          "id": "contact_field_n18",
+          "nodeRef": "contact_n18",
+          "type": "tel",
+          "required": true
+        },
+        {
+          "id": "address_field_n15",
+          "nodeRef": "address_n15",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n18",
+          "nodeRef": "address_n18",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n22",
+          "nodeRef": "address_n22",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n25",
+          "nodeRef": "address_n25",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "address_field_n29",
+          "nodeRef": "address_n29",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n32",
+          "nodeRef": "address_n32",
+          "type": "text",
+          "required": false
+        },
+        {
+          "id": "address_field_n35",
+          "nodeRef": "address_n35",
+          "type": "text",
+          "required": true
+        },
+        {
+          "id": "address_field_n40",
+          "nodeRef": "address_n40",
+          "type": "select",
+          "required": true
+        },
+        {
+          "id": "address_field_n71",
+          "nodeRef": "address_n71",
+          "type": "select",
+          "required": false
+        },
+        {
+          "id": "security_field_n15",
+          "nodeRef": "security_n15",
+          "type": "password",
+          "required": true
+        },
+        {
+          "id": "security_field_n18",
+          "nodeRef": "security_n18",
+          "type": "password",
+          "required": true
         }
       ],
       "tabelaRefs": [
-        "users"
+        "users",
+        "user_addresses"
       ],
       "status": "analysis",
-      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+      "observacao": "20 campos visuais: identificação (7), contato (2), endereço (9), segurança (2). Preservar obrigatoriedade original; senha e confirmação apenas transitórias, nunca persistir em claro. Referências conceituais users e user_addresses. Não gravar por bloco antes da confirmação final. Associação conceitual; sem alteração do schema físico."
     },
     "registration_review": {
       "identity": {
@@ -3174,45 +3141,13 @@
       "camposVisuais": [],
       "tabelaRefs": [
         "users",
-        "user_addresses"
+        "user_addresses",
+        "user_profiles",
+        "legal_documents",
+        "user_consents"
       ],
       "status": "analysis",
-      "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
-    },
-    "security": {
-      "identity": {
-        "id": "security",
-        "type": "page",
-        "name": "Acesso e segurança"
-      },
-      "classification": {
-        "profileRef": "common",
-        "namespace": [
-          "auth",
-          "registration",
-          "security"
-        ],
-        "journeys": []
-      },
-      "camposVisuais": [
-        {
-          "id": "field_n15",
-          "nodeRef": "n15",
-          "type": "password",
-          "required": true
-        },
-        {
-          "id": "field_n18",
-          "nodeRef": "n18",
-          "type": "password",
-          "required": true
-        }
-      ],
-      "tabelaRefs": [
-        "users"
-      ],
-      "status": "analysis",
-      "observacao": "Autenticação/recuperação: referência conceitual à conta. Senhas, tokens e confirmações não são campos de persistência deste modelo."
+      "observacao": "Resumo da seleção de perfil, dados pessoais, contato, endereço e aceite; senha apenas como status de preenchimento. Não criar gravação independente de cada bloco. Associação conceitual; sem alteração do schema físico."
     },
     "client_contacts": {
       "identity": {
@@ -5708,6 +5643,28 @@
       ],
       "status": "analysis",
       "observacao": "Associação conceitual proposta; operações de leitura/gravação não homologadas."
+    },
+    "registration_legal_document": {
+      "identity": {
+        "id": "registration_legal_document",
+        "type": "page",
+        "name": "Leitura de documentos legais"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "registration",
+          "legal_document"
+        ],
+        "journeys": []
+      },
+      "camposVisuais": [],
+      "tabelaRefs": [
+        "legal_documents"
+      ],
+      "status": "analysis",
+      "observacao": "Texto das minutas no contrato; fonte futura legal_documents, publicação e versionamento pendentes. Associação conceitual; sem alteração do schema físico."
     }
   }
 }

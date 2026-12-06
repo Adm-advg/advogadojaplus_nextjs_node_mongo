@@ -419,27 +419,61 @@
           {
             "id": "visual",
             "name": "Visual / UX",
-            "status": "analysis",
+            "status": "defined",
             "definitions": [
               {
                 "id": "structure",
                 "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável. A composição inclui formulário."
+                "text": "Header compartilhado; sem barra de título independente e sem logo repetido na Main."
               },
               {
                 "id": "content",
                 "title": "Conteúdo e composição",
-                "text": "Títulos observados na estrutura inicial: Entre na sua conta.\nCampos identificados: email, password.\nHá elementos de imagem ou ícones na composição.\nComponentes referenciados: Header principal, Header de Título."
+                "text": "Título Entre na sua conta; e-mail, senha, Entrar, Esqueci minha senha, Criar uma conta; Google e Apple visíveis e desabilitados."
               },
               {
                 "id": "variants",
                 "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+                "text": "1 estado(s) no contrato. Visual aprovado em conversa; autenticação e sessão ainda em revisão técnica."
               },
               {
                 "id": "responsive",
                 "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "text": "Reutiliza estilos e layout do contrato e do laboratório V3; conferir no motor original."
+              }
+            ]
+          },
+          {
+            "id": "navigation",
+            "name": "Navegação",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "flow",
+                "title": "Fluxo previsto",
+                "text": "Esqueci minha senha → password_recovery; Criar uma conta → account_type. Sucesso por perfil a formalizar."
+              },
+              {
+                "id": "scope",
+                "title": "Escopo",
+                "text": "Fluxo visual revisado; navegação e efeitos de negócio ainda não homologados no contrato canônico."
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "name": "Dados e integrações",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "fields",
+                "title": "Campos e origem",
+                "text": "email, password. E-mail e senha transitórios. Autenticação e sessão por serviço do projeto; não persistir senha. Destinos por perfil e políticas de sessão ainda em revisão."
+              },
+              {
+                "id": "implementation",
+                "title": "Implementação",
+                "text": "Front, Back e Mock ainda precisam formalizar e testar operações e integrações; nenhuma operação nova homologada."
               }
             ]
           }
@@ -465,27 +499,61 @@
           {
             "id": "visual",
             "name": "Visual / UX",
-            "status": "analysis",
+            "status": "defined",
             "definitions": [
               {
                 "id": "structure",
                 "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável. A composição inclui formulário."
+                "text": "Header e título Recuperação de senha; formulário sem títulos redundantes."
               },
               {
                 "id": "content",
                 "title": "Conteúdo e composição",
-                "text": "Títulos observados na estrutura inicial: Esqueceu a senha?.\nCampos identificados: email.\nComponentes referenciados: Header principal, Header de Título."
+                "text": "E-mail cadastrado e Enviar instruções; sem Voltar ao login."
               },
               {
                 "id": "variants",
                 "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+                "text": "1 estado(s) no contrato. Apenas visual; resposta da API e envio de instruções pendentes de formalização."
               },
               {
                 "id": "responsive",
                 "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "text": "Reutiliza estilos e layout do contrato e do laboratório V3; conferir no motor original."
+              }
+            ]
+          },
+          {
+            "id": "navigation",
+            "name": "Navegação",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "flow",
+                "title": "Fluxo previsto",
+                "text": "Permanece na tela ao enviar; acesso à redefinição por link/token a formalizar, sem salto direto presumido."
+              },
+              {
+                "id": "scope",
+                "title": "Escopo",
+                "text": "Fluxo visual revisado; navegação e efeitos de negócio ainda não homologados no contrato canônico."
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "name": "Dados e integrações",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "fields",
+                "title": "Campos e origem",
+                "text": "email. E-mail cadastrado; não expor existência de conta; serviço e resposta a formalizar."
+              },
+              {
+                "id": "implementation",
+                "title": "Implementação",
+                "text": "Front, Back e Mock ainda precisam formalizar e testar operações e integrações; nenhuma operação nova homologada."
               }
             ]
           }
@@ -511,27 +579,61 @@
           {
             "id": "visual",
             "name": "Visual / UX",
-            "status": "analysis",
+            "status": "defined",
             "definitions": [
               {
                 "id": "structure",
                 "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável. A composição inclui formulário."
+                "text": "Header e título Redefinição de senha; formulário sem títulos redundantes."
               },
               {
                 "id": "content",
                 "title": "Conteúdo e composição",
-                "text": "Títulos observados na estrutura inicial: Redefinir senha.\nCampos identificados: password, confirm.\nComponentes referenciados: Header principal, Header de Título."
+                "text": "Nova senha, confirmação e Redefinir senha."
               },
               {
                 "id": "variants",
                 "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+                "text": "1 estado(s) no contrato. Apenas visual; token, validação e retorno pendentes."
               },
               {
                 "id": "responsive",
                 "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "text": "Reutiliza estilos e layout do contrato e do laboratório V3; conferir no motor original."
+              }
+            ]
+          },
+          {
+            "id": "navigation",
+            "name": "Navegação",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "flow",
+                "title": "Fluxo previsto",
+                "text": "Destino após sucesso a formalizar."
+              },
+              {
+                "id": "scope",
+                "title": "Escopo",
+                "text": "Fluxo visual revisado; navegação e efeitos de negócio ainda não homologados no contrato canônico."
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "name": "Dados e integrações",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "fields",
+                "title": "Campos e origem",
+                "text": "password, confirm. Nova senha e confirmação transitórias; token e regras de validade a formalizar."
+              },
+              {
+                "id": "implementation",
+                "title": "Implementação",
+                "text": "Front, Back e Mock ainda precisam formalizar e testar operações e integrações; nenhuma operação nova homologada."
               }
             ]
           }
@@ -542,7 +644,7 @@
       "identity": {
         "id": "account_type",
         "type": "page",
-        "name": "Tipo de conta"
+        "name": "Criar conta"
       },
       "classification": {
         "profileRef": "common",
@@ -558,27 +660,61 @@
           {
             "id": "visual",
             "name": "Visual / UX",
-            "status": "analysis",
+            "status": "defined",
             "definitions": [
               {
                 "id": "structure",
                 "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável. A composição inclui formulário."
+                "text": "Header e título Criar conta; pergunta Como você vai usar o AdvogadoJá?"
               },
               {
                 "id": "content",
                 "title": "Conteúdo e composição",
-                "text": "Títulos observados na estrutura inicial: Como você vai usar o AdvogadoJá?.\nCampos identificados: accountType.\nComponentes referenciados: Header principal, Header de Título."
+                "text": "Cliente ou Advogado; sem opção Administrador e sem explicação interna do cadastro; Voltar e Continuar."
               },
               {
                 "id": "variants",
                 "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+                "text": "1 estado(s) no contrato. Seleção de perfil; conta administrativa fora do cadastro público."
               },
               {
                 "id": "responsive",
                 "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "text": "Reutiliza estilos e layout do contrato e do laboratório V3; conferir no motor original."
+              }
+            ]
+          },
+          {
+            "id": "navigation",
+            "name": "Navegação",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "flow",
+                "title": "Fluxo previsto",
+                "text": "Continuar → identification; Voltar → login."
+              },
+              {
+                "id": "scope",
+                "title": "Escopo",
+                "text": "Fluxo visual revisado; navegação e efeitos de negócio ainda não homologados no contrato canônico."
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "name": "Dados e integrações",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "fields",
+                "title": "Campos e origem",
+                "text": "accountType, accountType. Seleção exclusiva Cliente ou Advogado. Não cria conta nesta etapa."
+              },
+              {
+                "id": "implementation",
+                "title": "Implementação",
+                "text": "Front, Back e Mock ainda precisam formalizar e testar operações e integrações; nenhuma operação nova homologada."
               }
             ]
           }
@@ -589,7 +725,7 @@
       "identity": {
         "id": "identification",
         "type": "page",
-        "name": "Identificação"
+        "name": "Dados pessoais"
       },
       "classification": {
         "profileRef": "common",
@@ -605,168 +741,61 @@
           {
             "id": "visual",
             "name": "Visual / UX",
-            "status": "analysis",
+            "status": "defined",
             "definitions": [
               {
                 "id": "structure",
                 "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável. A composição inclui formulário."
+                "text": "Uma tela Dados pessoais; quatro blocos colapsáveis: Identificação, Contato, Endereço, Acesso e segurança."
               },
               {
                 "id": "content",
                 "title": "Conteúdo e composição",
-                "text": "Campos identificados: reg-name, reg-surname, reg-username, reg-cpf, reg-birthday, reg-gender, reg-photo.\nComponentes referenciados: Header principal, Header de Título."
+                "text": "Campos preservados e prefixados quando necessário para impedir colisões; sem avisos redundantes internos ou de privacidade; Voltar e Continuar."
               },
               {
                 "id": "variants",
                 "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+                "text": "1 estado(s) no contrato. V3 abre um bloco por vez, preserva valores na sessão local e valida antes de continuar. Motor canônico atual não implementa accordion nem retenção entre telas; árvore contém os quatro blocos."
               },
               {
                 "id": "responsive",
                 "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "text": "Reutiliza estilos e layout do contrato e do laboratório V3; conferir no motor original."
               }
             ]
-          }
-        ]
-      }
-    },
-    "contact": {
-      "identity": {
-        "id": "contact",
-        "type": "page",
-        "name": "Contato"
-      },
-      "classification": {
-        "profileRef": "common",
-        "namespace": [
-          "auth",
-          "registration",
-          "contact"
-        ],
-        "journeys": []
-      },
-      "map": {
-        "modules": [
+          },
           {
-            "id": "visual",
-            "name": "Visual / UX",
+            "id": "navigation",
+            "name": "Navegação",
             "status": "analysis",
             "definitions": [
               {
-                "id": "structure",
-                "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável. A composição inclui formulário."
+                "id": "flow",
+                "title": "Fluxo previsto",
+                "text": "Continuar → consents; Voltar → account_type; quando editado a partir da revisão, retornar à revisão após validação."
               },
               {
-                "id": "content",
-                "title": "Conteúdo e composição",
-                "text": "Campos identificados: reg-email, reg-phone.\nComponentes referenciados: Header principal, Header de Título."
-              },
-              {
-                "id": "variants",
-                "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
-              },
-              {
-                "id": "responsive",
-                "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "id": "scope",
+                "title": "Escopo",
+                "text": "Fluxo visual revisado; navegação e efeitos de negócio ainda não homologados no contrato canônico."
               }
             ]
-          }
-        ]
-      }
-    },
-    "address": {
-      "identity": {
-        "id": "address",
-        "type": "page",
-        "name": "Endereço"
-      },
-      "classification": {
-        "profileRef": "common",
-        "namespace": [
-          "auth",
-          "registration",
-          "address"
-        ],
-        "journeys": []
-      },
-      "map": {
-        "modules": [
+          },
           {
-            "id": "visual",
-            "name": "Visual / UX",
+            "id": "data",
+            "name": "Dados e integrações",
             "status": "analysis",
             "definitions": [
               {
-                "id": "structure",
-                "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável. A composição inclui formulário."
+                "id": "fields",
+                "title": "Campos e origem",
+                "text": "name, surname, username, cpf, birthday, gender, n41, email, phoneE164, zipCode, address, addressNumber, complement, neighborhood, district, city, uf, country, password, passwordConfirmation. 20 campos visuais: identificação (7), contato (2), endereço (9), segurança (2). Preservar obrigatoriedade original; senha e confirmação apenas transitórias, nunca persistir em claro. Referências conceituais users e user_addresses. Não gravar por bloco antes da confirmação final."
               },
               {
-                "id": "content",
-                "title": "Conteúdo e composição",
-                "text": "Campos identificados: reg-zip, reg-address, reg-number, reg-complement, reg-neighborhood, reg-district, reg-city, reg-uf, reg-country.\nComponentes referenciados: Header principal, Header de Título."
-              },
-              {
-                "id": "variants",
-                "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
-              },
-              {
-                "id": "responsive",
-                "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
-              }
-            ]
-          }
-        ]
-      }
-    },
-    "security": {
-      "identity": {
-        "id": "security",
-        "type": "page",
-        "name": "Acesso e segurança"
-      },
-      "classification": {
-        "profileRef": "common",
-        "namespace": [
-          "auth",
-          "registration",
-          "security"
-        ],
-        "journeys": []
-      },
-      "map": {
-        "modules": [
-          {
-            "id": "visual",
-            "name": "Visual / UX",
-            "status": "analysis",
-            "definitions": [
-              {
-                "id": "structure",
-                "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável. A composição inclui formulário."
-              },
-              {
-                "id": "content",
-                "title": "Conteúdo e composição",
-                "text": "Campos identificados: reg-password, reg-password-confirm.\nComponentes referenciados: Header principal, Header de Título."
-              },
-              {
-                "id": "variants",
-                "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
-              },
-              {
-                "id": "responsive",
-                "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "id": "implementation",
+                "title": "Implementação",
+                "text": "Front, Back e Mock ainda precisam formalizar e testar operações e integrações; nenhuma operação nova homologada."
               }
             ]
           }
@@ -793,27 +822,61 @@
           {
             "id": "visual",
             "name": "Visual / UX",
-            "status": "analysis",
+            "status": "defined",
             "definitions": [
               {
                 "id": "structure",
                 "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável. A composição inclui formulário."
+                "text": "Tela separada Termos e privacidade."
               },
               {
                 "id": "content",
                 "title": "Conteúdo e composição",
-                "text": "Campos identificados: legalAccepted.\nComponentes referenciados: Header principal, Header de Título."
+                "text": "Abertura de Termos de Uso e Política de Privacidade; checkbox de aceite; Voltar e Revisar cadastro."
               },
               {
                 "id": "variants",
                 "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+                "text": "1 estado(s) no contrato. V3 simula o aceite; texto legal é minuta, não vigente."
               },
               {
                 "id": "responsive",
                 "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "text": "Reutiliza estilos e layout do contrato e do laboratório V3; conferir no motor original."
+              }
+            ]
+          },
+          {
+            "id": "navigation",
+            "name": "Navegação",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "flow",
+                "title": "Fluxo previsto",
+                "text": "Abrir documentos → registration_legal_document, estado 0 ou 1; Voltar → identification; Revisar cadastro → registration_review mediante aceite."
+              },
+              {
+                "id": "scope",
+                "title": "Escopo",
+                "text": "Fluxo visual revisado; navegação e efeitos de negócio ainda não homologados no contrato canônico."
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "name": "Dados e integrações",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "fields",
+                "title": "Campos e origem",
+                "text": "legalAccepted. Aceite associado à versão dos documentos legais; registro de aceite e política de retenção a validar. Referências legal_documents e user_consents."
+              },
+              {
+                "id": "implementation",
+                "title": "Implementação",
+                "text": "Front, Back e Mock ainda precisam formalizar e testar operações e integrações; nenhuma operação nova homologada."
               }
             ]
           }
@@ -840,27 +903,61 @@
           {
             "id": "visual",
             "name": "Visual / UX",
-            "status": "analysis",
+            "status": "defined",
             "definitions": [
               {
                 "id": "structure",
                 "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável."
+                "text": "Resumo em seis blocos: Conta, Identificação, Contato, Endereço, Acesso e segurança e Documentos legais."
               },
               {
                 "id": "content",
                 "title": "Conteúdo e composição",
-                "text": "Títulos observados na estrutura inicial: Revise seus dados.\nComponentes referenciados: Header principal, Header de Título."
+                "text": "Cada bloco possui Editar; botão Criar conta; nunca mostrar senha ou confirmação em texto."
               },
               {
                 "id": "variants",
                 "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+                "text": "1 estado(s) no contrato. Resumo ligado a valores de apresentação; preenchimento entre telas é simulado no V3 e ainda não suportado pelo motor canônico isolado."
               },
               {
                 "id": "responsive",
                 "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "text": "Reutiliza estilos e layout do contrato e do laboratório V3; conferir no motor original."
+              }
+            ]
+          },
+          {
+            "id": "navigation",
+            "name": "Navegação",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "flow",
+                "title": "Fluxo previsto",
+                "text": "Editar conta → account_type; demais dados → identification (abrir bloco correspondente); documentos → consents; Criar conta → registration_complete somente após sucesso."
+              },
+              {
+                "id": "scope",
+                "title": "Escopo",
+                "text": "Fluxo visual revisado; navegação e efeitos de negócio ainda não homologados no contrato canônico."
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "name": "Dados e integrações",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "fields",
+                "title": "Campos e origem",
+                "text": "Resumo da seleção de perfil, dados pessoais, contato, endereço e aceite; senha apenas como status de preenchimento. Não criar gravação independente de cada bloco."
+              },
+              {
+                "id": "implementation",
+                "title": "Implementação",
+                "text": "Front, Back e Mock ainda precisam formalizar e testar operações e integrações; nenhuma operação nova homologada."
               }
             ]
           }
@@ -887,27 +984,61 @@
           {
             "id": "visual",
             "name": "Visual / UX",
-            "status": "analysis",
+            "status": "defined",
             "definitions": [
               {
                 "id": "structure",
                 "title": "Estrutura visual",
-                "text": "Utiliza o Header compartilhado nas variações em que está presente. Utiliza o Header de Título independente do Header principal. A Main contém o conteúdo específico da tela. A composição contém região rolável."
+                "text": "Tela Cadastro concluído com confirmação visual."
               },
               {
                 "id": "content",
                 "title": "Conteúdo e composição",
-                "text": "Títulos observados na estrutura inicial: Dados pessoais concluídos.\nComponentes referenciados: Header principal, Header de Título."
+                "text": "Conta criada e Ir para o acesso."
               },
               {
                 "id": "variants",
                 "title": "Estados e variações",
-                "text": "O contrato visual contém 1 estado(s) cadastrado(s). Revisar as diferenças de apresentação e os critérios de exibição; não define regras de negócio."
+                "text": "1 estado(s) no contrato. Confirmação simulada no V3; criação efetiva deve depender de sucesso do backend."
               },
               {
                 "id": "responsive",
                 "title": "Responsividade e apresentação",
-                "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+                "text": "Reutiliza estilos e layout do contrato e do laboratório V3; conferir no motor original."
+              }
+            ]
+          },
+          {
+            "id": "navigation",
+            "name": "Navegação",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "flow",
+                "title": "Fluxo previsto",
+                "text": "Ir para o acesso → login."
+              },
+              {
+                "id": "scope",
+                "title": "Escopo",
+                "text": "Fluxo visual revisado; navegação e efeitos de negócio ainda não homologados no contrato canônico."
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "name": "Dados e integrações",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "fields",
+                "title": "Campos e origem",
+                "text": "Somente exibir sucesso após confirmação da operação de cadastro; V3 apenas simulação local."
+              },
+              {
+                "id": "implementation",
+                "title": "Implementação",
+                "text": "Front, Back e Mock ainda precisam formalizar e testar operações e integrações; nenhuma operação nova homologada."
               }
             ]
           }
@@ -4104,6 +4235,87 @@
                 "id": "responsive",
                 "title": "Responsividade e apresentação",
                 "text": "A revisar: medidas, hierarquia, espaçamento, comportamento de rolagem e adaptação ao viewport."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "registration_legal_document": {
+      "identity": {
+        "id": "registration_legal_document",
+        "type": "page",
+        "name": "Leitura de documentos legais"
+      },
+      "classification": {
+        "profileRef": "common",
+        "namespace": [
+          "auth",
+          "registration",
+          "legal_document"
+        ],
+        "journeys": []
+      },
+      "map": {
+        "modules": [
+          {
+            "id": "visual",
+            "name": "Visual / UX",
+            "status": "defined",
+            "definitions": [
+              {
+                "id": "structure",
+                "title": "Estrutura visual",
+                "text": "Tela própria de leitura, com dois estados: Termos de Uso e Política de Privacidade."
+              },
+              {
+                "id": "content",
+                "title": "Conteúdo e composição",
+                "text": "Minutas v0.1 incorporadas do V3; botão Voltar aos termos e privacidade."
+              },
+              {
+                "id": "variants",
+                "title": "Estados e variações",
+                "text": "2 estado(s) no contrato. Conteúdo provisório, sujeito à revisão jurídica e validação das práticas reais."
+              },
+              {
+                "id": "responsive",
+                "title": "Responsividade e apresentação",
+                "text": "Reutiliza estilos e layout do contrato e do laboratório V3; conferir no motor original."
+              }
+            ]
+          },
+          {
+            "id": "navigation",
+            "name": "Navegação",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "flow",
+                "title": "Fluxo previsto",
+                "text": "Voltar → consents, preservando o progresso."
+              },
+              {
+                "id": "scope",
+                "title": "Escopo",
+                "text": "Fluxo visual revisado; navegação e efeitos de negócio ainda não homologados no contrato canônico."
+              }
+            ]
+          },
+          {
+            "id": "data",
+            "name": "Dados e integrações",
+            "status": "analysis",
+            "definitions": [
+              {
+                "id": "fields",
+                "title": "Campos e origem",
+                "text": "Texto das minutas no contrato; fonte futura legal_documents, publicação e versionamento pendentes."
+              },
+              {
+                "id": "implementation",
+                "title": "Implementação",
+                "text": "Front, Back e Mock ainda precisam formalizar e testar operações e integrações; nenhuma operação nova homologada."
               }
             ]
           }

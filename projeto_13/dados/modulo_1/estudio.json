@@ -167,7 +167,7 @@
       ]
     },
     {
-      "id": "contact",
+      "id": "consents",
       "group": "Cadastro comum",
       "sections": [
         "pre"
@@ -185,7 +185,7 @@
       ]
     },
     {
-      "id": "address",
+      "id": "registration_legal_document",
       "group": "Cadastro comum",
       "sections": [
         "pre"
@@ -199,11 +199,17 @@
           "menuOpen": false,
           "profileRef": "common",
           "section": "pre"
+        },
+        {
+          "id": 1,
+          "menuOpen": false,
+          "profileRef": "common",
+          "section": "pre"
         }
       ]
     },
     {
-      "id": "security",
+      "id": "registration_review",
       "group": "Cadastro comum",
       "sections": [
         "pre"
@@ -221,7 +227,7 @@
       ]
     },
     {
-      "id": "consents",
+      "id": "registration_complete",
       "group": "Cadastro comum",
       "sections": [
         "pre"
@@ -239,49 +245,13 @@
       ]
     },
     {
-      "id": "registration_review",
-      "group": "Cadastro comum",
-      "sections": [
-        "pre"
-      ],
-      "sectionOrder": {
-        "pre": 11
-      },
-      "previewStates": [
-        {
-          "id": 0,
-          "menuOpen": false,
-          "profileRef": "common",
-          "section": "pre"
-        }
-      ]
-    },
-    {
-      "id": "registration_complete",
-      "group": "Cadastro comum",
-      "sections": [
-        "pre"
-      ],
-      "sectionOrder": {
-        "pre": 12
-      },
-      "previewStates": [
-        {
-          "id": 0,
-          "menuOpen": false,
-          "profileRef": "common",
-          "section": "pre"
-        }
-      ]
-    },
-    {
       "id": "client_onboarding_location",
       "group": "Onboarding Cliente",
       "sections": [
         "pre"
       ],
       "sectionOrder": {
-        "pre": 13
+        "pre": 11
       },
       "previewStates": [
         {
@@ -299,7 +269,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 14
+        "pre": 12
       },
       "previewStates": [
         {
@@ -317,7 +287,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 15
+        "pre": 13
       },
       "previewStates": [
         {
@@ -335,7 +305,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 16
+        "pre": 14
       },
       "previewStates": [
         {
@@ -353,7 +323,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 17
+        "pre": 15
       },
       "previewStates": [
         {
@@ -371,7 +341,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 18
+        "pre": 16
       },
       "previewStates": [
         {
@@ -389,7 +359,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 19
+        "pre": 17
       },
       "previewStates": [
         {
@@ -407,7 +377,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 20
+        "pre": 18
       },
       "previewStates": [
         {
@@ -425,7 +395,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 21
+        "pre": 19
       },
       "previewStates": [
         {
@@ -443,7 +413,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 22
+        "pre": 20
       },
       "previewStates": [
         {
@@ -463,7 +433,7 @@
       ],
       "sectionOrder": {
         "post": 150,
-        "pre": 23
+        "pre": 21
       },
       "previewStates": [
         {
@@ -489,7 +459,7 @@
         "pre"
       ],
       "sectionOrder": {
-        "pre": 24
+        "pre": 22
       },
       "previewStates": [
         {
@@ -3389,255 +3359,6 @@
         "label": "Continuar",
         "candidatePageRef": "login",
         "evidence": "Sequência do catálogo e ação visual (hipótese)"
-      },
-      {
-        "pageRef": "login",
-        "stateRef": 0,
-        "nodeRef": "n19",
-        "eventRef": "action_s0_n19",
-        "label": "Esqueci minha senha",
-        "candidatePageRef": "password_recovery",
-        "evidence": "Texto do controle"
-      },
-      {
-        "pageRef": "login",
-        "stateRef": 0,
-        "nodeRef": "n20",
-        "eventRef": "action_s0_n20",
-        "label": "Entrar",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
-      },
-      {
-        "pageRef": "login",
-        "stateRef": 0,
-        "nodeRef": "n26",
-        "eventRef": "action_s0_n26",
-        "label": "Criar uma conta",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
-      },
-      {
-        "pageRef": "password_recovery",
-        "stateRef": 0,
-        "nodeRef": "n12",
-        "eventRef": "action_s0_n12",
-        "label": "Enviar instruções",
-        "candidatePageRef": "password_reset",
-        "evidence": "Sequência do catálogo e ação visual (hipótese)"
-      },
-      {
-        "pageRef": "password_recovery",
-        "stateRef": 0,
-        "nodeRef": "n13",
-        "eventRef": "action_s0_n13",
-        "label": "Voltar ao login",
-        "candidatePageRef": "login",
-        "evidence": "Texto do controle"
-      },
-      {
-        "pageRef": "password_reset",
-        "stateRef": 0,
-        "nodeRef": "n15",
-        "eventRef": "action_s0_n15",
-        "label": "Redefinir senha",
-        "candidatePageRef": "login",
-        "evidence": "Sequência do catálogo e ação visual (hipótese)"
-      },
-      {
-        "pageRef": "password_reset",
-        "stateRef": 0,
-        "nodeRef": "n16",
-        "eventRef": "action_s0_n16",
-        "label": "Voltar ao login",
-        "candidatePageRef": "login",
-        "evidence": "Texto do controle"
-      },
-      {
-        "pageRef": "account_type",
-        "stateRef": 0,
-        "nodeRef": "n32",
-        "eventRef": "action_s0_n32",
-        "label": "Voltar",
-        "candidatePageRef": null,
-        "evidence": "Retorno pela pilha de navegação",
-        "previewAction": "back"
-      },
-      {
-        "pageRef": "account_type",
-        "stateRef": 0,
-        "nodeRef": "n33",
-        "eventRef": "action_s0_n33",
-        "label": "Continuar",
-        "candidatePageRef": "identification",
-        "evidence": "Sequência do catálogo e ação visual (hipótese)"
-      },
-      {
-        "pageRef": "identification",
-        "stateRef": 0,
-        "nodeRef": "n44",
-        "eventRef": "action_s0_n44",
-        "label": "Voltar",
-        "candidatePageRef": null,
-        "evidence": "Retorno pela pilha de navegação",
-        "previewAction": "back"
-      },
-      {
-        "pageRef": "identification",
-        "stateRef": 0,
-        "nodeRef": "n45",
-        "eventRef": "action_s0_n45",
-        "label": "Continuar",
-        "candidatePageRef": "contact",
-        "evidence": "Sequência do catálogo e ação visual (hipótese)"
-      },
-      {
-        "pageRef": "contact",
-        "stateRef": 0,
-        "nodeRef": "n24",
-        "eventRef": "action_s0_n24",
-        "label": "Voltar",
-        "candidatePageRef": null,
-        "evidence": "Retorno pela pilha de navegação",
-        "previewAction": "back"
-      },
-      {
-        "pageRef": "contact",
-        "stateRef": 0,
-        "nodeRef": "n25",
-        "eventRef": "action_s0_n25",
-        "label": "Continuar",
-        "candidatePageRef": "address",
-        "evidence": "Sequência do catálogo e ação visual (hipótese)"
-      },
-      {
-        "pageRef": "address",
-        "stateRef": 0,
-        "nodeRef": "n74",
-        "eventRef": "action_s0_n74",
-        "label": "Voltar",
-        "candidatePageRef": null,
-        "evidence": "Retorno pela pilha de navegação",
-        "previewAction": "back"
-      },
-      {
-        "pageRef": "address",
-        "stateRef": 0,
-        "nodeRef": "n75",
-        "eventRef": "action_s0_n75",
-        "label": "Continuar",
-        "candidatePageRef": "security",
-        "evidence": "Sequência do catálogo e ação visual (hipótese)"
-      },
-      {
-        "pageRef": "security",
-        "stateRef": 0,
-        "nodeRef": "n24",
-        "eventRef": "action_s0_n24",
-        "label": "Voltar",
-        "candidatePageRef": null,
-        "evidence": "Retorno pela pilha de navegação",
-        "previewAction": "back"
-      },
-      {
-        "pageRef": "security",
-        "stateRef": 0,
-        "nodeRef": "n25",
-        "eventRef": "action_s0_n25",
-        "label": "Continuar",
-        "candidatePageRef": "consents",
-        "evidence": "Sequência do catálogo e ação visual (hipótese)"
-      },
-      {
-        "pageRef": "consents",
-        "stateRef": 0,
-        "nodeRef": "n15",
-        "eventRef": "action_s0_n15",
-        "label": "Termos de Uso Consultar documento ›",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
-      },
-      {
-        "pageRef": "consents",
-        "stateRef": 0,
-        "nodeRef": "n20",
-        "eventRef": "action_s0_n20",
-        "label": "Política de Privacidade Consultar documento ›",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
-      },
-      {
-        "pageRef": "consents",
-        "stateRef": 0,
-        "nodeRef": "n32",
-        "eventRef": "action_s0_n32",
-        "label": "Voltar",
-        "candidatePageRef": null,
-        "evidence": "Retorno pela pilha de navegação",
-        "previewAction": "back"
-      },
-      {
-        "pageRef": "consents",
-        "stateRef": 0,
-        "nodeRef": "n33",
-        "eventRef": "action_s0_n33",
-        "label": "Revisar cadastro",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
-      },
-      {
-        "pageRef": "registration_review",
-        "stateRef": 0,
-        "nodeRef": "n17",
-        "eventRef": "action_s0_n17",
-        "label": "Editar",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
-      },
-      {
-        "pageRef": "registration_review",
-        "stateRef": 0,
-        "nodeRef": "n40",
-        "eventRef": "action_s0_n40",
-        "label": "Editar",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
-      },
-      {
-        "pageRef": "registration_review",
-        "stateRef": 0,
-        "nodeRef": "n51",
-        "eventRef": "action_s0_n51",
-        "label": "Editar",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
-      },
-      {
-        "pageRef": "registration_review",
-        "stateRef": 0,
-        "nodeRef": "n59",
-        "eventRef": "action_s0_n59",
-        "label": "Editar",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
-      },
-      {
-        "pageRef": "registration_review",
-        "stateRef": 0,
-        "nodeRef": "n65",
-        "eventRef": "action_s0_n65",
-        "label": "Criar conta",
-        "candidatePageRef": "account_type",
-        "evidence": "Texto do controle"
-      },
-      {
-        "pageRef": "registration_complete",
-        "stateRef": 0,
-        "nodeRef": "n15",
-        "eventRef": "action_s0_n15",
-        "label": "Ir para o acesso",
-        "candidatePageRef": null,
-        "evidence": "Sem destino identificável"
       },
       {
         "pageRef": "client_onboarding_location",
@@ -85966,6 +85687,267 @@
         "label": "Voltar",
         "candidatePageRef": "plans",
         "evidence": "Transição visual do protótipo Planos V3, sem contratação ou persistência real."
+      },
+      {
+        "pageRef": "account_type",
+        "stateRef": 0,
+        "nodeRef": "n32",
+        "eventRef": "action_s0_n32",
+        "label": "Voltar",
+        "candidatePageRef": "login",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "account_type",
+        "stateRef": 0,
+        "nodeRef": "n33",
+        "eventRef": "action_s0_n33",
+        "label": "Continuar",
+        "candidatePageRef": "identification",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "consents",
+        "stateRef": 0,
+        "nodeRef": "n15",
+        "eventRef": "action_s0_n15",
+        "label": "Termos de Uso",
+        "candidatePageRef": "registration_legal_document",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "consents",
+        "stateRef": 0,
+        "nodeRef": "n20",
+        "eventRef": "action_s0_n20",
+        "label": "Política de Privacidade",
+        "candidatePageRef": "registration_legal_document",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "consents",
+        "stateRef": 0,
+        "nodeRef": "n32",
+        "eventRef": "action_s0_n32",
+        "label": "Voltar",
+        "candidatePageRef": "identification",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "consents",
+        "stateRef": 0,
+        "nodeRef": "n33",
+        "eventRef": "action_s0_n33",
+        "label": "Revisar cadastro",
+        "candidatePageRef": "registration_review",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "identification",
+        "stateRef": 0,
+        "nodeRef": "toggle_identification",
+        "eventRef": "action_s0_toggle_identification",
+        "label": "Identificação",
+        "candidatePageRef": null,
+        "evidence": "Controle visual do laboratório V3; ação não homologada."
+      },
+      {
+        "pageRef": "identification",
+        "stateRef": 0,
+        "nodeRef": "toggle_contact",
+        "eventRef": "action_s0_toggle_contact",
+        "label": "Contato",
+        "candidatePageRef": null,
+        "evidence": "Controle visual do laboratório V3; ação não homologada."
+      },
+      {
+        "pageRef": "identification",
+        "stateRef": 0,
+        "nodeRef": "toggle_address",
+        "eventRef": "action_s0_toggle_address",
+        "label": "Endereço",
+        "candidatePageRef": null,
+        "evidence": "Controle visual do laboratório V3; ação não homologada."
+      },
+      {
+        "pageRef": "identification",
+        "stateRef": 0,
+        "nodeRef": "toggle_security",
+        "eventRef": "action_s0_toggle_security",
+        "label": "Acesso e segurança",
+        "candidatePageRef": null,
+        "evidence": "Controle visual do laboratório V3; ação não homologada."
+      },
+      {
+        "pageRef": "identification",
+        "stateRef": 0,
+        "nodeRef": "data_continue",
+        "eventRef": "action_s0_data_continue",
+        "label": "Continuar",
+        "candidatePageRef": "consents",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "identification",
+        "stateRef": 0,
+        "nodeRef": "data_back",
+        "eventRef": "action_s0_data_back",
+        "label": "Voltar",
+        "candidatePageRef": "account_type",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "login",
+        "stateRef": 0,
+        "nodeRef": "n19",
+        "eventRef": "action_s0_n19",
+        "label": "Esqueci minha senha",
+        "candidatePageRef": "password_recovery",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "login",
+        "stateRef": 0,
+        "nodeRef": "n20",
+        "eventRef": "action_s0_n20",
+        "label": "Entrar",
+        "candidatePageRef": null,
+        "evidence": "Controle visual do laboratório V3; ação não homologada."
+      },
+      {
+        "pageRef": "login",
+        "stateRef": 0,
+        "nodeRef": "n22",
+        "eventRef": "action_s0_n22",
+        "label": "Continuar com Google",
+        "candidatePageRef": null,
+        "evidence": "Controle visual do laboratório V3; ação não homologada."
+      },
+      {
+        "pageRef": "login",
+        "stateRef": 0,
+        "nodeRef": "n23",
+        "eventRef": "action_s0_n23",
+        "label": "Continuar com Apple",
+        "candidatePageRef": null,
+        "evidence": "Controle visual do laboratório V3; ação não homologada."
+      },
+      {
+        "pageRef": "login",
+        "stateRef": 0,
+        "nodeRef": "n26",
+        "eventRef": "action_s0_n26",
+        "label": "Criar uma conta",
+        "candidatePageRef": "account_type",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "password_recovery",
+        "stateRef": 0,
+        "nodeRef": "n12",
+        "eventRef": "action_s0_n12",
+        "label": "Enviar instruções",
+        "candidatePageRef": null,
+        "evidence": "Controle visual do laboratório V3; ação não homologada."
+      },
+      {
+        "pageRef": "password_reset",
+        "stateRef": 0,
+        "nodeRef": "n15",
+        "eventRef": "action_s0_n15",
+        "label": "Redefinir senha",
+        "candidatePageRef": null,
+        "evidence": "Controle visual do laboratório V3; ação não homologada."
+      },
+      {
+        "pageRef": "registration_complete",
+        "stateRef": 0,
+        "nodeRef": "n15",
+        "eventRef": "action_s0_n15",
+        "label": "Ir para o acesso",
+        "candidatePageRef": "login",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "registration_legal_document",
+        "stateRef": 0,
+        "nodeRef": "legal_back",
+        "eventRef": "action_s0_legal_back",
+        "label": "Voltar aos termos e privacidade",
+        "candidatePageRef": "consents",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "registration_legal_document",
+        "stateRef": 1,
+        "nodeRef": "legal_back",
+        "eventRef": "action_s1_legal_back",
+        "label": "Voltar aos termos e privacidade",
+        "candidatePageRef": "consents",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "registration_review",
+        "stateRef": 0,
+        "nodeRef": "n17",
+        "eventRef": "action_s0_n17",
+        "label": "Editar",
+        "candidatePageRef": "account_type",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "registration_review",
+        "stateRef": 0,
+        "nodeRef": "edit_identification",
+        "eventRef": "action_s0_edit_identification",
+        "label": "Editar",
+        "candidatePageRef": "identification",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "registration_review",
+        "stateRef": 0,
+        "nodeRef": "n40",
+        "eventRef": "action_s0_n40",
+        "label": "Editar",
+        "candidatePageRef": "identification",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "registration_review",
+        "stateRef": 0,
+        "nodeRef": "n51",
+        "eventRef": "action_s0_n51",
+        "label": "Editar",
+        "candidatePageRef": "identification",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "registration_review",
+        "stateRef": 0,
+        "nodeRef": "edit_security",
+        "eventRef": "action_s0_edit_security",
+        "label": "Editar",
+        "candidatePageRef": "identification",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "registration_review",
+        "stateRef": 0,
+        "nodeRef": "n59",
+        "eventRef": "action_s0_n59",
+        "label": "Editar",
+        "candidatePageRef": "consents",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
+      },
+      {
+        "pageRef": "registration_review",
+        "stateRef": 0,
+        "nodeRef": "n65",
+        "eventRef": "action_s0_n65",
+        "label": "Criar conta",
+        "candidatePageRef": "registration_complete",
+        "evidence": "Fluxo visual do laboratório V3; destino sujeito à formalização técnica."
       }
     ]
   },
