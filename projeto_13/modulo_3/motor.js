@@ -44,17 +44,20 @@ function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show')
 function persist(){try{localStorage.setItem(storageKey,JSON.stringify(data));memoryOnly=false;return true}catch{memoryOnly=true;return false}}
 function badge(s){const x=STATUS[s]||STATUS.todo;return `<span class="status status-${x.cls}">${x.label}</span>`}
 function overall(mods){return mods.length&&mods.every(m=>m.status==='defined')?'defined':mods.some(m=>m.status!=='todo')?'analysis':'todo'}
-function pathFor(e,kind){let p=namespace(e);if(p[0]===kind)p=p.slice(1);return [kind,...p.slice(0,-1).map(v=>labelMap[v]||v),e.identity.name]}
+function pathFor(e,kind){if(kind==='pages'){let [a,stage]=AJJourneys.paths(e.identity.id,e.classification)[0];return [kind,AJJourneys.areas[a],stage,e.identity.name]}let p=namespace(e);if(p[0]===kind)p=p.slice(1);return [kind,...p.slice(0,-1).map(v=>labelMap[v]||v),e.identity.name]}
 function renderTree(){
  const q=fold($('search').value.trim()), old=new Set([...$('tree').querySelectorAll('details[open]')].map(x=>x.dataset.path)), fresh=!$('tree').children.length;
  function branch(name,path){return {name,path,folders:new Map(),leaves:[]}}
  const tree=branch('Data','root');
  for(const kind of kinds){const root=branch(kind,kind);tree.folders.set(kind,root);
-  for(const [id,e] of Object.entries(data[kind])){const path=pathFor(e,kind);if(q&&!fold([id,e.identity.name,kind,...namespace(e),e.classification?.profileRef].join(' ')).includes(q))continue;
-   let b=root;for(const part of path.slice(1,-1)){if(!b.folders.has(part))b.folders.set(part,branch(part,b.path+'/'+part));b=b.folders.get(part)}b.leaves.push({id,e,kind});
+  if(kind==='pages'&&!q)for(const a of AJJourneys.keys){let folder=branch(AJJourneys.areas[a],kind+'/'+AJJourneys.areas[a]);root.folders.set(folder.name,folder);}
+  for(const [id,e] of Object.entries(data[kind])){const paths=kind==='pages'?AJJourneys.paths(id,e.classification).map(([a,stage])=>[kind,AJJourneys.areas[a],stage,e.identity.name]):[pathFor(e,kind)];if(q&&!fold([id,e.identity.name,kind,...namespace(e),e.classification?.profileRef,...paths.flat()].join(' ')).includes(q))continue;
+   for(const path of paths){let b=root;for(const part of path.slice(1,-1)){if(!b.folders.has(part))b.folders.set(part,branch(part,b.path+'/'+part));b=b.folders.get(part)}b.leaves.push({id,e,kind});}
   }
+  if(kind==='pages')for(const [name,b] of root.folders){let area=AJJourneys.keys.find(k=>AJJourneys.areas[k]===name);if(area)b.folders=new Map([...b.folders].sort(([a],[c])=>AJJourneys.stageList(area).indexOf(a)-AJJourneys.stageList(area).indexOf(c)));}
+
  }
- const count=b=>b.leaves.length+[...b.folders.values()].reduce((sum,x)=>sum+count(x),0);
+ const unique=b=>new Set([...b.leaves.map(x=>x.kind+'/'+x.id),...[...b.folders.values()].flatMap(x=>[...unique(x)])]);const count=b=>unique(b).size;
  function includesSelected(b){return b.leaves.some(x=>selected?.kind===x.kind&&selected?.id===x.id)||[...b.folders.values()].some(includesSelected)}
  function draw(b){const n=count(b);if(!n&&q)return '';const expanded=!!q||old.has(b.path)||(fresh&&(b.path==='layouts'||b.path==='pages'||includesSelected(b)))||includesSelected(b);
   return `<li><details data-path="${esc(b.path)}" ${expanded?'open':''}><summary>${esc(b.name)} <span class="tree-count">${n}</span></summary><ul>${[...b.folders.values()].map(draw).join('')}${b.leaves.map(x=>`<li><button class="tree-file ${selected?.kind===x.kind&&selected?.id===x.id?'active':''}" data-kind="${x.kind}" data-id="${esc(x.id)}" title="${esc(x.id)}"><span class="tree-dot"></span><span>${esc(x.e.identity.name)}</span></button></li>`).join('')}</ul></details></li>`}

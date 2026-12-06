@@ -142,3 +142,6 @@ html.studio-document .studio-extra-7{display:block;margin-top:8px}
 html.studio-document .studio-extra-8{display:block;margin-top:8px}
 html.studio-document .studio-extra-9{width:100%}
 html.studio-document .studio-extra-10{max-height:45vh;overflow:auto;display:grid;gap:5px}
+
+/* Áreas e jornadas */
+.journey-area>summary,.journey-stage>summary{cursor:pointer;font-weight:700;padding:9px 6px;color:#10233f;font-size:13px}.journey-stage{margin-left:10px}.journey-stage>summary{font-size:12px;color:#50627a}.journey-stage .navitem{margin-left:4px;width:calc(100% - 4px)}.journey-empty{font-size:11px;color:#64778e;padding:6px 12px}.sectionbar{flex-wrap:wrap}
